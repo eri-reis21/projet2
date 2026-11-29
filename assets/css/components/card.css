@@ -1,54 +1,60 @@
 /* Composant carte : fonctionne avec la classe eco-card
-   OU avec le style « Carte éco » (is-style-eco-card) */
+   OU avec le style « Carte éco » (is-style-eco-card).
+   .wp-block-group devant = plus prioritaire que le padding automatique de WordPress */
 
-.eco-card,
-.is-style-eco-card {
+.wp-block-group:is(.eco-card, .is-style-eco-card) {
   background-color: var(--wp--preset--color--principale);
   color: var(--wp--preset--color--fond);
-  padding: var(--wp--preset--spacing--s);
+  padding: 0 0 var(--wp--preset--spacing--s);
   border-radius: var(--wp--custom--rayon);
   overflow: hidden;
   transition: transform var(--wp--custom--transition), box-shadow var(--wp--custom--transition);
 }
 
-/* Les liens et titres reprennent la couleur du texte de la carte */
-.eco-card a:not(.wp-element-button),
-.is-style-eco-card a:not(.wp-element-button) {
-  color: inherit;
+/* Tout le contenu, sauf la photo, est décalé du bord de la carte */
+.wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-image, .wp-block-cover) {
+  padding-inline: var(--wp--preset--spacing--s);
 }
-.eco-card :where(h1, h2, h3, h4, h5, h6),
-.is-style-eco-card :where(h1, h2, h3, h4, h5, h6) {
+
+/* Photo : collée aux bords, même format pour toutes les cartes,
+   recadrée automatiquement quelle que soit la photo envoyée */
+.wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-image {
+  margin: 0;
+}
+.wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 8;
+  object-fit: cover;
+}
+
+/* Les liens et titres reprennent la couleur du texte de la carte */
+:is(.eco-card, .is-style-eco-card) a:not(.wp-element-button),
+:is(.eco-card, .is-style-eco-card) :where(h1, h2, h3, h4, h5, h6) {
   color: inherit;
 }
 
 /* Survol */
-.eco-card:hover,
-.is-style-eco-card:hover {
+.wp-block-group:is(.eco-card, .is-style-eco-card):hover {
   transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
   box-shadow: var(--wp--custom--ombre);
 }
 
 /* Focus clavier visible */
-.eco-card:focus-within,
-.is-style-eco-card:focus-within {
+.wp-block-group:is(.eco-card, .is-style-eco-card):focus-within {
   box-shadow: var(--wp--custom--ombre);
 }
-.eco-card a:focus-visible,
-.eco-card button:focus-visible,
-.is-style-eco-card a:focus-visible,
-.is-style-eco-card button:focus-visible {
+:is(.eco-card, .is-style-eco-card) :is(a, button):focus-visible {
   outline: var(--wp--custom--contour) solid var(--wp--preset--color--accent-clair);
   outline-offset: var(--wp--custom--contour);
 }
 
 /* Moins d'animations si l'utilisateur le demande */
 @media (prefers-reduced-motion: reduce) {
-  .eco-card,
-  .is-style-eco-card {
+  .wp-block-group:is(.eco-card, .is-style-eco-card) {
     transition: none;
   }
-  .eco-card:hover,
-  .is-style-eco-card:hover {
+  .wp-block-group:is(.eco-card, .is-style-eco-card):hover {
     transform: none;
   }
 }
