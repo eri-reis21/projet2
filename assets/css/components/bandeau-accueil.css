@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Bandeau d'accueil (pattern : patterns/bandeau-accueil.php)
+   Valeurs reprises de Figma : HOME > Section hero (maquette 1440px de large)
+   ========================================================================== */
+
+/* --- Le bandeau entier ---------------------------------------------------
+   Figma : 1440 x 732px. 732 / 1440 = 51vw -> la hauteur suit la largeur
+   de l'écran, avec un minimum (mobile) et un maximum (732px).            */
+.wp-block-cover.trok-hero {
+  position: relative;
+  min-height: clamp(30rem, 51vw, 45.75rem);
+  justify-content: flex-start;          /* texte collé à gauche, pas centré */
+  /* Figma : texte à 87px du bord gauche et titre à 200px du haut */
+  /* Le minimum (10rem = 160px) laisse la place au header qui flotte
+     par-dessus le bandeau, même sur mobile. */
+  padding: clamp(10rem, 14vw, 12.5rem) clamp(1rem, 6vw, 5.4375rem) 4rem;
+}
+
+/* Le contenu ne dépasse pas 704px de large (largeur du texte dans Figma) */
+.trok-hero .wp-block-cover__inner-container {
+  max-width: 44rem;
+  margin: 0;
+  /* WordPress met ce conteneur en "position: relative" : l'étiquette IA
+     se plaçait alors par rapport à lui (au milieu de la page).
+     En "static", elle se place par rapport au bandeau entier. */
+  position: static;
+}
+
+/* Comme le conteneur n'est plus "relative", on remet chaque élément
+   au-dessus du voile noir (qui a un z-index de 1 dans WordPress). */
+.trok-hero .wp-block-cover__inner-container > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Titre : Tanker 96px, blanc, en majuscules ---------------------------
+   La taille vient déjà de theme.json (titre-1, fluide de 2.5rem à 6rem). */
+.trok-hero .trok-hero__titre {
+  margin: 0;
+  color: var(--wp--preset--color--fond);
+  text-transform: uppercase;
+  line-height: 1.25;                    /* Figma : 2 lignes = 240px pour 96px */
+}
+
+/* --- Texte : Milligram 16px, blanc --------------------------------------- */
+.trok-hero .trok-hero__texte {
+  margin: 1.125rem 0 0;                 /* Figma : 18px sous le titre */
+  color: var(--wp--preset--color--fond);
+  font-size: var(--wp--preset--font-size--texte);
+  line-height: 1.2;
+}
+
+/* --- Les deux boutons ---------------------------------------------------- */
+.trok-hero .trok-hero__boutons {
+  margin-top: 1rem;
+  gap: 1rem;                            /* Figma : 17px entre les boutons */
+}
+
+.trok-hero .wp-block-button__link {
+  padding: 0.4375rem 1rem;              /* Figma : 7px 16px */
+  border-radius: 5px;                   /* Figma : variable "mobile" = 5px */
+  font-size: var(--wp--preset--font-size--bouton);   /* 18px */
+  font-weight: 300;                     /* Milligram Light */
+  text-transform: uppercase;
+  line-height: 1.2;
+  transition: background-color var(--wp--custom--transition),
+              color var(--wp--custom--transition);
+}
+
+/* Bouton rose : fond rose clair, texte vert olive, ombre "OMBRE CARD" */
+.trok-hero .trok-hero__btn-principal .wp-block-button__link {
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--secondaire);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.trok-hero .trok-hero__btn-principal .wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--accent);
+  color: var(--wp--preset--color--fond);
+}
+
+/* Bouton transparent : contour blanc 1px, texte blanc */
+.trok-hero .trok-hero__btn-secondaire .wp-block-button__link {
+  background-color: transparent;
+  border: 1px solid var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--fond);
+}
+.trok-hero .trok-hero__btn-secondaire .wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+}
+
+/* --- Étiquette "Généré par IA" en bas à droite ---------------------------
+   Figma : fond gris 30 %, 111 x 26px, à 12px du bord droit et du bas.   */
+.trok-hero .wp-block-cover__inner-container > .trok-hero__credit {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  background-color: rgba(217, 217, 217, 0.3);
+  color: var(--wp--preset--color--fond);
+  font-size: var(--wp--preset--font-size--petite);   /* 14px */
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+/* --- Mobile : boutons l'un sous l'autre, pleine largeur ------------------ */
+@media (max-width: 600px) {
+  .trok-hero .trok-hero__boutons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .trok-hero .wp-block-button__link {
+    width: 100%;
+  }
+}
