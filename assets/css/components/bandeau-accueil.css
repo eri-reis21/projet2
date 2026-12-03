@@ -10,6 +10,7 @@
   position: relative;
   min-height: clamp(30rem, 51vw, 45.75rem);
   justify-content: flex-start;          /* texte collé à gauche, pas centré */
+  align-items: flex-start;              /* texte calé en haut (titre à 200px), pas centré verticalement */
   /* Figma : texte à 87px du bord gauche et titre à 200px du haut */
   /* Le minimum (10rem = 160px) laisse la place au header qui flotte
      par-dessus le bandeau, même sur mobile. */
@@ -96,7 +97,7 @@
   right: 0.75rem;
   bottom: 0.75rem;
   margin: 0;
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem 0.875rem;            /* donne la largeur Figma : 111px */
   border-radius: 5px;
   background-color: rgba(217, 217, 217, 0.3);
   color: var(--wp--preset--color--fond);
