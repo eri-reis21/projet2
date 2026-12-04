@@ -75,6 +75,7 @@
         }
       ],
       "fontSizes": [
+        { "slug": "tres-petite", "name": "Très petite", "size": "0.75rem", "fluid": false },
         { "slug": "petite", "name": "Petite", "size": "0.875rem", "fluid": false },
         { "slug": "texte", "name": "Texte", "size": "1rem", "fluid": false },
         { "slug": "bouton", "name": "Bouton", "size": "1.125rem", "fluid": false },
