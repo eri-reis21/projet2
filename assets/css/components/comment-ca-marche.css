@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Section « Comment ça marche ? » — boutons Acheter / Vendre
+   Bloc Gutenberg utilisé : Onglets (Tabs), avec la classe "trok-etapes"
+   (Avancé > Classe(s) CSS additionnelle(s) sur le bloc Tabs).
+   Valeurs Figma : HOME > Section comment ça marche > Frame 153 / Frame 154
+   ========================================================================== */
+
+/* --- La rangée de boutons : centrée, 10px entre les deux ------------------ */
+.trok-etapes .wp-block-tab-list {
+  justify-content: center;
+  gap: 0.625rem;                                     /* Figma : 10px */
+}
+
+/* --- Les deux boutons (style commun) -------------------------------------
+   Figma : 21px de haut, padding 2px 15px, coins 5px, Milligram Light 14px.
+   Calcul de la hauteur : texte 14px x 1.2 = 17px, + 2px en haut et en bas
+   = 21px. La bordure de 1px compte dans ces 2px (1px bordure + 1px padding) :
+   les deux boutons ont ainsi exactement la même hauteur.                  */
+.trok-etapes .wp-block-tab-list button {
+  padding: 1px 0.9375rem;                            /* 1px (+1px de bordure) | 15px */
+  border: 1px solid var(--wp--preset--color--secondaire);   /* contour olive #959663 */
+  border-radius: 5px;
+  background-color: transparent;
+  color: var(--wp--preset--color--secondaire);
+  font-size: var(--wp--preset--font-size--petite);   /* 14px */
+  font-weight: 300;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);        /* Figma : ombre "OMBRE CARD" */
+  transition: background-color var(--wp--custom--transition),
+              color var(--wp--custom--transition);
+}
+
+/* --- Bouton actif (celui dont l'onglet est affiché) ----------------------
+   WordPress lui met l'attribut aria-selected="true" : on s'en sert pour le
+   styler. Figma : fond vert foncé #494C29, texte blanc, ombre plus courte.
+   La bordure prend la couleur du fond : invisible, mais même hauteur.     */
+.trok-etapes .wp-block-tab-list button[aria-selected="true"] {
+  border-color: var(--wp--preset--color--principale);
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);         /* Figma : 0 4px 6px, noir 12 % */
+}
+
+/* WordPress dessine par défaut un trait sous l'onglet actif : on l'enlève,
+   le fond vert suffit à montrer quel bouton est actif. */
+.trok-etapes .wp-block-tab-list button[aria-selected="true"]::before {
+  content: none;
+}
+
+/* Survol du bouton inactif : léger fond rose clair */
+.trok-etapes .wp-block-tab-list button:not([aria-selected="true"]):hover {
+  background-color: var(--wp--preset--color--accent-clair);
+}
+
+/* Accessibilité : contour visible quand on navigue au clavier (touche Tab) */
+.trok-etapes .wp-block-tab-list button:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 2px;
+}
