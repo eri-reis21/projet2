@@ -2,18 +2,29 @@
    OU avec le style « Carte éco » (is-style-eco-card).
    .wp-block-group devant = plus prioritaire que le padding automatique de WordPress */
 
+/* Mesures Figma (HOME > Section 3 > cards section 2) : carte de 233 x 357px,
+   coins 10px, ombre "OMBRE CARD", photo 233 x 207px, partie verte 150px.  */
 .wp-block-group:is(.eco-card, .is-style-eco-card) {
   background-color: var(--wp--preset--color--principale);
   color: var(--wp--preset--color--fond);
-  padding: 0 0 var(--wp--preset--spacing--s);
-  border-radius: var(--wp--custom--rayon);
+  padding: 0 0 0.8125rem;                        /* Figma : 13px sous le prix */
+  border-radius: 0.625rem;                       /* Figma : 10px */
   overflow: hidden;
-  transition: transform var(--wp--custom--transition), box-shadow var(--wp--custom--transition);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);    /* Figma : ombre "OMBRE CARD" */
+  transition: transform var(--wp--custom--transition),
+              background-color var(--wp--custom--transition);
 }
 
-/* Tout le contenu, sauf la photo, est décalé du bord de la carte */
+/* Tout le contenu, sauf la photo, est décalé du bord de la carte.
+   Interligne 1.2 = interligne "Auto" de Figma pour Milligram.            */
 .wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-image, .wp-block-cover) {
-  padding-inline: var(--wp--preset--spacing--s);
+  padding-inline: 0.5625rem;                     /* Figma : texte à 9px du bord */
+  line-height: 1.2;
+}
+
+/* Le premier texte (le titre) commence 5px sous la photo */
+.wp-block-group:is(.eco-card, .is-style-eco-card) > :is(.wp-block-image, .wp-block-cover) + * {
+  margin-top: 0.3125rem;                         /* Figma : 5px */
 }
 
 /* Photo : collée aux bords, même format pour toutes les cartes,
@@ -35,21 +46,29 @@
   margin: 0;
   min-height: 0;
   aspect-ratio: 9 / 8;
-  padding: var(--wp--preset--spacing--xs);
+  padding: 0.6875rem;                            /* Figma : cœur à 11px du haut et de la droite */
 }
 
 /* Boutons icônes : cœur (eco-favori) et panier (eco-panier)
    Le texte du bouton est caché à l'écran mais reste lu par les lecteurs d'écran.
    L'icône est dessinée par un masque SVG : elle prend la couleur du texte. */
+/* Cœur : tracé copié du SVG exporté de Figma (« Favorite card 1 »),
+   cadré sur le bouton de 24 x 24px de la maquette (viewBox).
+   --icone = cœur vide (contour), --icone-active = cœur plein. */
 .eco-favori {
-  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-9.5-9.2C1.2 8.1 3.2 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6l1 1.4 1-1.4c1-1.5 2.4-2.6 4.4-2.6 3.4 0 5.4 3.6 4.1 6.8-2 4.6-9.5 9.2-9.5 9.2z'/%3E%3C/svg%3E");
-  --icone-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-9.5-9.2C1.2 8.1 3.2 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6l1 1.4 1-1.4c1-1.5 2.4-2.6 4.4-2.6 3.4 0 5.4 3.6 4.1 6.8-2 4.6-9.5 9.2-9.5 9.2z'/%3E%3C/svg%3E");
-  --taille-icone: 2rem;
+  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10.19 4.14 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M30.288 11.0688L29.9786 10.6701C28.0104 8.13333 24.0598 8.55877 22.6768 11.4564C22.4815 11.8657 21.8989 11.8657 21.7035 11.4564C20.3205 8.55877 16.3699 8.13334 14.4017 10.6701L14.0924 11.0688C12.4471 13.1894 12.6847 16.2133 14.6408 18.051L21.5935 24.5822C21.833 24.8072 21.9527 24.9197 22.0939 24.9474C22.1575 24.9599 22.2229 24.9599 22.2865 24.9474C22.4276 24.9197 22.5474 24.8072 22.7869 24.5822L29.7395 18.051C31.6957 16.2133 31.9332 13.1894 30.288 11.0688Z'/%3E%3C/svg%3E");
+  --icone-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10.19 4.14 24 24' fill='black' stroke='black' stroke-width='2'%3E%3Cpath d='M30.288 11.0688L29.9786 10.6701C28.0104 8.13333 24.0598 8.55877 22.6768 11.4564C22.4815 11.8657 21.8989 11.8657 21.7035 11.4564C20.3205 8.55877 16.3699 8.13334 14.4017 10.6701L14.0924 11.0688C12.4471 13.1894 12.6847 16.2133 14.6408 18.051L21.5935 24.5822C21.833 24.8072 21.9527 24.9197 22.0939 24.9474C22.1575 24.9599 22.2229 24.9599 22.2865 24.9474C22.4276 24.9197 22.5474 24.8072 22.7869 24.5822L29.7395 18.051C31.6957 16.2133 31.9332 13.1894 30.288 11.0688Z'/%3E%3C/svg%3E");
+  --taille-icone: 1.5rem;                        /* Figma : 24px */
 }
+/* Panier : tracé copié du SVG exporté de Figma (« bouton panier », 35 x 35px).
+   --icone = cercle + chariot en contour.
+   --icone-active = disque plein, le chariot est « découpé » dedans grâce à
+   un <mask> SVG (blanc = on garde, noir = on enlève) : on voit la couleur
+   de la carte à travers, comme dans Figma. (%23 = le caractère #) */
 .eco-panier {
-  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='11.2'/%3E%3Cpath d='M5.5 7h1.8l1.6 7h7.2l1.6-5.2H8'/%3E%3Ccircle cx='10' cy='16.8' r='.9'/%3E%3Ccircle cx='15.6' cy='16.8' r='.9'/%3E%3C/svg%3E");
-  --icone-active: var(--icone);
-  --taille-icone: 2.5rem;
+  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.75 8.75H9.0206C9.49836 8.75 9.73766 8.75 9.93253 8.84498C10.1043 8.92871 10.2512 9.06353 10.3571 9.23448C10.4771 9.42806 10.5204 9.68655 10.6068 10.2025L12.7837 23.1945L23.293 23.1944C23.75 23.1944 23.9792 23.1944 24.1685 23.1055C24.3358 23.0269 24.48 22.8996 24.5871 22.7377C24.7082 22.5547 24.7595 22.3097 24.862 21.8201L26.4452 14.2611C26.6011 13.5168 26.6791 13.1446 26.5935 12.8526C26.5183 12.5965 26.3603 12.3793 26.1506 12.241C25.9115 12.0833 25.5659 12.0833 24.8731 12.0833H11.271M23.8761 28.75C23.3192 28.75 22.8677 28.2525 22.8677 27.6389C22.8677 27.0252 23.3192 26.5278 23.8761 26.5278C24.433 26.5278 24.8845 27.0252 24.8845 27.6389C24.8845 28.2525 24.433 28.75 23.8761 28.75ZM13.792 28.75C13.2351 28.75 12.7836 28.2525 12.7836 27.6389C12.7836 27.0252 13.2351 26.5278 13.792 26.5278C14.349 26.5278 14.8004 27.0252 14.8004 27.6389C14.8004 28.2525 14.349 28.75 13.792 28.75Z'/%3E%3Ccircle cx='17.5' cy='17.5' r='17'/%3E%3C/svg%3E");
+  --icone-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35'%3E%3Cmask id='m'%3E%3Crect width='35' height='35' fill='white'/%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M8.75 8.75H9.0206C9.49836 8.75 9.73766 8.75 9.93253 8.84498C10.1043 8.92871 10.2512 9.06353 10.3571 9.23448C10.4771 9.42806 10.5204 9.68655 10.6068 10.2025L12.7837 23.1945L23.293 23.1944C23.75 23.1944 23.9792 23.1944 24.1685 23.1055C24.3358 23.0269 24.48 22.8996 24.5871 22.7377C24.7082 22.5547 24.7595 22.3097 24.862 21.8201L26.4452 14.2611C26.6011 13.5168 26.6791 13.1446 26.5935 12.8526C26.5183 12.5965 26.3603 12.3793 26.1506 12.241C25.9115 12.0833 25.5659 12.0833 24.8731 12.0833H11.271M23.8761 28.75C23.3192 28.75 22.8677 28.2525 22.8677 27.6389C22.8677 27.0252 23.3192 26.5278 23.8761 26.5278C24.433 26.5278 24.8845 27.0252 24.8845 27.6389C24.8845 28.2525 24.433 28.75 23.8761 28.75ZM13.792 28.75C13.2351 28.75 12.7836 28.2525 12.7836 27.6389C12.7836 27.0252 13.2351 26.5278 13.792 26.5278C14.349 26.5278 14.8004 27.0252 14.8004 27.6389C14.8004 28.2525 14.349 28.75 13.792 28.75Z'/%3E%3C/mask%3E%3Ccircle cx='17.5' cy='17.5' r='17.5' fill='black' mask='url(%23m)'/%3E%3C/svg%3E");
+  --taille-icone: 2.1875rem;                     /* Figma : 35px */
 }
 
 .eco-favori .wp-block-button__link,
@@ -86,12 +105,24 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
   font-size: 0;
 }
 
+/* Le cœur a une petite ombre dans Figma (comme "OMBRE CARD") */
+.eco-favori .wp-block-button__link {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
+}
+
+/* Pas de cadre quand on clique à la souris (le cadre restait affiché
+   tant qu'on ne cliquait pas ailleurs). Le cadre reste visible au
+   clavier (touche Tab), grâce à :focus-visible plus bas. */
+:is(.eco-favori, .eco-panier) .wp-block-button__link:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* État « activé » (posé par main.js au clic) */
 .eco-favori .wp-block-button__link[aria-pressed="true"] {
   color: var(--wp--preset--color--erreur);
 }
 .eco-panier .wp-block-button__link[aria-pressed="true"] {
-  color: var(--wp--preset--color--accent);
+  color: var(--wp--preset--color--fond);         /* Figma : disque blanc */
 }
 :is(.eco-favori, .eco-panier) .wp-block-button__link[aria-pressed="true"]::before {
   -webkit-mask-image: var(--icone-active);
@@ -104,19 +135,78 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
   color: inherit;
 }
 
-/* Survol */
+/* Survol : la partie verte devient rose (1re carte de la maquette Figma)
+   et la carte monte légèrement. */
 .wp-block-group:is(.eco-card, .is-style-eco-card):hover {
+  background-color: var(--wp--preset--color--accent);   /* #DB79C2 */
   transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
-  box-shadow: var(--wp--custom--ombre);
 }
 
-/* Focus clavier visible */
-.wp-block-group:is(.eco-card, .is-style-eco-card):focus-within {
-  box-shadow: var(--wp--custom--ombre);
+/* Focus clavier : même rose que le survol, pour voir où on est.
+   :has(:focus-visible) = « la carte contient un élément sélectionné AU CLAVIER ».
+   (Avant, :focus-within gardait la carte rose après un clic à la souris
+   sur le cœur ou le panier, jusqu'à ce qu'on clique ailleurs.) */
+.wp-block-group:is(.eco-card, .is-style-eco-card):has(:focus-visible) {
+  background-color: var(--wp--preset--color--accent);
 }
 :is(.eco-card, .is-style-eco-card) :is(a, button):focus-visible {
   outline: var(--wp--custom--contour) solid var(--wp--preset--color--accent-clair);
   outline-offset: var(--wp--custom--contour);
+}
+
+/* ==========================================================================
+   Variante « pastille » des boutons cœur et panier
+   Utilisée sur la page Annonce (détail d'une annonce), à côté du prix.
+   Le nom décrit l'apparence (pas la page) pour rester réutilisable ailleurs.
+   Nommage BEM : bloc « eco-favori » / « eco-panier » + modificateur « --pastille ».
+   Dans Gutenberg (Bouton > Avancé), on met les DEUX classes :
+     eco-favori eco-favori--pastille   ou   eco-panier eco-panier--pastille
+   Figma (PAGE ANNONCE) : rond rose clair de 44px, icône vert foncé de 24px,
+   ombre 0 4px 6px noir 12 %. Le reste (clic, accessibilité) vient de
+   eco-favori / eco-panier et de main.js : rien à refaire.
+   ========================================================================== */
+:is(.eco-favori--pastille, .eco-panier--pastille) {
+  --taille-icone: 1.5rem;                        /* Figma : icône 24px */
+}
+
+/* Le panier sans cercle autour : la pastille rose sert déjà de cercle.
+   Même tracé Figma que plus haut, recentré (viewBox). */
+.eco-panier--pastille {
+  --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5.2 6.25 25 25' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.75 8.75H9.0206C9.49836 8.75 9.73766 8.75 9.93253 8.84498C10.1043 8.92871 10.2512 9.06353 10.3571 9.23448C10.4771 9.42806 10.5204 9.68655 10.6068 10.2025L12.7837 23.1945L23.293 23.1944C23.75 23.1944 23.9792 23.1944 24.1685 23.1055C24.3358 23.0269 24.48 22.8996 24.5871 22.7377C24.7082 22.5547 24.7595 22.3097 24.862 21.8201L26.4452 14.2611C26.6011 13.5168 26.6791 13.1446 26.5935 12.8526C26.5183 12.5965 26.3603 12.3793 26.1506 12.241C25.9115 12.0833 25.5659 12.0833 24.8731 12.0833H11.271M23.8761 28.75C23.3192 28.75 22.8677 28.2525 22.8677 27.6389C22.8677 27.0252 23.3192 26.5278 23.8761 26.5278C24.433 26.5278 24.8845 27.0252 24.8845 27.6389C24.8845 28.2525 24.433 28.75 23.8761 28.75ZM13.792 28.75C13.2351 28.75 12.7836 28.2525 12.7836 27.6389C12.7836 27.0252 13.2351 26.5278 13.792 26.5278C14.349 26.5278 14.8004 27.0252 14.8004 27.6389C14.8004 28.2525 14.349 28.75 13.792 28.75Z'/%3E%3C/svg%3E");
+  --icone-active: var(--icone);
+}
+
+/* La pastille : rond rose clair, icône vert foncé, centrée */
+:is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link {
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--wp--preset--color--accent-clair);   /* #FFDCF6 */
+  color: var(--wp--preset--color--principale);                /* #494C29 */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+  filter: none;                                  /* pas l'ombre du cœur des cartes */
+}
+
+/* Sur le site (pas dans l'éditeur, où le texte doit rester modifiable) :
+   la pastille fait exactement 44 x 44px */
+body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link {
+  width: 2.75rem;                                /* Figma : 44px */
+  height: 2.75rem;
+}
+
+/* Survol : la pastille passe au rose plus foncé, l'icône reste vert foncé
+   (sauf si le bouton est déjà activé : le cœur reste rouge) */
+:is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--accent);         /* #DB79C2 */
+}
+:is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover:not([aria-pressed="true"]) {
+  color: var(--wp--preset--color--principale);
+}
+
+/* Panier ajouté : pastille vert foncé, chariot rose clair
+   (le cœur, lui, devient rouge grâce à la règle eco-favori plus haut) */
+.eco-panier--pastille .wp-block-button__link[aria-pressed="true"] {
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
 }
 
 /* Moins d'animations si l'utilisateur le demande */
