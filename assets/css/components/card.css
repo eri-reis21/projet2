@@ -179,6 +179,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
 /* La pastille : rond rose clair, icône vert foncé, centrée */
 :is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link {
   justify-content: center;
+  gap: 0;              /* le texte caché ne doit pas pousser l'icône à gauche */
   border-radius: 50%;
   background-color: var(--wp--preset--color--accent-clair);   /* #FFDCF6 */
   color: var(--wp--preset--color--principale);                /* #494C29 */
