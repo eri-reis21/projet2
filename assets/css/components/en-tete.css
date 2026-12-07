@@ -70,14 +70,20 @@ header.wp-block-template-part .wp-block-search__inside-wrapper:focus-within {
 }
 
 
-/* --- 2. Seulement sur une page qui COMMENCE par le bandeau d'accueil -----
+/* --- 2. Seulement sur une page qui COMMENCE par une bannière -------------
    :has() veut dire "qui contient". Ici : "le body qui contient un contenu
-   de page dont le premier élément est le bandeau .trok-hero".
+   de page dont le premier élément est une bannière".
+   :is() veut dire "l'une ou l'autre" de ces deux classes :
+     .trok-hero     = bandeau de la page d'accueil (styles dans bandeau-accueil.css)
+     .trok-banniere = bannière des autres pages (ex. Comment ça marche ?),
+                      sans style imposé : tout se règle dans Gutenberg.
+   Dans Gutenberg : bloc Bannière en 1er bloc de la page,
+   Avancé > Classe(s) CSS additionnelle(s) : trok-banniere
    Ainsi, les autres pages ne sont pas touchées.                          */
 
 /* Le header sort du flux de la page (position: absolute) :
    il ne prend plus de place et vient se poser PAR-DESSUS le bandeau.   */
-body:has(.wp-block-post-content > .trok-hero:first-child) header.wp-block-template-part {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) header.wp-block-template-part {
   position: absolute;
   top: 0;
   left: 0;
@@ -92,19 +98,19 @@ body:has(.wp-block-post-content > .trok-hero:first-child) header.wp-block-templa
    (style="margin-top:..." et style="padding-top:...") : un style écrit
    dans l'attribut style="" gagne toujours sur une feuille CSS, sauf si
    on ajoute !important. C'est le seul cas où on l'utilise ici.         */
-body:has(.wp-block-post-content > .trok-hero:first-child) main {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) main {
   margin-top: 0 !important;
 }
-body:has(.wp-block-post-content > .trok-hero:first-child) main > .wp-block-group {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) main > .wp-block-group {
   padding-top: 0 !important;
 }
-body:has(.wp-block-post-content > .trok-hero:first-child) .wp-block-post-content {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) .wp-block-post-content {
   margin-top: 0;
 }
 
 /* Le titre automatique de la page ("Home") est masqué sur cette page :
    le bandeau a déjà son propre titre H1, et une page ne doit avoir
    qu'un seul H1 (accessibilité et référencement).                      */
-body:has(.wp-block-post-content > .trok-hero:first-child) .wp-block-post-title {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) .wp-block-post-title {
   display: none;
 }
