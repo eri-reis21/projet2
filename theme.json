@@ -109,6 +109,13 @@
         { "slug": "l", "name": "L", "size": "4rem" }
       ]
     },
+    "shadow": {
+      "defaultPresets": false,
+      "presets": [
+        { "slug": "bouton", "name": "Bouton", "shadow": "0 4px 6px rgba(0, 0, 0, 0.12)" },
+        { "slug": "carte", "name": "Carte", "shadow": "0 4px 12px rgba(0, 0, 0, 0.12)" }
+      ]
+    },
     "custom": {
       "rayon": "0.5rem",
       "contour": "0.1875rem",
