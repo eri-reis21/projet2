@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Section « Comment ça marche ? » de la PAGE D'ACCUEIL — boutons Acheter / Vendre
+   (Fichier nommé « etapes » comme sa classe, pour ne pas le confondre avec
+   la page Comment ça marche ?, réglée par bandeau-comment-ca-marche.css,
+   qui-sommes-nous.css et parcours.css.)
+   Bloc Gutenberg utilisé : Onglets (Tabs), avec la classe "trok-etapes"
+   (Avancé > Classe(s) CSS additionnelle(s) sur le bloc Tabs).
+   Valeurs Figma : HOME > Section comment ça marche > Frame 153 / Frame 154
+   ========================================================================== */
+
+/* --- La rangée de boutons : centrée, 10px entre les deux ------------------ */
+.trok-etapes .wp-block-tab-list {
+  justify-content: center;
+  gap: 0.625rem;                                     /* Figma : 10px */
+}
+
+/* --- Les deux boutons (style commun) -------------------------------------
+   Figma : 21px de haut, padding 2px 15px, coins 5px, Milligram Light 14px.
+   Calcul de la hauteur : texte 14px x 1.2 = 17px, + 2px en haut et en bas
+   = 21px. La bordure de 1px compte dans ces 2px (1px bordure + 1px padding) :
+   les deux boutons ont ainsi exactement la même hauteur.                  */
+.trok-etapes .wp-block-tab-list button {
+  padding: 1px 0.9375rem;                            /* 1px (+1px de bordure) | 15px */
+  border: 1px solid var(--wp--preset--color--secondaire);   /* contour olive #959663 */
+  border-radius: 5px;
+  background-color: transparent;
+  color: var(--wp--preset--color--secondaire);
+  font-size: var(--wp--preset--font-size--petite);   /* 14px */
+  font-weight: 300;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);        /* Figma : ombre "OMBRE CARD" */
+  transition: background-color var(--wp--custom--transition),
+              color var(--wp--custom--transition);
+}
+
+/* --- Bouton actif (celui dont l'onglet est affiché) ----------------------
+   WordPress lui met l'attribut aria-selected="true" : on s'en sert pour le
+   styler. Figma : fond vert foncé #494C29, texte blanc, ombre plus courte.
+   La bordure prend la couleur du fond : invisible, mais même hauteur.     */
+.trok-etapes .wp-block-tab-list button[aria-selected="true"] {
+  border-color: var(--wp--preset--color--principale);
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);         /* Figma : 0 4px 6px, noir 12 % */
+}
+
+/* WordPress dessine par défaut un trait sous l'onglet actif : on l'enlève,
+   le fond vert suffit à montrer quel bouton est actif. */
+.trok-etapes .wp-block-tab-list button[aria-selected="true"]::before {
+  content: none;
+}
+
+/* Survol du bouton inactif : léger fond rose clair */
+/* (hover: hover) = seulement sur un appareil avec une vraie souris.
+   Sur téléphone, le doigt « survole » l'élément touché et le survol reste
+   bloqué jusqu'au prochain toucher ailleurs : on ne l'active donc pas. */
+@media (hover: hover) {
+  .trok-etapes .wp-block-tab-list button:not([aria-selected="true"]):hover {
+    background-color: var(--wp--preset--color--accent-clair);
+  }
+}
+
+/* Accessibilité : contour visible quand on navigue au clavier (touche Tab) */
+.trok-etapes .wp-block-tab-list button:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   Téléphone : les 4 étapes l'une sous l'autre, en « ligne du temps »
+   Figma : HOME/PHONE > PHONE / HOME / SECTION 1 (402px de large)
+   - à gauche : l'icône dans un rond rose de 42px, reliés par un trait rose
+   - à droite : le titre rose (16px) puis le texte (12px, Light)
+
+   Sur ordinateur, chaque étape est une colonne de la Grille Gutenberg,
+   avec l'icône en bas. Ici on garde les MÊMES blocs (pas de doublon) :
+   le CSS les replace autrement. Les sélecteurs suivent la structure des
+   blocs : Onglets (.trok-etapes) > panneau > Grille > Groupe (= une étape).
+   Ça marche pour les deux onglets, Acheter et Vendre.
+
+   !important : Gutenberg écrit certaines marges et bordures directement
+   dans le HTML (style="..."), qui gagne toujours sauf avec !important.
+   ========================================================================== */
+@media (max-width: 600px) {
+
+  /* La grille de 4 colonnes devient 1 colonne */
+  .trok-etapes .wp-block-tab-panel > .wp-block-group.is-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;                                     /* Figma : ~32px entre deux étapes */
+    padding-left: 0.75rem;                         /* ronds à ~36px du bord (Figma) */
+  }
+
+  /* Une étape : 2 colonnes (rond de 42px | texte), 14px entre les deux */
+  .trok-etapes .wp-block-tab-panel > .is-layout-grid > .wp-block-group {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.625rem 1fr;
+    align-content: start;
+    gap: 0 0.875rem;
+    border-left: 0 !important;                     /* trait vertical de l'ordinateur */
+  }
+
+  /* Le trait rose qui relie les ronds (sauf après la dernière étape) */
+  .trok-etapes .wp-block-tab-panel > .is-layout-grid > .wp-block-group:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 2.625rem;                                 /* part du bas du rond */
+    bottom: -2rem;                                 /* va jusqu'au rond suivant */
+    left: calc(1.3125rem - 1px);                   /* centré sous le rond */
+    width: 2px;
+    background-color: var(--wp--preset--color--accent);
+  }
+
+  /* Titre rose de l'étape (1er paragraphe) */
+  .trok-etapes .is-layout-grid > .wp-block-group > p:first-child {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0 !important;
+    padding: 0.125rem 0.25rem;
+    font-size: 1rem;                               /* Figma : 16px */
+    line-height: 1.2;
+  }
+
+  /* Texte de l'étape (2e paragraphe) */
+  .trok-etapes .is-layout-grid > .wp-block-group > p:nth-child(2) {
+    grid-column: 2;
+    margin: 0.8125rem 0 0 !important;              /* Figma : 13px sous le titre */
+    font-size: 0.75rem;                            /* Figma : 12px */
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  /* L'icône : dans le rond rose, à gauche, en haut de l'étape.
+     (Étape 4 : les icônes sont dans un petit Groupe avec « OU » : on ne
+     garde que la première icône, comme sur Figma.) */
+  .trok-etapes .is-layout-grid > .wp-block-group > :is(figure, .wp-block-group) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.625rem;
+    height: 2.625rem;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    background-color: var(--wp--preset--color--accent);
+  }
+  .trok-etapes .is-layout-grid > .wp-block-group > .wp-block-group > :not(:first-child) {
+    display: none;                                 /* le « OU » et la 2e icône */
+  }
+  .trok-etapes .is-layout-grid > .wp-block-group > .wp-block-group > figure {
+    margin: 0 !important;
+  }
+
+  /* L'icône rose devient blanche (filtre) et tient dans le rond */
+  .trok-etapes .is-layout-grid > .wp-block-group img {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+}

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Section « Recommandations » (page d'accueil)
+   Bloc Gutenberg : Groupe avec la classe "trok-recos", qui contient
+   le titre et une Grille de cartes d'annonces (style « eco-card »).
+   ========================================================================== */
+
+/* --- Téléphone (Figma : HOME/PHONE > SECTION RECOMMANDATIONS) -------------
+   Figma ne montre que 2 cartes côte à côte (la description est déjà
+   cachée sur téléphone par card.css, pour toutes les cartes du site) :
+   on cache les cartes à partir de la 3e (nth-child(n+3) = « la 3e et
+   toutes les suivantes »).
+   Le lien « En savoir plus » reste : c'est lui qui ouvre l'annonce.     */
+@media (max-width: 600px) {
+  .trok-recos .is-layout-grid > :nth-child(n+3) {
+    display: none;
+  }
+
+  /* Titre de la section : sur téléphone, Figma utilise le style « H3 phone »
+     (Milligram Regular 24px) au lieu de Tanker.
+     !important sur la taille : la taille choisie dans Gutenberg (Titre 2)
+     est écrite par WordPress avec !important, il faut la même force. */
+  .trok-recos .wp-block-heading {
+    font-family: var(--wp--preset--font-family--texte);
+    font-size: 1.5rem !important;                  /* 24px */
+    font-weight: 400;
+    line-height: 1.2;
+  }
+}

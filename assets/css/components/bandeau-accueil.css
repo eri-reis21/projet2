@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Bandeau d'accueil (pattern : patterns/bandeau-accueil.php)
+   Bandeau d'accueil : bloc Bannière avec la classe "trok-hero"
+   (page d'accueil, construite dans Gutenberg).
    Valeurs reprises de Figma : HOME > Section hero (maquette 1440px de large)
    ========================================================================== */
 
@@ -74,9 +75,14 @@
   color: var(--wp--preset--color--secondaire);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
-.trok-hero .trok-hero__btn-principal .wp-block-button__link:hover {
-  background-color: var(--wp--preset--color--accent);
-  color: var(--wp--preset--color--fond);
+/* (hover: hover) = seulement sur un appareil avec une vraie souris.
+   Sur téléphone, le doigt « survole » l'élément touché et le survol reste
+   bloqué jusqu'au prochain toucher ailleurs : on ne l'active donc pas. */
+@media (hover: hover) {
+  .trok-hero .trok-hero__btn-principal .wp-block-button__link:hover {
+    background-color: var(--wp--preset--color--accent);
+    color: var(--wp--preset--color--fond);
+  }
 }
 
 /* Bouton transparent : contour blanc 1px, texte blanc */
@@ -85,9 +91,12 @@
   border: 1px solid var(--wp--preset--color--fond);
   color: var(--wp--preset--color--fond);
 }
-.trok-hero .trok-hero__btn-secondaire .wp-block-button__link:hover {
-  background-color: var(--wp--preset--color--fond);
-  color: var(--wp--preset--color--principale);
+/* (hover: hover) : voir plus haut. */
+@media (hover: hover) {
+  .trok-hero .trok-hero__btn-secondaire .wp-block-button__link:hover {
+    background-color: var(--wp--preset--color--fond);
+    color: var(--wp--preset--color--principale);
+  }
 }
 
 /* --- Étiquette "Généré par IA" en bas à droite ---------------------------
@@ -106,13 +115,62 @@
   line-height: 1.3;
 }
 
-/* --- Mobile : boutons l'un sous l'autre, pleine largeur ------------------ */
+/* --- Mobile : tout centré (Figma : HOME/PHONE > Section hero, 402px) -----
+   Sur ordinateur le texte est aligné à gauche ; sur téléphone, Figma
+   centre le titre, le texte et les boutons. Un seul titre dans Gutenberg :
+   c'est le CSS qui change l'alignement selon la largeur de l'écran.      */
 @media (max-width: 600px) {
+  /* Figma : le bandeau remplit tout l'écran du téléphone (880px de haut).
+     100svh = 100 % de la hauteur visible de l'écran (« small viewport
+     height » : ne saute pas quand la barre d'adresse du téléphone bouge).
+     Titre à 194px du haut, texte à 10px des bords (titre de 381px de large). */
+  .wp-block-cover.trok-hero {
+    min-height: 100svh;
+    padding: 12.125rem 0.625rem 4rem;   /* 194px | 10px */
+  }
+
+  /* Le bloc de contenu se place au milieu du bandeau */
+  .trok-hero .wp-block-cover__inner-container {
+    margin: 0 auto;
+  }
+
+  .trok-hero .trok-hero__titre,
+  .trok-hero .trok-hero__texte {
+    text-align: center;
+  }
+
+  /* Titre : style Figma « H1 PHONE » = Tanker 64px.
+     (La taille fluide de theme.json descend à 40px sur téléphone : trop petit.) */
+  .trok-hero .trok-hero__titre {
+    font-size: 4rem;                    /* 64px */
+    /* Le thème parent met « text-wrap: pretty » sur les titres : le
+       navigateur coupait « ICI, RIEN NE / SE PERD, ». Avec « wrap »,
+       il coupe comme Figma : « ICI, RIEN NE SE / PERD, ». */
+    text-wrap: wrap;
+  }
+
+  /* Texte : style « P PHONE » = 14px, 306px de large, 39px sous le titre */
+  .trok-hero .trok-hero__texte {
+    max-width: 19.125rem;               /* 306px */
+    margin: 2.4375rem auto 0;           /* 39px */
+    font-size: 0.875rem;                /* 14px */
+  }
+
+  /* Boutons l'un sous l'autre, centrés, 277px de large (Figma),
+     40px sous le texte, 20px entre les deux */
   .trok-hero .trok-hero__boutons {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
+    gap: 1.25rem;                       /* 20px */
+    margin-top: 2.5rem;                 /* 40px */
   }
+  .trok-hero .wp-block-button {
+    width: 17.3125rem;                  /* 277px */
+    max-width: 100%;
+  }
+  /* Style Figma « bouton mobile » : 16px */
   .trok-hero .wp-block-button__link {
     width: 100%;
+    font-size: 1rem;
   }
 }

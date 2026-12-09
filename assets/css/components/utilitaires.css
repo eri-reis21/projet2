@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Petites classes réutilisables (à poser dans Gutenberg :
+   Avancé > Classe(s) CSS additionnelle(s))
+   ========================================================================== */
+
+/* --- trok-centre-mobile ---------------------------------------------------
+   Sur ordinateur, les titres de section sont alignés à gauche ; sur
+   téléphone, Figma les centre. Gutenberg ne permet pas un alignement
+   différent selon l'écran : cette classe centre le texte du bloc (et de
+   tout ce qu'il contient) seulement sur téléphone.
+   Utilisée sur : le Groupe « Comment ça marche ? », le titre du plan du campus,
+   le titre des recommandations.                                          */
+@media (max-width: 600px) {
+  .trok-centre-mobile,
+  .trok-centre-mobile * {
+    text-align: center;
+  }
+
+  /* Un paragraphe avec une marge intérieure d'un seul côté (réglée dans
+     Gutenberg pour l'ordinateur) serait décalé : le texte se centrerait
+     dans une boîte poussée vers la gauche. Sur téléphone, on enlève ces
+     marges intérieures gauche/droite pour que le texte soit vraiment au
+     milieu. (!important : Gutenberg écrit cette marge dans style="".) */
+  .trok-centre-mobile > p {
+    padding-inline: 0 !important;
+  }
+}

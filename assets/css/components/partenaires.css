@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Section « Nos partenaires » (page d'accueil)
+   Bloc Gutenberg : Groupe avec la classe "trok-partenaires", qui contient
+   le titre et une Rangée de 5 logos.
+   ========================================================================== */
+
+/* --- Téléphone (Figma : HOME/PHONE > SECTION NOS PARTENAIRES) -------------
+   Sur l'ordinateur, il y a beaucoup d'espace entre les logos. Sur un
+   téléphone, cet espace écrasait les logos (23 à 46px de large).
+   Figma : logos sur toute la largeur, ~5px entre eux, ~45px de haut.     */
+@media (max-width: 600px) {
+  .trok-partenaires .wp-block-group.is-nowrap {
+    justify-content: space-between;
+    gap: 0.3125rem;                                /* 5px */
+  }
+  .trok-partenaires .wp-block-image {
+    flex: 0 1 auto;
+    min-width: 0;                                  /* autorise à rétrécir si besoin */
+  }
+  .trok-partenaires .wp-block-image img {
+    width: auto;
+    max-width: 100%;
+    height: 2.75rem;                               /* 44px : même hauteur pour tous */
+    object-fit: contain;
+  }
+}
