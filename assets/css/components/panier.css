@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Page « Panier »
+   Classes à mettre dans Gutenberg (Avancé > Classe(s) CSS additionnelle(s)) :
+     trok-panier__article  chacun des groupes d'article (photo, texte, prix, ligne)
+     trok-panier__actions  groupe des boutons « Continuer le shopping » et
+                           « Passer la commande »
+   Les recommandations utilisent la classe "trok-recos" (voir recos.css).
+   Le Total du bas est une Rangée réglée dans Gutenberg (espace entre),
+   masquée sur ordinateur et tablette : pas besoin de CSS.
+   Sur ordinateur, tout reste réglé dans Gutenberg : ce fichier ne contient
+   que la version téléphone.
+   ========================================================================== */
+
+/* --- Téléphone (Figma : Panier/PHONE) -------------------------------------
+   Beaucoup de !important ici : Gutenberg écrit les tailles et les marges
+   avec des classes « has-… » (qui ont !important) ou dans style="".      */
+@media (max-width: 600px) {
+
+  /* 1. Un article = une ligne : photo 95px à gauche, texte, prix à droite.
+     WordPress empile les colonnes sur téléphone (flex-basis: 100% !important
+     sur « .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column ») :
+     il faut un sélecteur au moins aussi précis pour reprendre la main.    */
+  .trok-panier__article {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+  }
+  /* Le premier article : 18px sous la ligne du titre (Figma). */
+  :not(.trok-panier__article) + .trok-panier__article {
+    margin-top: 1.125rem !important;
+  }
+  .trok-panier__article > .wp-block-columns {
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+  .trok-panier__article .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+    flex: 0 0 auto !important;                  /* chaque colonne : la taille de son contenu */
+    width: auto !important;                     /* WordPress les force à 100% sur téléphone */
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Colonne 1 : la photo, carré de 95px, coins arrondis de 5px */
+  .trok-panier__article .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:first-child {
+    flex-basis: 5.9375rem !important;           /* 95px */
+  }
+  .trok-panier__article .wp-block-image {
+    margin: 0 !important;
+  }
+  .trok-panier__article .wp-block-image img {
+    width: 5.9375rem !important;
+    height: 5.9375rem !important;
+    object-fit: cover;                          /* recadre sans déformer */
+    border-radius: 5px;
+  }
+
+  /* Colonne 2 : le texte prend toute la place restante.
+     26px entre la photo et le texte, 8px avant le prix (Figma). */
+  .trok-panier__article .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:nth-child(2) {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    padding-inline: 1.625rem 0.5rem !important;
+  }
+  /* En bloc (et plus en colonne flex) pour que les 2 paragraphes de la
+     description se suivent sur la même ligne, comme un seul texte. */
+  .trok-panier__article .is-vertical {
+    display: block !important;
+  }
+  .trok-panier__article h3 {
+    margin: 0 !important;
+    font-size: 1.125rem !important;             /* 18px */
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .trok-panier__article .is-vertical > p {
+    margin: 0 !important;
+    font-size: 0.75rem !important;              /* 12px (style « small ») */
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  /* 1er paragraphe = l'état (« Très bon état », en rose) */
+  .trok-panier__article .is-vertical > p:first-of-type {
+    margin-block: 0.3125rem 0.4375rem !important;
+  }
+  /* Les suivants = la description : à la suite l'un de l'autre */
+  .trok-panier__article .is-vertical > p:nth-of-type(n+2) {
+    display: inline;
+  }
+  .trok-panier__article .is-vertical > p:nth-of-type(n+3)::before {
+    content: " ";                               /* l'espace entre les deux phrases */
+  }
+
+  /* Colonne 3 : le prix, en haut à droite, 16px */
+  .trok-panier__article .wp-block-column:last-child p {
+    margin: 0 !important;
+    font-size: 1rem !important;
+    line-height: 1.35;
+  }
+
+  /* 2. Lignes de séparation : courtes entre les articles (elles commencent
+     sous le texte, à 119px du bord), pleine largeur après le dernier. */
+  .trok-panier__article > .wp-block-separator {
+    width: auto !important;
+    max-width: none !important;
+    margin: 1.625rem 0 0.9375rem 7.4375rem !important;
+  }
+  /* « le dernier article » = celui qui n'est pas suivi d'un autre article */
+  .trok-panier__article:not(:has(+ .trok-panier__article)) > .wp-block-separator {
+    margin: 1.3125rem 0 0 !important;
+  }
+
+  /* 3. Boutons : « Passer la commande » d'abord, au centre,
+     puis « Continuer le shopping » en simple lien souligné.
+     column-reverse = en colonne, mais en partant de la dernière : la
+     colonne du bouton « Passer la commande » passe en premier. */
+  .trok-panier__actions {
+    margin-top: 2.0625rem !important;
+    margin-bottom: 7.5rem !important;           /* Figma : 120px avant « Recommandations » */
+    padding-block: 0 !important;
+  }
+  .trok-panier__actions .wp-block-columns {
+    flex-direction: column-reverse !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+  }
+  /* padding: 0 : dans Gutenberg, la colonne de « Passer la commande » a une
+     marge intérieure gauche de 530px (pour pousser le bouton à droite sur
+     ordinateur). Sur un écran de 402px, c'est elle qui faisait déborder la page. */
+  .trok-panier__actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+  /* Les Rangées et Boutons autour : centrés, à la taille de leur contenu.
+     padding: 0 : la Rangée de « Continuer le shopping » a 32px de marge
+     intérieure à gauche dans Gutenberg, qui décalait le lien vers la droite. */
+  .trok-panier__actions .wp-block-group,
+  .trok-panier__actions .wp-block-buttons {
+    justify-content: center !important;
+    width: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .trok-panier__actions .wp-block-button__link {
+    font-family: var(--wp--preset--font-family--texte);
+    font-size: 1rem !important;
+    font-weight: 300;
+    white-space: nowrap;                        /* le texte reste sur une ligne */
+  }
+  /* Bouton plein : rose clair, 179 x 40px */
+  .trok-panier__actions .is-style-fill .wp-block-button__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 11.1875rem;                          /* 179px */
+    height: 2.5rem;                             /* 40px */
+    padding: 0 !important;
+    border-radius: 5px !important;
+    background-color: var(--wp--preset--color--accent-clair) !important;
+    color: var(--wp--preset--color--principale) !important;
+  }
+  /* Bouton contour : devient un lien souligné (trait de Figma sous le texte) */
+  .trok-panier__actions .is-style-outline .wp-block-button__link {
+    padding: 0 0 0.25rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid currentColor !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+}

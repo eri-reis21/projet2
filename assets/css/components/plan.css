@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Section « Ton point TROK le plus proche ! » (page d'accueil)
+   Bloc Gutenberg : Groupe avec la classe "trok-plan", qui contient
+   un titre et l'image du plan du campus.
+   (Fichier nommé « plan » et pas « carte » pour ne pas le confondre avec
+   card.css, qui règle les cartes d'annonces.)
+   ========================================================================== */
+
+/* --- Téléphone (Figma : HOME/PHONE > SECTION CARTE) -----------------------
+   Sur ordinateur le plan est en paysage ; sur téléphone, Figma le montre
+   en hauteur (372 x 429px) avec des coins arrondis. On garde la même image :
+   object-fit: cover le recadre sans le déformer.                          */
+@media (max-width: 600px) {
+  .trok-plan .wp-block-image img {
+    width: 100%;
+    aspect-ratio: 372 / 429;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+}

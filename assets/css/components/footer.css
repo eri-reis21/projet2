@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Pied de page (fait dans l'éditeur de site de Gutenberg)
+   Classes posées dans Gutenberg (Avancé > Classe(s) CSS additionnelle(s)) :
+     trok-footer        = le Groupe principal du pied de page
+     trok-footer__liens = le Groupe des 4 colonnes de liens
+     trok-footer__bas   = le Groupe du bas (copyright + logo)
+   « .trok-footer » devant les éléments : rend les règles plus précises que
+   la mise en page écrite par Gutenberg (alignement à droite), pour passer devant.
+   ========================================================================== */
+
+/* --- Téléphone (Figma : composant « footer mobile color », 402 x 332px) ---
+   - les 4 colonnes de liens sur UNE ligne, en Tanker 13px ;
+   - en bas, le grand logo TROK' sur presque toute la largeur ;
+   - pas de copyright sur la maquette téléphone.                          */
+@media (max-width: 600px) {
+  .trok-footer .trok-footer__liens {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .trok-footer .trok-footer__liens > .wp-block-group {
+    gap: 0.5rem;
+  }
+  .trok-footer__liens p {
+    font-size: 0.8125rem;                          /* 13px */
+    white-space: nowrap;
+  }
+
+  .trok-footer__bas > p {
+    display: none;                                 /* le copyright */
+  }
+  .trok-footer__bas .wp-block-image {
+    width: 100%;
+  }
+  .trok-footer__bas .wp-block-image img {
+    width: 100% !important;                        /* largeur écrite par Gutenberg dans style="" */
+    height: auto !important;
+  }
+}

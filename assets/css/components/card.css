@@ -81,11 +81,16 @@
   cursor: pointer;
   transition: color var(--wp--custom--transition), transform var(--wp--custom--transition);
 }
-.eco-favori .wp-block-button__link:hover,
-.eco-panier .wp-block-button__link:hover {
-  background: none;
-  color: var(--wp--preset--color--accent-clair);
-  transform: scale(1.1);
+/* (hover: hover) = seulement sur un appareil avec une vraie souris.
+   Sur téléphone, le doigt « survole » l'élément touché et le survol reste
+   bloqué jusqu'au prochain toucher ailleurs : on ne l'active donc pas. */
+@media (hover: hover) {
+  .eco-favori .wp-block-button__link:hover,
+  .eco-panier .wp-block-button__link:hover {
+    background: none;
+    color: var(--wp--preset--color--accent-clair);
+    transform: scale(1.1);
+  }
 }
 .eco-favori .wp-block-button__link::before,
 .eco-panier .wp-block-button__link::before {
@@ -137,9 +142,12 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
 
 /* Survol : la partie verte devient rose (1re carte de la maquette Figma)
    et la carte monte légèrement. */
-.wp-block-group:is(.eco-card, .is-style-eco-card):hover {
-  background-color: var(--wp--preset--color--accent);   /* #DB79C2 */
-  transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
+/* (hover: hover) : voir plus haut. */
+@media (hover: hover) {
+  .wp-block-group:is(.eco-card, .is-style-eco-card):hover {
+    background-color: var(--wp--preset--color--accent);   /* #DB79C2 */
+    transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
+  }
 }
 
 /* Focus clavier : même rose que le survol, pour voir où on est.
@@ -196,11 +204,14 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
 
 /* Survol : la pastille passe au rose plus foncé, l'icône reste vert foncé
    (sauf si le bouton est déjà activé : le cœur reste rouge) */
-:is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover {
-  background-color: var(--wp--preset--color--accent);         /* #DB79C2 */
-}
-:is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover:not([aria-pressed="true"]) {
-  color: var(--wp--preset--color--principale);
+/* (hover: hover) : voir plus haut. */
+@media (hover: hover) {
+  :is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover {
+    background-color: var(--wp--preset--color--accent);         /* #DB79C2 */
+  }
+  :is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover:not([aria-pressed="true"]) {
+    color: var(--wp--preset--color--principale);
+  }
 }
 
 /* Panier ajouté : pastille vert foncé, chariot rose clair
@@ -217,5 +228,108 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
   }
   .wp-block-group:is(.eco-card, .is-style-eco-card):hover {
     transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   Téléphone : cartes de 140 x 233px, 2 par ligne
+   Figma : composant « Cards mobile » (305 x 233px = 2 cartes de 140px
+   + 25px d'écart), le même sur toutes les pages téléphone (accueil,
+   annonces…) : c'est donc ici, dans le composant carte, qu'on le règle.
+   Figma : photo 140 x 135px, titre 16px, état 12px Light, prix 16px,
+   panier 23px, cœur 18px, texte à 5px du bord.
+   ========================================================================== */
+@media (max-width: 600px) {
+
+  /* La Grille qui contient des cartes : 2 colonnes de 140px, centrées.
+     :has() = « la grille qui contient directement une carte ». */
+  .wp-block-group.is-layout-grid:has(> :is(.eco-card, .is-style-eco-card)) {
+    grid-template-columns: repeat(2, 8.75rem);    /* 2 x 140px */
+    justify-content: center;
+    gap: 2rem 1.5625rem;                          /* 32px entre les lignes, 25px entre les cartes */
+  }
+
+  /* La carte : 233px de haut minimum ; en colonne pour pouvoir pousser
+     le prix tout en bas (margin-top: auto plus bas) */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) {
+    display: flex;
+    flex-direction: column;
+    min-height: 14.5625rem;                       /* 233px */
+    padding-bottom: 0.5rem;
+  }
+  /* width: 100% : en colonne (flex), WordPress centre chaque bloc avec des
+     marges automatiques, ce qui les rétrécissait (photo de 38px de large !).
+     Ici chaque bloc reprend toute la largeur de la carte. */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > * {
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-image, .wp-block-cover) {
+    padding-inline: 0.3125rem;                    /* 5px */
+  }
+
+  /* La photo : 135px de haut, cœur à 6px du coin */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover,
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-image img {
+    aspect-ratio: auto;
+    height: 8.4375rem;                            /* 135px */
+  }
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover {
+    padding: 0.375rem;                            /* 6px */
+  }
+
+  /* Tailles de texte : les tailles choisies dans Gutenberg (Petite, Prix…)
+     sont écrites par WordPress avec !important (classes « has-…-font-size »).
+     Pour les remplacer sur téléphone, il faut aussi !important. */
+
+  /* Titre (1er texte sous la photo) : 16px, à 3px de la photo */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > :is(.wp-block-image, .wp-block-cover) + p {
+    margin-top: 0.1875rem;
+    font-size: 1rem !important;
+  }
+  /* État et campus (2e texte) : 12px Light */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > p:nth-of-type(2) {
+    font-size: 0.75rem !important;
+    font-weight: 300;
+  }
+  /* Description (3e texte) : absente de la carte téléphone de Figma.
+     :not(:last-of-type) = sauf si c'est le dernier texte de la carte : si une
+     carte n'a pas de description, on ne cache pas « En savoir plus » par erreur. */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > p:nth-of-type(3):not(:last-of-type) {
+    display: none;
+  }
+
+  /* Ligne du prix : poussée tout en bas de la carte, prix en 16px */
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-group:last-child {
+    margin-top: auto;
+    align-items: center;
+  }
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-group:last-child p {
+    font-size: 1rem !important;
+  }
+
+  /* Le titre juste au-dessus d'une grille de cartes (ex. « Meubles »,
+     « Informatique »…) : même largeur que les 2 cartes (305px), centré, et
+     décalé de 5px comme le texte des cartes -> il commence pile au-dessus
+     du texte des cartes. Marche pour un Titre, un Paragraphe ou une Rangée
+     (titre + étiquette « Nouveauté »).
+     :has(+ …) = « le bloc suivi directement d'une grille de cartes ».
+     On exclut : une autre grille de cartes, un bloc Colonnes, et les titres
+     centrés sur téléphone (trok-centre-mobile, ex. titre des recos). */
+  :is(h1, h2, h3, h4, h5, h6, p, .wp-block-group:not(.is-layout-grid)):not(.trok-centre-mobile):has(+ .wp-block-group.is-layout-grid > :is(.eco-card, .is-style-eco-card)) {
+    max-width: 19.0625rem;                        /* 305px */
+    margin-inline: auto !important;               /* WordPress écrit déjà ses marges avec !important */
+    padding-inline: 0.3125rem;                    /* 5px */
+    box-sizing: border-box;
+  }
+
+  /* Icônes plus petites sur la carte téléphone */
+  :is(.eco-card, .is-style-eco-card) .eco-panier {
+    --taille-icone: 1.4375rem;                    /* 23px */
+  }
+  :is(.eco-card, .is-style-eco-card) .eco-favori {
+    --taille-icone: 1.125rem;                     /* 18px */
   }
 }

@@ -75,15 +75,15 @@ header.wp-block-template-part .wp-block-search__inside-wrapper:focus-within {
    de page dont le premier élément est une bannière".
    :is() veut dire "l'une ou l'autre" de ces deux classes :
      .trok-hero     = bandeau de la page d'accueil (styles dans bandeau-accueil.css)
-     .trok-banniere = bannière des autres pages (ex. Comment ça marche ?),
-                      sans style imposé : tout se règle dans Gutenberg.
+     .trok-bandeau-comment-ca-marche = bandeau de la page Comment ça marche ?
+                      (styles téléphone dans bandeau-comment-ca-marche.css).
    Dans Gutenberg : bloc Bannière en 1er bloc de la page,
-   Avancé > Classe(s) CSS additionnelle(s) : trok-banniere
+   Avancé > Classe(s) CSS additionnelle(s) : trok-bandeau-comment-ca-marche
    Ainsi, les autres pages ne sont pas touchées.                          */
 
 /* Le header sort du flux de la page (position: absolute) :
    il ne prend plus de place et vient se poser PAR-DESSUS le bandeau.   */
-body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) header.wp-block-template-part {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) header.wp-block-template-part {
   position: absolute;
   top: 0;
   left: 0;
@@ -98,19 +98,136 @@ body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) h
    (style="margin-top:..." et style="padding-top:...") : un style écrit
    dans l'attribut style="" gagne toujours sur une feuille CSS, sauf si
    on ajoute !important. C'est le seul cas où on l'utilise ici.         */
-body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) main {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) main {
   margin-top: 0 !important;
 }
-body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) main > .wp-block-group {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) main > .wp-block-group {
   padding-top: 0 !important;
 }
-body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) .wp-block-post-content {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) .wp-block-post-content {
   margin-top: 0;
 }
 
 /* Le titre automatique de la page ("Home") est masqué sur cette page :
    le bandeau a déjà son propre titre H1, et une page ne doit avoir
    qu'un seul H1 (accessibilité et référencement).                      */
-body:has(.wp-block-post-content > :is(.trok-hero, .trok-banniere):first-child) .wp-block-post-title {
+body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) .wp-block-post-title {
   display: none;
+}
+
+
+/* --- 3. Version téléphone et tablette (Figma : « nav mobile color » + « Menu burger ») --
+   Le bouton burger et l'ouverture du menu sont ceux du bloc Navigation de
+   WordPress (réglage Navigation > Affichage > Superposition : Mobile).
+   WordPress passe en menu burger seulement sous 600px de large. Mais la barre
+   d'ordinateur (logo + 3 liens + recherche + icônes) a besoin d'environ
+   1200px pour tenir sur une ligne : en dessous, les liens passaient à la
+   ligne et la barre débordait sur la page. Figma n'a que deux maquettes
+   (ordinateur 1440px, téléphone 402px) : pour les tailles entre les deux
+   (tablettes, petits écrans), on garde donc la version téléphone jusqu'à
+   1199px.
+
+   Deux classes posées dans Gutenberg (Avancé > Classe(s) CSS additionnelle(s)) :
+     trok-entete__outils = groupe recherche + icônes compte/panier du header
+                           (caché sur téléphone : tout passe dans le menu)
+     trok-nav__mobile    = éléments ajoutés DANS le bloc Navigation (recherche,
+                           Mon compte, Mon panier) : visibles seulement dans le
+                           menu du téléphone                                   */
+
+/* Sur ordinateur, les éléments réservés au téléphone sont cachés.
+   WordPress range la recherche dans un <li> : on cache aussi ce <li>
+   (« li qui contient un élément .trok-nav__mobile »), sinon il laisse un trou. */
+@media (min-width: 1200px) {
+  .wp-block-navigation .trok-nav__mobile,
+  .wp-block-navigation li:has(> .trok-nav__mobile) {
+    display: none;
+  }
+}
+
+/* Entre 600 et 1199px, WordPress afficherait la barre d'ordinateur :
+   on lui fait afficher son bouton burger et cacher les liens à la place.
+   (« .wp-block-navigation » devant : rend la règle plus précise que celle
+   de WordPress, pour qu'elle passe devant.) */
+@media (min-width: 600px) and (max-width: 1199px) {
+  .wp-block-navigation .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: flex;
+  }
+  .wp-block-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+
+  /* La barre : 10px des bords (Figma), un peu moins d'espace en haut */
+  header.wp-block-template-part {
+    padding: 1.25rem 0.625rem 0;
+  }
+  body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) header.wp-block-template-part {
+    padding-top: 1.25rem;
+  }
+
+  /* Marges intérieures de la barre : logo à 14px du bord, burger à 26px.
+     Celles de l'ordinateur sont écrites dans le HTML par Gutenberg
+     (style="padding:..."), d'où le !important pour les remplacer ici. */
+  header.wp-block-template-part > .wp-block-group {
+    padding: 0 1.625rem 0 0.875rem !important;
+  }
+
+  /* Recherche et icônes : cachées dans la barre (elles sont dans le menu) */
+  /* (sans « header… » devant : ainsi la règle marche aussi dans l'aperçu
+     téléphone de l'éditeur de l'en-tête, où cette balise n'existe pas)
+     « .wp-block-group » devant : WordPress écrit « body .is-layout-flex
+     { display: flex } », plus précise qu'une classe seule. Avec deux
+     classes, notre règle passe devant et la Rangée est bien cachée. */
+  .wp-block-group.trok-entete__outils {
+    display: none;
+  }
+
+  /* Le logo ne doit jamais être écrasé par le reste de la barre */
+  header.wp-block-template-part .wp-block-image {
+    flex-shrink: 0;
+  }
+
+  /* Le menu ouvert : un panneau sur 75% de l'écran, à droite
+     (Figma : 303px sur 402px), au lieu du plein écran de WordPress.
+     Maximum 400px, pour qu'il ne prenne pas toute une tablette. */
+  .wp-block-navigation__responsive-container.is-menu-open {
+    left: auto;
+    width: 75%;
+    max-width: 25rem;
+    padding: 5.125rem 0.6875rem 2rem 1.0625rem;   /* Figma : recherche à 82px du haut */
+  }
+
+  /* Les liens : alignés à droite, en Tanker 35px (Figma « H2 PHONE »).
+     Sélecteur long exprès : WordPress écrit déjà une règle très précise
+     pour ce menu (alignement centré, écart de 88px de l'ordinateur),
+     la nôtre doit l'être encore plus pour passer devant. */
+  .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
+    align-items: flex-end;
+    gap: 1.3125rem;                                /* 21px entre les liens */
+    text-align: right;
+  }
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+    font-family: var(--wp--preset--font-family--titre);
+    font-size: 2.1875rem;                          /* 35px */
+    line-height: 1;
+  }
+
+  /* La recherche dans le menu : toute la largeur, 35px de haut,
+     loupe à gauche comme sur Figma */
+  .wp-block-navigation__responsive-container.is-menu-open li:has(> .wp-block-search) {
+    align-self: stretch;
+    margin-bottom: 0.25rem;
+  }
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-search {
+    width: 100%;
+  }
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-search__inside-wrapper {
+    flex-direction: row-reverse;
+    height: 2.1875rem;
+  }
+  .wp-block-navigation__responsive-container.is-menu-open .wp-block-search__input {
+    color: var(--wp--preset--color--principale);
+  }
 }

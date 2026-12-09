@@ -151,9 +151,94 @@
   }
 }
 
-/* --- Téléphone : une colonne ----------------------------------------------- */
-@media (max-width: 34rem) {
+/* --- Téléphone (Figma : Comment ça marche ?/PHONE > section 3) ----------
+   Chaque étape est « couchée » : une ligne de 324 x 107px, avec la forme
+   du chiffre à gauche (111px) et la forme du texte à droite.
+   Les 4 lignes s'empilent. Les blocs Gutenberg ne changent pas : on passe
+   seulement l'étape de flex-direction: column à row.
+   Écart voulu avec Figma : à l'étape 3, Gutenberg met le titre ET la
+   description dans le cercle (comme sur ordinateur). Un cercle de 111px
+   est trop petit : à droite, la forme devient une pilule plus large.   */
+@media (max-width: 600px) {
   .trok-parcours {
-    grid-template-columns: 14.375rem;
+    grid-template-columns: minmax(0, 20.25rem);   /* 324px */
+    row-gap: 0.125rem;                            /* 2px : Figma, les lignes se touchent presque */
+  }
+
+  /* Couleur du texte et des chiffres : rose clair sur le vert (Figma
+     téléphone ; blanc sur ordinateur). La 4e étape garde son texte vert. */
+  .trok-parcours__etape:not(.trok-parcours__etape--finale) {
+    --parcours-texte: var(--wp--preset--color--accent-clair);   /* #FFDCF6 */
+  }
+
+  .trok-parcours__etape {
+    flex-direction: row;
+    height: auto;
+    min-height: 6.6875rem;                        /* 107px : hauteur des ronds Figma */
+  }
+
+  .trok-parcours__forme {
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+  }
+  /* 1re forme (le chiffre) : 111px ; 2e forme (le texte) : le reste.
+     aspect-ratio: auto : le cercle n'est plus un rond parfait, il prend
+     la hauteur de la ligne (111 x 107px, comme sur Figma). */
+  .trok-parcours__forme:first-child:not(:last-child) {
+    flex: 0 0 6.9375rem;                          /* 111px */
+    aspect-ratio: auto;
+  }
+  .trok-parcours__forme:last-child:not(:first-child) {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+  /* Le chevauchement de 5px se fait maintenant sur le côté */
+  .trok-parcours__forme + .trok-parcours__forme {
+    margin-top: 0;
+    margin-left: -0.3125rem;
+  }
+  /* On annule les espaces d'ordinateur autour du chiffre */
+  .trok-parcours__forme--cercle:has(> .trok-parcours__numero),
+  .trok-parcours__forme--pilule:has(> .trok-parcours__numero:first-child) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Étape 2 (une seule pilule) : chiffre à gauche, titre et texte à droite.
+     Grille de 2 colonnes : le chiffre occupe les 2 lignes de la 1re. */
+  .trok-parcours__forme:has(> .trok-parcours__numero + .trok-parcours__titre) {
+    display: grid;
+    grid-template-columns: 5.6875rem 1fr;         /* 91px pour le chiffre */
+    align-content: center;
+    align-items: center;
+  }
+  .trok-parcours__forme > .trok-parcours__numero:has(+ .trok-parcours__titre) {
+    grid-row: 1 / span 2;
+  }
+  .trok-parcours__numero + .trok-parcours__titre {
+    margin-top: 0;
+  }
+  /* Le chiffre est plus haut que le titre + le texte : on colle le titre
+     en bas de sa ligne et le texte en haut de la sienne, pour qu'ils
+     restent ensemble au milieu de la pilule. */
+  .trok-parcours__forme > .trok-parcours__numero + .trok-parcours__titre {
+    align-self: end;
+  }
+  .trok-parcours__forme > .trok-parcours__numero ~ .trok-parcours__texte {
+    align-self: start;
+  }
+
+  /* Textes : chiffre 96px, titre 14px (« P PHONE »), texte 12px (« small ») */
+  .trok-parcours__numero {
+    font-size: 6rem;                              /* 96px */
+    line-height: 1;
+  }
+  .trok-parcours .trok-parcours__titre {
+    font-size: 0.875rem;                          /* 14px */
+  }
+  .trok-parcours__texte {
+    margin-top: 0.25rem !important;
+    font-size: 0.75rem;                           /* 12px */
+    font-weight: 300;
   }
 }
