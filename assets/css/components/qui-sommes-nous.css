@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Section « Qui sommes-nous ? » (page Comment ça marche ?)
+   Blocs Gutenberg :
+     trok-qui-sommes-nous            Groupe du titre, du sous-titre et du texte
+     trok-qui-sommes-nous__valeurs   Groupe des 3 étiquettes
+                                     (Durable, Accessible, Solidaire)
+   ========================================================================== */
+
+/* --- Téléphone (Figma : Comment ça marche ?/PHONE > section 2) -----------
+   Tout est centré ; les 3 étiquettes restent sur une seule ligne.
+   !important sur les tailles : les tailles choisies dans Gutenberg
+   (classes « has-…-font-size ») sont écrites avec !important.          */
+@media (max-width: 600px) {
+  .trok-qui-sommes-nous,
+  .trok-qui-sommes-nous * {
+    text-align: center;
+  }
+  /* Le Groupe empilé aligne ses blocs à gauche : on les centre */
+  .trok-qui-sommes-nous .is-vertical {
+    align-items: center;
+  }
+
+  /* Titre : style « H2 PHONE » = Tanker 34.84px */
+  .trok-qui-sommes-nous h2 {
+    font-size: 2.1775rem !important;
+  }
+  /* Sous-titre : style « H3 phone » = Milligram 24px */
+  .trok-qui-sommes-nous .has-titre-3-font-size {
+    font-size: 1.5rem !important;
+  }
+  /* Texte : style « P PHONE » = 14px, 322px de large */
+  .trok-qui-sommes-nous .has-texte-font-size {
+    max-width: 20.125rem;               /* 322px */
+    font-size: 0.875rem !important;
+  }
+
+  /* Les 3 étiquettes : une ligne de 322px, réparties sur la largeur.
+     Le bloc Colonnes de WordPress les empile sur téléphone : on le remet
+     en ligne (flex-wrap: nowrap) et chaque colonne prend juste sa place. */
+  .trok-qui-sommes-nous__valeurs .wp-block-columns {
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+    max-width: 20.125rem;               /* 322px */
+    margin-inline: auto;
+  }
+  .trok-qui-sommes-nous__valeurs .wp-block-columns > .wp-block-column {
+    flex: 0 0 auto !important;          /* WordPress force 100 % sur téléphone,
+                                           avec !important et 3 sélecteurs : il faut
+                                           au moins autant pour gagner */
+  }
+  /* Étiquette : Tanker 20px, 35px de haut, coins arrondis 5px (Figma) */
+  .trok-qui-sommes-nous__valeurs h2 {
+    margin: 0 !important;                /* Gutenberg centre l'étiquette avec des marges automatiques */
+    padding: 0.25rem 0.625rem !important; /* 4px | 10px (Gutenberg l'écrit dans style="") */
+    font-size: 1.25rem !important;      /* 20px */
+    line-height: 1.35;
+    border-radius: 5px;
+  }
+}

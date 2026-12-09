@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Bandeau de la page « Comment ça marche ? »
+   Bloc Gutenberg : Bannière en 1er bloc de la page,
+   classe "trok-bandeau-comment-ca-marche" (même principe que
+   bandeau-accueil.css pour la page d'accueil).
+   (Sur ordinateur, tout se règle dans Gutenberg ; la mise sous le header
+   est dans en-tete.css.)
+   ========================================================================== */
+
+/* --- Téléphone (Figma : Comment ça marche ?/PHONE > section 1) -----------
+   Dans Gutenberg, la bannière a des marges intérieures d'ordinateur
+   (113px à gauche, 144px à droite) : sur un écran de 402px, il ne restait
+   que 145px pour le texte. Ces marges sont écrites dans style="" par
+   Gutenberg : !important est le seul moyen de les remplacer ici.        */
+@media (max-width: 600px) {
+  .wp-block-cover.trok-bandeau-comment-ca-marche {
+    padding: 11.5rem 1.25rem 4rem !important;  /* titre à 184px du haut, 20px des bords */
+  }
+
+  .trok-bandeau-comment-ca-marche,
+  .trok-bandeau-comment-ca-marche * {
+    text-align: center;
+  }
+
+  /* Titre : style Figma « H1 PHONE » = Tanker 64px, 344px de large */
+  .trok-bandeau-comment-ca-marche h1 {
+    max-width: 21.5rem;                 /* 344px */
+    margin-inline: auto;
+    font-size: 4rem;                    /* 64px */
+  }
+
+  /* Textes : style « P PHONE » = 14px */
+  .trok-bandeau-comment-ca-marche p {
+    font-size: 0.875rem;                /* 14px */
+  }
+}
