@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Panier flottant + petit effet au clic (EN TEST)
+   Le bouton est fabriqué par main.js (rien à faire dans Gutenberg) :
+     trok-panier-flottant            le bouton rond en bas à droite
+     trok-panier-flottant--visible   ajoutée par main.js quand le header
+                                     n'est plus visible à l'écran
+     trok-compteur                   la pastille rose avec le nombre d'articles,
+                                     posée à 3 endroits et toujours synchronisée :
+                                     panier flottant, icône panier du header
+                                     (--entete) et lien « Panier » du menu
+                                     burger sur téléphone (--menu)
+     trok-entete__panier             le lien de l'icône panier du header
+     trok-pop                        animation « rebond » (paniers)
+     trok-coeur-bat                  animation « battement » (cœurs)
+   ========================================================================== */
+
+.trok-panier-flottant {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1100;                  /* au-dessus de la fiche plein écran (1001) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;                  /* 56px */
+  height: 3.5rem;
+  border-radius: 10px;            /* mêmes arrondis que le reste du site */
+  background-color: var(--wp--preset--color--principale);  /* vert du header */
+  box-shadow: var(--wp--preset--shadow--carte);
+
+  /* Caché au départ : transparent et un peu plus bas */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+  transition: opacity var(--wp--custom--transition),
+              transform var(--wp--custom--transition),
+              visibility var(--wp--custom--transition),
+              background-color var(--wp--custom--transition);
+}
+
+/* Le header est sorti de l'écran : le panier apparaît en glissant */
+.trok-panier-flottant--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* L'icône : la même image que dans le header, un peu plus grande */
+.trok-panier-flottant img {
+  width: 1.5rem;
+  height: auto;
+}
+
+/* La pastille avec le nombre d'articles, en haut à droite du bouton */
+.trok-compteur {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.25rem;
+  box-sizing: border-box;
+  border-radius: 999px;           /* toujours ronde, même avec 2 chiffres */
+  background-color: var(--wp--preset--color--accent);
+  color: var(--wp--preset--color--fond);
+  font-size: var(--wp--preset--font-size--tres-petite);
+  font-weight: 700;
+  line-height: 1.375rem;
+  text-align: center;
+}
+.trok-compteur[hidden] {
+  display: none;
+}
+
+/* Sur l'icône panier du header : plus petite, l'icône ne fait que 20px.
+   Le lien devient le repère (position: relative) pour placer la pastille. */
+.trok-entete__panier {
+  position: relative;
+  display: inline-block;
+}
+.trok-compteur--entete {
+  top: -0.5rem;
+  right: -0.75rem;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 0.1875rem;
+  font-size: 0.625rem;            /* 10px */
+  line-height: 1rem;
+}
+
+/* Dans le menu burger (téléphone) : à côté du mot « Panier », dans le texte */
+.trok-compteur--menu {
+  position: static;
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-family: var(--wp--preset--font-family--texte);
+  vertical-align: middle;
+}
+
+/* Survol (souris seulement) : rose, comme les autres boutons */
+@media (hover: hover) {
+  .trok-panier-flottant:hover {
+    background-color: var(--wp--preset--color--accent);
+  }
+}
+
+/* Navigation au clavier : contour visible */
+.trok-panier-flottant:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 3px;
+}
+
+/* --- L'effet au clic : grossit puis revient à sa taille ------------------ */
+@keyframes trok-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.trok-pop {
+  animation: trok-pop 0.4s ease;
+}
+
+/* Le cœur « bat » deux fois, comme un battement de cœur */
+@keyframes trok-coeur-bat {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.35); }
+  30%  { transform: scale(0.95); }
+  45%  { transform: scale(1.2); }
+  70%  { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+.trok-coeur-bat {
+  animation: trok-coeur-bat 0.7s ease;
+}
+
+/* Téléphone : un peu plus petit et plus près du bord */
+@media (max-width: 600px) {
+  .trok-panier-flottant {
+    right: 1rem;
+    bottom: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* Personnes qui ont demandé moins d'animations dans leur système :
+   pas de glissement ni de rebond */
+@media (prefers-reduced-motion: reduce) {
+  .trok-panier-flottant {
+    transform: none;
+    transition: opacity var(--wp--custom--transition);
+  }
+  .trok-pop,
+  .trok-coeur-bat {
+    animation: none;
+  }
+}
