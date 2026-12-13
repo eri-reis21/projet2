@@ -1,20 +1,46 @@
 /* ==========================================================================
    Section « Ton point TROK le plus proche ! » (page d'accueil)
    Bloc Gutenberg : Groupe avec la classe "trok-plan", qui contient
-   un titre et l'image du plan du campus.
+   un titre et la carte interactive du campus.
    (Fichier nommé « plan » et pas « carte » pour ne pas le confondre avec
    card.css, qui règle les cartes d'annonces.)
    ========================================================================== */
 
-/* --- Téléphone (Figma : HOME/PHONE > SECTION CARTE) -----------------------
-   Sur ordinateur le plan est en paysage ; sur téléphone, Figma le montre
-   en hauteur (372 x 429px) avec des coins arrondis. On garde la même image :
-   object-fit: cover le recadre sans le déformer.                          */
+/* --- La carte interactive ----------------------------------------------------
+   Bloc « HTML personnalisé » avec une <iframe class="trok-plan__carte"> qui
+   affiche assets/carte/carte-trok.html.
+   Ordinateur : même largeur maximale que le reste du site (1040px, la
+   largeur de contenu du thème : titres, étapes, recommandations…), centrée,
+   652px de haut, coins arrondis et même ombre que les cartes d'annonces
+   (Figma « OMBRE CARD », voir card.css). Sur un écran plus étroit, la carte
+   rétrécit en gardant ses proportions. Téléphone : 372 x 429 (Figma).     */
+.trok-plan__carte {
+  display: block;
+  width: 100%;
+  max-width: var(--wp--style--global--content-size, 65rem);  /* 1040px */
+  height: auto;
+  aspect-ratio: 1040 / 652;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--wp--preset--color--fond);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);                /* OMBRE CARD */
+}
+
+/* Ordinateur : quand le titre de la section est en haut de l'écran, on
+   doit voir TOUTE la carte sans défiler. Sa hauteur ne dépasse donc pas la
+   hauteur de l'écran (100dvh) moins la place du titre et des marges (9rem,
+   soit 144px). Elle ne descend jamais sous 22rem (352px), pour rester
+   utilisable sur un petit écran. La largeur ne change pas. */
+@media (min-width: 601px) {
+  .trok-plan__carte {
+    max-height: max(22rem, calc(100vh - 9rem));
+    max-height: max(22rem, calc(100dvh - 9rem));  /* dvh : hauteur réelle, sans les barres du navigateur */
+  }
+}
+
 @media (max-width: 600px) {
-  .trok-plan .wp-block-image img {
-    width: 100%;
+  .trok-plan__carte {
     aspect-ratio: 372 / 429;
-    object-fit: cover;
-    border-radius: 10px;
   }
 }
