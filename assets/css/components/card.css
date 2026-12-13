@@ -17,31 +17,19 @@
 
 /* Tout le contenu, sauf la photo, est décalé du bord de la carte.
    Interligne 1.2 = interligne "Auto" de Figma pour Milligram.            */
-.wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-image, .wp-block-cover) {
+.wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-cover) {
   padding-inline: 0.5625rem;                     /* Figma : texte à 9px du bord */
   line-height: 1.2;
 }
 
 /* Le premier texte (le titre) commence 5px sous la photo */
-.wp-block-group:is(.eco-card, .is-style-eco-card) > :is(.wp-block-image, .wp-block-cover) + * {
+.wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover + * {
   margin-top: 0.3125rem;                         /* Figma : 5px */
 }
 
-/* Photo : collée aux bords, même format pour toutes les cartes,
-   recadrée automatiquement quelle que soit la photo envoyée */
-.wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-image {
-  margin: 0;
-}
-.wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-image img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 8;
-  
-  object-fit: cover;
-  object-position: center center;
-}
-
-/* Photo en Bannière (Cover) : même format, pour pouvoir poser le cœur dessus */
+/* Photo : un bloc Bannière (Cover), pour pouvoir poser le cœur dessus.
+   Collée aux bords, même format pour toutes les cartes ; la Bannière
+   recadre la photo toute seule, sans la déformer. */
 .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover {
   margin: 0;
   min-height: 0;
@@ -266,17 +254,14 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
     width: 100%;
     box-sizing: border-box;
   }
-  .wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-image, .wp-block-cover) {
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > :not(.wp-block-cover) {
     padding-inline: 0.3125rem;                    /* 5px */
   }
 
   /* La photo : 135px de haut, cœur à 6px du coin */
-  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover,
-  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-image img {
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover {
     aspect-ratio: auto;
     height: 8.4375rem;                            /* 135px */
-  }
-  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover {
     padding: 0.375rem;                            /* 6px */
   }
 
@@ -285,7 +270,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
      Pour les remplacer sur téléphone, il faut aussi !important. */
 
   /* Titre (1er texte sous la photo) : 16px, à 3px de la photo */
-  .wp-block-group:is(.eco-card, .is-style-eco-card) > :is(.wp-block-image, .wp-block-cover) + p {
+  .wp-block-group:is(.eco-card, .is-style-eco-card) > .wp-block-cover + p {
     margin-top: 0.1875rem;
     font-size: 1rem !important;
   }
@@ -331,5 +316,130 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
   }
   :is(.eco-card, .is-style-eco-card) .eco-favori {
     --taille-icone: 1.125rem;                     /* 18px */
+  }
+}
+
+
+
+/* ==========================================================================
+   Cartes de la page Annonces faites avec une Boucle de requête
+   La Boucle répète UNE carte modèle pour chaque article. Dans son
+   « Modèle de publication » (.wp-block-post-template), la carte est un
+   Groupe au style « Carte éco » (tout le style ci-dessus s'applique) qui
+   contient, dans cet ordre :
+     1. Bannière (image mise en avant) + bouton eco-favori
+     2. Titre        (police, taille, couleur réglées dans Gutenberg)
+     3. Contenu      -> état, description longue, rangée du prix
+     4. Extrait      -> description courte + « En savoir plus… »
+   Le panier est celui du contenu de l'article (dans la rangée du prix).
+   Ce que Gutenberg ne sait pas faire : l'état et le prix sont DANS le
+   Contenu, avec la description longue (faite pour la page détail).
+   display: contents « ouvre » le Contenu : ses textes deviennent des
+   éléments de la carte, qu'on range avec order (titre, état, extrait, prix).
+   ========================================================================== */
+.wp-block-post-template .wp-block-group.is-style-eco-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;                                  /* cartes de même hauteur dans la grille */
+}
+.wp-block-post-template .is-style-eco-card .wp-block-post-content,
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group {
+  display: contents;
+}
+
+/* Chaque bloc prend toute la largeur de la carte. Sans ça, en colonne
+   (flex), le groupe « contraint » de WordPress centre ses blocs avec
+   margin: auto !important et les rétrécit (photo minuscule, titre centré). */
+.wp-block-post-template .is-style-eco-card > * {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Ordre : photo, titre, état, extrait, prix (en bas de la carte) */
+.wp-block-post-template .is-style-eco-card > .wp-block-post-title { order: 1; }
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > p:first-child { order: 2; }
+.wp-block-post-template .is-style-eco-card > .wp-block-post-excerpt { order: 3; }
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > :last-child {
+  order: 4;
+  margin-top: auto !important;
+}
+
+/* La description longue est pour la page détail, pas pour la carte */
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > p:nth-child(2) {
+  display: none;
+}
+
+/* L'état et la rangée du prix sortis du Contenu : même retrait que les
+   autres textes de la carte (Figma : 9px) */
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > * {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0 !important;                   /* même centrage auto de WordPress que plus haut */
+  padding-inline: 0.5625rem;
+  box-sizing: border-box;
+}
+
+/* Le contenu de l'article a aussi un cœur : la carte a déjà le sien
+   sur la photo (Figma), on cache celui du contenu */
+.wp-block-post-template .is-style-eco-card .wp-block-post-content .wp-block-buttons:has(.eco-favori) {
+  display: none;
+}
+
+/* Espaces et graisses comme l'ancienne carte (le modèle) :
+   - pas d'espace automatique de WordPress (24px) entre les blocs ;
+   - titre à 5px sous la photo (règle plus haut), état collé au titre ;
+   - description courte (l'extrait) : Petite 14px Light (300), à 8px
+     sous l'état, « En savoir plus… » collé dessous. */
+.wp-block-post-template .is-style-eco-card > *,
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > * {
+  margin-block: 0 !important;
+}
+.wp-block-post-template .is-style-eco-card > .wp-block-cover + * {
+  margin-top: 0.3125rem !important;              /* Figma : 5px */
+}
+.wp-block-post-template .is-style-eco-card > .wp-block-post-excerpt {
+  margin-top: var(--wp--preset--spacing--xs) !important;   /* 8px */
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+  line-height: 1.2;
+}
+.wp-block-post-template .is-style-eco-card .wp-block-post-excerpt p {
+  margin: 0;
+}
+/* Le prix (poussé en bas plus haut) : au moins 8px sous « En savoir plus… » */
+.wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > :last-child {
+  padding-top: var(--wp--preset--spacing--xs);
+}
+
+/* « En savoir plus… » plus petit et en gras, comme l'ancienne carte
+   (Gutenberg règle l'extrait entier, pas son lien seul) */
+.wp-block-post-template .is-style-eco-card .wp-block-post-excerpt__more-link {
+  font-size: var(--wp--preset--font-size--tres-petite);
+  font-weight: 500;
+}
+
+/* Téléphone (Figma « Cards mobile ») : 2 cartes de 140px par ligne,
+   pas de description courte, mêmes retraits que les autres cartes */
+@media (max-width: 600px) {
+  .wp-block-post-template.is-layout-grid {
+    grid-template-columns: repeat(2, 8.75rem) !important;
+    justify-content: center;
+    gap: 2rem 1.5625rem;
+  }
+  .wp-block-post-template .is-style-eco-card > .wp-block-post-excerpt {
+    display: none;
+  }
+  .wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > * {
+    padding-inline: 0.3125rem;
+  }
+  /* Prix en 16px et état en 12px Light, comme les autres cartes téléphone
+     (les règles plus haut dans ce fichier visent les anciennes cartes) */
+  .wp-block-post-template .is-style-eco-card .has-prix-font-size {
+    font-size: 1rem !important;
+  }
+  .wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > p:first-child {
+    font-size: 0.75rem !important;
   }
 }

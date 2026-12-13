@@ -29,8 +29,12 @@
     font-size: 4rem;                    /* 64px */
   }
 
-  /* Textes : style « P PHONE » = 14px */
+  /* Textes : style « P PHONE » = 14px, 306px de large, centrés
+     (Figma : 48px de chaque côté ; sans max-width, ils prenaient toute
+     la largeur moins les 20px du bandeau) */
   .trok-bandeau-comment-ca-marche p {
+    max-width: 19.125rem;               /* 306px */
+    margin-inline: auto;
     font-size: 0.875rem;                /* 14px */
   }
 }

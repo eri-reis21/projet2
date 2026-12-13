@@ -1,0 +1,38 @@
+/* =========================================================================
+   Page « Mes favoris »
+   -------------------------------------------------------------------------
+   Dans Gutenberg, le groupe qui contient les cartes a la classe trok-favoris.
+   main.js allume les cœurs de ces cartes au chargement. Quand on retire un
+   favori, main.js ajoute la classe trok-favoris__retire à la carte : elle
+   s'efface en fondu (0,3 s), puis main.js la cache (attribut hidden).
+   Rien n'est enregistré : les cartes reviennent quand on recharge la page.
+   ========================================================================= */
+
+.trok-favoris .wp-block-group:is(.eco-card, .is-style-eco-card).trok-favoris__retire {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;                       /* plus de clic pendant le fondu */
+}
+
+/* hidden cache normalement un élément, mais card.css donne un display aux
+   cartes (flex sur téléphone), qui l'emporterait : on le force ici. */
+.trok-favoris .wp-block-group:is(.eco-card, .is-style-eco-card)[hidden] {
+  display: none;
+}
+
+/* Cartes faites avec une Boucle de requête : chaque carte est dans une
+   case de la grille (<li class="wp-block-post">). Cacher la carte seule
+   laissait la case vide : on cache la case, les cartes suivantes se
+   décalent pour boucher le trou. */
+.trok-favoris .wp-block-post:has(> .is-style-eco-card[hidden]) {
+  display: none;
+}
+
+/* Les personnes qui demandent moins d'animations (réglage du système) :
+   la carte disparaît sans effet de taille. */
+@media (prefers-reduced-motion: reduce) {
+  .trok-favoris .wp-block-group:is(.eco-card, .is-style-eco-card).trok-favoris__retire {
+    transform: none;
+  }
+}

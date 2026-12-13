@@ -1,0 +1,504 @@
+/* =========================================================================
+   Page Vendre : le formulaire de l'assistant augmenté (extension Eco IA)
+   -------------------------------------------------------------------------
+   Le formulaire n'est pas fait de blocs Gutenberg : c'est l'extension
+   Eco IA (fournie par le prof) qui l'écrit, avec ses propres classes
+   « ecologis__… ». On ne modifie pas l'extension : on la met en forme
+   d'ici, en visant son conteneur :
+     .ecologis[data-ecologis="assistant-equipe"]
+   (data-ecologis = l'attribut que l'extension met sur le formulaire de
+   l'assistant ; il ne vise donc que cette page, pas le Coach ou le Chatbot).
+
+   Figma : PAGE VENDRE - ASSISTANT AUGMENTÉ (ordinateur), Assistant IA (PHONE).
+
+   On garde volontairement visibles, juste mis aux couleurs du site :
+   - l'étiquette « Version connectée (Claude) » (.ecologis__version) ;
+   - les boutons de démonstration Avec l'IA / Sans IA / IA en panne
+     (.ecologis__bascule), visibles seulement pour les personnes connectées.
+   ========================================================================= */
+
+/* Fond de la page : #F4F5EE derrière la carte.
+   :has() = « la page qui contient le formulaire de l'assistant » :
+   pas besoin d'ajouter une classe dans Gutenberg. */
+body:has(.ecologis[data-ecologis="assistant-equipe"]) {
+  background-color: #f4f5ee;
+}
+
+/* --- La carte blanche ----------------------------------------------------- */
+.ecologis[data-ecologis="assistant-equipe"] {
+  box-sizing: border-box;
+  max-width: 64.5rem;                          /* 1032px */
+  margin-inline: auto;
+  padding: 3rem 2.625rem;                      /* 48px / 42px */
+  border: 1px solid rgba(219, 121, 194, 0.25); /* accent #DB79C2 à 25 % */
+  border-radius: 5px;
+  background-color: var(--wp--preset--color--fond);
+  box-shadow: var(--wp--preset--shadow--carte);
+  color: var(--wp--preset--color--principale);
+}
+
+/* --- Étiquette de version et boutons de démonstration (à garder) --------- */
+/* Placés en bas, juste au-dessus des boutons (voir la grille plus bas) */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__version {
+  justify-self: start;                         /* garde la taille de son texte */
+  margin: 2rem 0 1rem;
+  font-size: 0.875rem;
+  background-color: rgba(149, 150, 99, 0.15); /* secondaire, très clair */
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__bascule {
+  margin: 0;
+  border: 1px dashed var(--wp--preset--color--secondaire);
+  border-radius: 5px;
+  font-size: 0.875rem;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__bascule legend {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] input[type="radio"] {
+  accent-color: var(--wp--preset--color--principale);
+}
+
+/* --- Titre et textes d'introduction --------------------------------------- */
+/* Le thème met les h2 en Tanker majuscules : Figma veut ici la police du
+   texte (Milligram), comme « Informations du produit ». */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__titre {
+  margin: 0 0 1rem;
+  font-family: var(--wp--preset--font-family--texte);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 2.07375rem;                       /* 33,18px = H3 DESKTOP */
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__accroche {
+  margin: 0 0 0.5rem;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] :is(.ecologis__mention, .ecologis__rappel, .ecologis__compteur, .ecologis__petit) {
+  font-size: 0.875rem;
+  color: var(--wp--preset--color--principale);
+  opacity: 0.8;
+}
+
+/* --- Les champs ----------------------------------------------------------- */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__champ {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] :is(.ecologis__champ input[type="text"], .ecologis__champ input[type="date"], .ecologis__champ textarea, .ecologis__champ select, .ecologis__suggestion) {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.3125rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--wp--preset--color--secondaire);
+  border-radius: 5px;
+  background-color: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__champ textarea {
+  min-height: 5.75rem;                         /* 92px */
+}
+
+/* --- Mise en page de la carte : une grille de 3 colonnes ------------------
+   Figma : 3 listes côte à côte (264px, 425px, 223px), puis le Prix centré
+   dessous. État, Campus et Prix sont les « champs en plus » de l'extension
+   (Réglages › Eco IA) ; la Catégorie est son groupe de boutons ronds.
+
+   display: contents sur le formulaire = la boîte du formulaire « s'efface »
+   à l'affichage (il fonctionne toujours : envoi, champs, boutons), et ses
+   enfants se rangent directement dans la grille de la carte. Ça permet de
+   glisser l'étiquette de version et la démonstration (qui sont HORS du
+   formulaire, tout en haut) juste au-dessus des boutons.
+
+   - tout prend la ligne entière (1 / -1)…
+   - sauf les listes et la Catégorie, qui prennent une colonne chacune ;
+   - order = l'ordre d'affichage (0 par défaut) :
+       1 le Prix, après la Catégorie
+       2 les messages et la réponse de l'IA
+       3 l'étiquette de version et la démonstration
+       4 les boutons « M'aider à rédiger » et « Publier », tout en bas. */
+.ecologis[data-ecologis="assistant-equipe"] {
+  display: grid;
+  grid-template-columns: 264fr 425fr 223fr;
+  column-gap: 1.125rem;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire {
+  display: contents;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] > *,
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > * {
+  grid-column: 1 / -1;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > :is(.ecologis__messages, .ecologis__resultat) {
+  order: 2;
+}
+
+/* Titre et textes d'introduction tout en haut (-2), puis la zone photo (-1) */
+.ecologis[data-ecologis="assistant-equipe"] > :is(.ecologis__titre, .ecologis__accroche, .ecologis__mention) {
+  order: -2;
+}
+
+/* --- Zone « Ajouter une photo » : VISUELLE SEULEMENT ----------------------
+   L'extension n'a pas de champ photo (il faudrait du PHP pour recevoir une
+   image). On dessine juste la zone de Figma pour que la page ressemble à la
+   maquette : ce ne sont que des pseudo-éléments (::before, ::after), pas des
+   boutons ni des champs. Cliquer dessus ne fait rien.
+   Le formulaire est en display: contents, donc ses ::before et ::after se
+   placent eux aussi dans la grille ; order: -1 les met avant le Titre. */
+
+/* Le titre « Ajouter une photo ». Le 2e content (avec / "") cache ce texte
+   aux lecteurs d'écran, pour ne pas annoncer une fonction qui n'existe pas ;
+   le 1er sert aux navigateurs qui ne comprennent pas cette écriture. */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire::before {
+  content: "Ajouter une photo";
+  content: "Ajouter une photo" / "";
+  grid-column: 1 / -1;
+  order: -1;
+  margin: 2rem 0 1.5rem;
+  font-size: 2.07375rem;                       /* H3 DESKTOP */
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Le cadre : bord olive, carré en pointillés et « + » dessinés en SVG */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire::after {
+  content: "";
+  grid-column: 1 / -1;
+  order: -1;
+  height: 10.1875rem;                          /* 163px */
+  margin-bottom: 2.25rem;
+  border: 1px solid var(--wp--preset--color--secondaire);
+  border-radius: 5px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 83 74'%3E%3Cpath d='M41.5 0v74M0 37h83' stroke='%23959663' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 2.875rem top 2.75rem / 5.1875rem 4.625rem,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 142'%3E%3Crect x='.5' y='.5' width='141' height='141' fill='none' stroke='%23959663' stroke-dasharray='6 4'/%3E%3C/svg%3E") no-repeat left 1rem top 0.6875rem / 8.875rem 8.875rem;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] > :is(.ecologis__version, .ecologis__bascule) {
+  order: 3;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > p:last-child {
+  order: 4;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > :is(.ecologis__champ:has(select), .ecologis__question) {
+  grid-column: auto;
+}
+
+/* Prix = le champ texte court qui n'est pas le titre */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > .ecologis__champ:has(input[type="text"]:not([name="titre"])) {
+  grid-column: 2;
+  justify-self: center;
+  width: 14rem;                                /* 225px */
+  order: 1;
+  text-align: center;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > .ecologis__champ:has(input[type="text"]:not([name="titre"])) input {
+  height: 3.375rem;                            /* 54px, comme la boîte Prix de Figma */
+}
+
+/* Flèches des listes (dessinées en SVG dans le CSS, couleur principale) */
+.ecologis[data-ecologis="assistant-equipe"] {
+  --trok-fleche-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23494C29' stroke-width='1.5'%3E%3Cpath d='M18 9l-6 6-6-6'/%3E%3C/svg%3E");
+  --trok-fleche-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23494C29' stroke-width='1.5'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E");
+}
+
+/* Vraies listes (État, Campus) : bord olive, ombre, flèche de Figma.
+   appearance: none retire la flèche du navigateur pour mettre la nôtre. */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__champ select {
+  appearance: none;
+  height: 3.375rem;                            /* 54px */
+  padding: 0 3.5rem 0 1.25rem;
+  background: var(--wp--preset--color--fond) var(--trok-fleche-bas) no-repeat right 1.25rem center / 1.5rem;
+  box-shadow: var(--wp--preset--shadow--carte);
+  cursor: pointer;
+}
+
+/* --- Catégorie : fausse liste déroulante, en CSS seulement ----------------
+   L'extension écrit des boutons ronds (radio), pas un <select>, et on ne
+   touche pas à l'extension. Alors :
+   - fermée : on ne montre que le choix coché, dans une boîte avec la flèche ;
+   - ouverte (:focus-within = on a cliqué ou tabulé dedans) : tous les
+     choix apparaissent dessous, par-dessus la suite de la page ;
+   - elle se referme quand on clique ailleurs.
+   Les vrais boutons radio restent dans la page (invisibles) : le clavier
+   (flèches), les lecteurs d'écran et le bouton « Choisir cette catégorie »
+   de l'IA marchent comme avant. */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 4.9375rem;        /* légende + boîte : fixe, pour que la liste ouverte passe PAR-DESSUS la suite */
+  margin-bottom: 1.5rem;
+}
+
+/* :has(label:active) = « on est en train de cliquer sur un choix ». Sans ça,
+   la liste se fermerait dès qu'on appuie (le focus quitte le bouton radio)
+   et le clic tomberait dans le vide. */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question:is(:focus-within, :has(label:active)) {
+  z-index: 5;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question legend {
+  margin: 0 0 0.3125rem;
+  padding: 0;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+/* Le rond du bouton radio : invisible mais toujours utilisable */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question label {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0.875rem 1.625rem;
+  background-color: var(--wp--preset--color--fond);
+  cursor: pointer;
+}
+
+/* Le choix coché = la boîte fermée (order: -1 = toujours en haut) */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:has(input:checked) {
+  display: flex;
+  order: -1;
+  height: 3.375rem;                            /* 54px, comme les listes */
+  box-sizing: border-box;
+  padding: 0 3.5rem 0 1.25rem;
+  border: 1px solid var(--wp--preset--color--secondaire);
+  border-radius: 5px;
+  background: var(--wp--preset--color--fond) var(--trok-fleche-bas) no-repeat right 1.25rem center / 1.5rem;
+  box-shadow: var(--wp--preset--shadow--carte);
+}
+
+/* Ouverte : tous les choix, la flèche pointe vers le haut */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question:is(:focus-within, :has(label:active)) label {
+  display: flex;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question:focus-within label:has(input:checked) {
+  background-image: var(--trok-fleche-haut);
+}
+
+/* Ombre de la liste ouverte. clip-path coupe l'ombre du haut de chaque choix,
+   pour qu'elle ne fasse pas de trait entre deux choix. */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:not(:has(input:checked)) {
+  padding-block: 1.1875rem;                    /* un choix tous les 57px, comme Figma */
+  box-shadow: var(--wp--preset--shadow--carte);
+  clip-path: inset(0 -1rem -1rem -1rem);
+}
+
+@media (hover: hover) {
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:not(:has(input:checked)):hover {
+    background-color: rgba(149, 150, 99, 0.15);
+  }
+}
+
+/* Contour visible quand on choisit au clavier */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:has(input:focus-visible) {
+  outline: 3px solid var(--wp--preset--color--accent);
+  outline-offset: -3px;
+}
+
+/* --- Les boutons ---------------------------------------------------------- */
+.ecologis[data-ecologis="assistant-equipe"] button {
+  justify-content: center;
+  min-height: 2.0625rem;                       /* 33px */
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--wp--preset--color--principale);
+  border-radius: 5px;
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  font-size: 1.125rem;                         /* bouton pc : 18px light */
+  font-weight: 300;
+  box-shadow: var(--wp--preset--shadow--bouton);
+}
+
+/* Boutons secondaires (« Garder ma version »…) : blancs, bord olive */
+.ecologis[data-ecologis="assistant-equipe"] button.ecologis__secondaire {
+  border-color: var(--wp--preset--color--secondaire);
+  background-color: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+}
+
+/* Lien « Choisir cette catégorie » : reste un lien, pas un bouton */
+.ecologis[data-ecologis="assistant-equipe"] button.ecologis__lien {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--principale);
+  font-size: inherit;
+  box-shadow: none;
+}
+
+/* Les deux boutons du bas, centrés : « M'aider à rédiger » et « Publier » */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > p:last-child {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > p:last-child button {
+  width: 13.75rem;                             /* 220px */
+}
+
+.ecologis[data-ecologis="assistant-equipe"] button[data-action="aider"] {
+  border-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--wp--preset--color--fond);
+  color: #000;
+}
+
+/* --- La réponse de l'assistant : cadre beige en pointillés --------------- */
+/* :not(:empty) = le cadre n'apparaît que quand l'assistant a répondu */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem 2rem 2rem;
+  border: 3px dashed var(--wp--preset--color--secondaire);
+  background-color: rgba(149, 150, 99, 0.2);   /* #95966333 */
+}
+
+/* Titre « Assistant augmenté » de Figma, ajouté par le CSS (l'extension
+   n'en écrit pas). Décoratif : le texte de l'IA est annoncé juste après. */
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat:not(:empty)::before {
+  content: "Assistant augmenté";
+  font-size: 2.07375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat p {
+  margin: 0;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__suggestion {
+  margin-top: 0;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__boutons {
+  justify-content: center;
+  gap: 0.9375rem;                              /* 15px */
+  margin-top: 0.75rem;
+}
+
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__boutons button {
+  width: 13rem;                                /* 208px */
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* =========================================================================
+   Téléphone (Figma « Assistant IA » PHONE, 402px) : pas de carte, fond blanc,
+   champs sur toute la largeur.
+   ========================================================================= */
+@media (max-width: 600px) {
+  body:has(.ecologis[data-ecologis="assistant-equipe"]) {
+    background-color: var(--wp--preset--color--fond);
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* Zone photo de Figma PHONE : cadre de 137px, carré de 105px */
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire::after {
+    height: 8.5625rem;
+    margin-bottom: 1.5rem;
+    background-position: left 1.75rem top 2rem, left 0.625rem top 1.125rem;
+    background-size: 4.1875rem 4.5rem, 6.5625rem 6.5625rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire::before {
+    margin: 1.5rem 0 1rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__titre,
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire::before,
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat:not(:empty)::before {
+    font-size: 1.5rem;                         /* H3 phone : 24px */
+    font-weight: 400;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__champ {
+    font-size: 0.875rem;                       /* P PHONE : 14px */
+  }
+
+  /* Une seule colonne : État, Campus, Catégorie, Prix l'un sous l'autre */
+  .ecologis[data-ecologis="assistant-equipe"] {
+    grid-template-columns: minmax(0, 1fr);     /* minmax(0,…) : la colonne ne s'élargit jamais au-delà de l'écran */
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > .ecologis__champ:has(input[type="text"]:not([name="titre"])) {
+    grid-column: 1;
+    justify-self: stretch;
+    width: auto;
+    text-align: start;
+  }
+
+  /* Listes à 38px de haut sur téléphone */
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__champ select,
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > .ecologis__champ:has(input[type="text"]:not([name="titre"])) input,
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:has(input:checked) {
+    height: 2.375rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__question {
+    height: 3.9375rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__champ textarea {
+    min-height: 8.875rem;                      /* 142px */
+  }
+
+  /* Boutons du bas : 2 côte à côte, 52px de haut */
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > p:last-child {
+    gap: 1.25rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__formulaire > p:last-child button {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 3.25rem;                       /* 52px */
+    font-size: 1rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat:not(:empty) {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px dashed var(--wp--preset--color--principale);
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__boutons {
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+  }
+
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__boutons button {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 1.75rem;                       /* 28px */
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+}

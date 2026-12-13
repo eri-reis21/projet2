@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Page d'une annonce (détail d'un article)
+   Classe à mettre dans Gutenberg (Avancé > Classe(s) CSS additionnelle(s)) :
+     trok-annonce   le bloc Colonnes principal de la page, qui contient
+                    dans l'ordre : 1. le bouton Retour, 2. la photo,
+                    3. les infos (titre, cœur/panier, texte, prix, vendeur)
+   Les colonnes sont reconnues par leur ordre (nth-child) : pas besoin
+   d'une classe sur chaque bloc. Les recommandations utilisent "trok-recos".
+   Sur ordinateur, tout reste réglé dans Gutenberg : ce fichier contient
+   surtout la version téléphone (seule exception : l'arrondi de la photo).
+   ========================================================================== */
+
+/* --- Ordinateur : l'arrondi de la photo (Figma PAGE ANNONCE : « Grande
+   image », variable pc = 10px). Sur téléphone, 5px (voir plus bas). ---- */
+.trok-annonce > .wp-block-column:nth-child(2) img {
+  border-radius: 10px;
+}
+
+/* --- Le texte de l'annonce (modèle « Publications seules ») -------------
+   Le bloc « Contenu » (.wp-block-post-content) affiche le texte de chaque
+   article. Tous les articles ont la même structure : un groupe qui contient
+   1. l'état, 2. la description, 3. la rangée du prix. Ces règles les mettent
+   en page une seule fois pour toutes les annonces.
+   Mesures : Figma PAGE ANNONCE, bloc « annonce » (colonne de 590px,
+   textes de 508px de large, tous alignés à gauche). */
+
+/* La colonne des infos : chaque bloc colle au précédent, les écarts
+   sont réglés un par un plus bas (WordPress met 24px partout). */
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-post-content {
+  margin-top: 0;                                /* l'état est collé sous le titre */
+}
+
+/* Le groupe de l'article : pas de retrait ni de centrage.
+   Gutenberg centre les blocs d'un groupe « contraint » avec
+   margin: auto !important, d'où le !important ici. */
+.trok-annonce .wp-block-post-content > .wp-block-group {
+  padding: 0;
+}
+.trok-annonce .wp-block-post-content > .wp-block-group > * {
+  max-width: 31.75rem;                          /* 508px */
+  margin: 0 !important;
+  padding-inline: 0;
+}
+
+/* Tous les textes : Milligram Regular (400), interligne « Auto » de Figma.
+   Les paragraphes copiés des cartes gardent leurs tailles et leur graisse
+   Light : Gutenberg écrit les tailles avec !important, d'où le !important. */
+
+/* 1. L'état : 16px Regular, rose (Figma « etat du produit et campus ») */
+.trok-annonce .wp-block-post-content > .wp-block-group > p:first-child {
+  color: var(--wp--preset--color--accent);
+  font-size: var(--wp--preset--font-size--texte) !important;
+  font-weight: 400 !important;                  /* la carte copiée écrit 300 dans style="" */
+  line-height: 1.2;
+}
+
+/* 2. La description : 16px Regular, noire (Figma : variable text/p-default
+   = noir, absente de la palette du thème), 20px sous l'état */
+.trok-annonce .wp-block-post-content > .wp-block-group > p:nth-child(2) {
+  margin-top: 1.25rem !important;               /* 20px */
+  color: #000;
+  font-size: var(--wp--preset--font-size--texte) !important;
+  font-weight: 400 !important;                  /* l'article écrit 300 dans style="" */
+  line-height: 1.2;
+}
+
+/* 3. Le prix : 24px Regular (taille « Prix »), 30px sous la description */
+.trok-annonce .wp-block-post-content > .wp-block-group > :last-child {
+  margin-top: 1.875rem !important;              /* 30px */
+  padding: 0;
+}
+.trok-annonce .wp-block-post-content .has-prix-font-size {
+  margin: 0 !important;                         /* la carte copiée écrit 8px dans style="" */
+  color: var(--wp--preset--color--principale);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Le cœur et le panier du contenu (utiles sur les cartes de la page
+   Annonces) : sur la page détail, le modèle a déjà les siens à côté
+   du titre (Figma), on cache ceux du contenu. */
+.trok-annonce .wp-block-post-content .wp-block-buttons:has(:is(.eco-favori, .eco-panier)) {
+  display: none;
+}
+
+/* 4. Le vendeur et « Suivre » : 34px sous le prix */
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-post-content + * {
+  margin-top: 2.125rem;                         /* 34px */
+}
+
+/* 5. Le vendeur (Figma « compte du vendeur ») : photo ronde de 40px,
+   15px avant le pseudo en 16px Regular ; bouton « Suivre » 220 x 42px,
+   coins 5px, texte 18px Light. Mêmes sélecteurs que la version
+   téléphone plus bas, qui les remplace sous 600px. */
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child {
+  align-items: center !important;
+}
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child > .wp-block-group {
+  gap: 0.9375rem !important;                    /* 15px */
+}
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child .wp-block-image {
+  flex: 0 0 2.5rem !important;
+  margin: 0;
+}
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child img {
+  width: 2.5rem !important;                     /* 40px */
+  height: 2.5rem !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+}
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child p {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--texte) !important;
+  font-weight: 400;
+}
+.trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child .wp-block-button__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13.75rem;                              /* 220px */
+  height: 2.625rem;                             /* 42px */
+  padding: 0 !important;
+  border-radius: 5px !important;
+  font-size: var(--wp--preset--font-size--bouton) !important;  /* 18px */
+  font-weight: 300;
+}
+
+/* --- Téléphone (Figma : Article/PHONE) ------------------------------------
+   Beaucoup de !important ici : Gutenberg écrit les marges et les tailles
+   dans style="" ou avec des classes « has-… » (qui ont !important).     */
+@media (max-width: 600px) {
+
+  /* 1. Le bloc Colonnes : toute la largeur de l'écran (comme Figma, où la
+     bande rose touche les bords).
+     width: 100vw + margin calc(50% - 50vw) = « pleine largeur » quel que
+     soit le bloc parent (une marge négative de 24px décalait tout vers la
+     gauche : le modèle « Publications seules » n'a pas de marge à compenser).
+     position: relative = repère pour poser le bouton Retour sur la photo. */
+  .wp-block-columns.trok-annonce {
+    position: relative;
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: 100vw;
+    gap: 0 !important;
+    margin-inline: calc(50% - 50vw) !important;
+    padding: 0.5rem 0 0 !important;
+  }
+  .trok-annonce > .wp-block-column {
+    margin: 0 !important;
+  }
+
+  /* 2. Colonne 1 : le bouton Retour, posé sur la photo, en haut à gauche
+     (Figma : 88 x 32px, à 10px du haut et 9px du bord de la photo) */
+  .trok-annonce > .wp-block-column:nth-child(1) {
+    position: absolute;
+    top: 1.125rem;                              /* 8px + 10px */
+    left: 1.375rem;                             /* 22px */
+    z-index: 1;
+    width: auto !important;
+  }
+  .trok-annonce > .wp-block-column:nth-child(1) .wp-block-button__link {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: 5.5rem;                              /* 88px */
+    height: 2rem;                               /* 32px */
+    padding: 0 0.5rem !important;
+    font-size: 0.75rem !important;              /* 12px */
+    font-weight: 300;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+  }
+  /* La flèche ← est écrite dans une balise <code> : même police que le texte */
+  .trok-annonce > .wp-block-column:nth-child(1) code {
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  /* 3. Colonne 2 : la photo, presque toute la largeur (12px des bords),
+     474px de haut, recadrée sans être déformée */
+  .trok-annonce > .wp-block-column:nth-child(2) {
+    padding-inline: 0.75rem !important;
+  }
+  .trok-annonce > .wp-block-column:nth-child(2) img {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .trok-annonce > .wp-block-column:nth-child(2) img {
+    height: 29.625rem !important;               /* 474px */
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  /* 4. Colonne 3 : les infos, dans une carte blanche de 362px, entourée
+     d'une bande rose clair de 20px qui touche les bords de l'écran.
+     La bande est une ombre sans flou (box-shadow) : pas de bloc en plus
+     dans Gutenberg. Couleur Figma : #FFDCF6 à 33 % d'opacité. */
+  .trok-annonce > .wp-block-column:nth-child(3) {
+    margin: 1.875rem 1.25rem 1.25rem !important;  /* 10px sous la photo + 20px de bande */
+    padding: 0.6875rem 1.25rem 1.9375rem !important;
+    border-radius: 5px;
+    background-color: var(--wp--preset--color--fond);
+    box-shadow: 0 0 0 1.25rem rgba(255, 220, 246, 0.33);
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) .wp-block-group {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Titre + état à gauche, cœur et panier côte à côte à droite */
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:first-child {
+    align-items: flex-start !important;
+    gap: 0.75rem;
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:first-child > .is-vertical {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.625rem;
+  }
+  /* Le titre de l'annonce (Titre de la publication = h1) */
+  .trok-annonce h1 {
+    margin: 0 !important;
+    font-size: 1.5rem !important;               /* 24px */
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) .wp-block-buttons:has(.eco-favori--pastille) {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 0.625rem !important;                   /* 10px entre les ronds */
+    margin: 0.5rem 0 0 !important;
+  }
+  /* Pastilles de 35px (44px sur ordinateur, dans card.css) */
+  .trok-annonce :is(.eco-favori--pastille, .eco-panier--pastille) {
+    --taille-icone: 1.1875rem;                  /* 19px */
+  }
+  .trok-annonce :is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link {
+    width: 2.1875rem !important;                /* 35px */
+    height: 2.1875rem !important;
+  }
+
+  /* Textes : état, description 14px ; prix 20px */
+  .trok-annonce > .wp-block-column:nth-child(3) p {
+    margin: 0 !important;
+    font-size: 0.875rem !important;             /* 14px */
+    line-height: 1.25;
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) .has-prix-font-size {
+    font-size: 1.25rem !important;              /* 20px */
+  }
+  /* Les règles ordinateur (état, description, pseudo en 16px) sont plus
+     précises que celle des textes ci-dessus : on les ramène à 14px. */
+  .trok-annonce .wp-block-post-content > .wp-block-group > p:first-child,
+  .trok-annonce .wp-block-post-content > .wp-block-group > p:nth-child(2),
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child p {
+    font-size: 0.875rem !important;             /* 14px */
+  }
+  /* Le texte de l'article : 16px sous le titre, 20px entre état,
+     description et prix (mêmes écarts que l'ancienne page annonce).
+     La règle « .wp-block-group { margin: 0 } » plus haut les annulait. */
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-post-content {
+    margin-top: 1rem !important;
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) .wp-block-post-content > .wp-block-group > :last-child {
+    margin-top: 1.25rem !important;
+  }
+  /* Vendeur : la photo ronde de 40px et l'écart de 15px viennent des
+     règles ordinateur (plus haut). Sur téléphone, seuls changent :
+     - l'écart vendeur / « Suivre » (Gutenberg met 64px ; sur 322px de
+       large, le bouton sortait de la carte) ;
+     - le bouton « Suivre » : 150 x 29px, rose clair, coins de 10px. */
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child {
+    gap: 0.75rem !important;
+    margin-top: 1.25rem !important;
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child .wp-block-buttons {
+    padding: 0 !important;
+  }
+  .trok-annonce > .wp-block-column:nth-child(3) > .wp-block-group:last-child .wp-block-button__link {
+    width: 9.375rem;                            /* 150px */
+    height: 1.8125rem;                          /* 29px */
+    border-radius: 10px !important;
+    background-color: var(--wp--preset--color--accent-clair);
+    font-size: 1rem !important;
+  }
+}
