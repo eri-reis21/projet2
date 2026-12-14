@@ -241,3 +241,652 @@
   .trok-compte__menu a[href*="commandes"] { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15.5 5C16.9045 5 17.6067 5 18.1111 5.33706C18.3295 5.48298 18.517 5.67048 18.6629 5.88886C19 6.39331 19 7.09554 19 8.5V18C19 19.8856 19 20.8284 18.4142 21.4142C17.8284 22 16.8856 22 15 22H9C7.11438 22 6.17157 22 5.58579 21.4142C5 20.8284 5 19.8856 5 18V8.5C5 7.09554 5 6.39331 5.33706 5.88886C5.48298 5.67048 5.67048 5.48298 5.88886 5.33706C6.39331 5 7.09554 5 8.5 5' stroke-width='2' stroke='%23000'/%3E%3Cpath d='M11 7H13C14.1046 7 15 6.10457 15 5C15 3.89543 14.1046 3 13 3H11C9.89543 3 9 3.89543 9 5C9 6.10457 9.89543 7 11 7Z' stroke-width='2' stroke='%23000'/%3E%3Cpath d='M9 12L15 12' stroke-width='2' stroke-linecap='round' stroke='%23000'/%3E%3Cpath d='M9 16L13 16' stroke-width='2' stroke-linecap='round' stroke='%23000'/%3E%3C/svg%3E"); }
   .trok-compte__menu a[href*="annonces"]  { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14.5 21V16C14.5 15.4477 14.0523 15 13.5 15H10.5C9.94772 15 9.5 15.4477 9.5 16V21' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke='%23000'/%3E%3Cpath d='M5 11V17C5 18.8856 5 19.8284 5.58579 20.4142C6.17157 21 7.11438 21 9 21H15C16.8856 21 17.8284 21 18.4142 20.4142C19 19.8284 19 18.8856 19 17V11' stroke-width='2' stroke='%23000'/%3E%3Cpath d='M14.25 11C14.1974 11 14.1711 11 14.148 10.9995C13.2054 10.9777 12.4061 10.3005 12.2296 9.37433C12.2253 9.35161 12.2209 9.32568 12.2123 9.27381L12.1308 8.78457C12.1068 8.64076 12.0948 8.56886 12.0812 8.54994C12.0413 8.49439 11.9587 8.49439 11.9188 8.54994C11.9052 8.56886 11.8932 8.64076 11.8692 8.78457L11.7877 9.27381C11.7791 9.32568 11.7747 9.35161 11.7704 9.37433C11.5939 10.3005 10.7946 10.9777 9.85199 10.9995C9.82887 11 9.80258 11 9.75 11C9.69742 11 9.67113 11 9.64801 10.9995C8.70541 10.9777 7.90606 10.3005 7.7296 9.37433C7.72527 9.35161 7.72095 9.32568 7.7123 9.27381L7.63076 8.78457C7.60679 8.64076 7.59481 8.56886 7.58122 8.54994C7.54132 8.49439 7.45868 8.49439 7.41878 8.54994C7.40519 8.56886 7.39321 8.64076 7.36924 8.78457C7.28357 9.29856 7.24074 9.55555 7.15249 9.76781C6.90524 10.3625 6.38675 10.8017 5.75951 10.9478C5.53563 11 5.26905 11 4.73591 11C4.32737 11 4.12309 11 3.97306 10.9515C3.58403 10.8257 3.31078 10.4757 3.28307 10.0678C3.27239 9.91044 3.32081 9.71675 3.41765 9.32938L4.62127 4.51493C4.80316 3.78737 4.8941 3.42359 5.16536 3.21179C5.43663 3 5.8116 3 6.56155 3H17.4384C18.1884 3 18.5634 3 18.8346 3.21179C19.1059 3.42359 19.1968 3.78737 19.3787 4.51493L20.5823 9.32938C20.6792 9.71675 20.7276 9.91044 20.7169 10.0678C20.6892 10.4757 20.416 10.8257 20.0269 10.9515C19.8769 11 19.6726 11 19.2641 11C18.7309 11 18.4644 11 18.2405 10.9478C17.6133 10.8017 17.0948 10.3625 16.8475 9.76781C16.7593 9.55555 16.7164 9.29856 16.6308 8.78457C16.6068 8.64076 16.5948 8.56886 16.5812 8.54994C16.5413 8.49439 16.4587 8.49439 16.4188 8.54994C16.4052 8.56886 16.3932 8.64076 16.3692 8.78457L16.2877 9.27381C16.2791 9.32568 16.2747 9.35161 16.2704 9.37433C16.0939 10.3005 15.2946 10.9777 14.352 10.9995C14.3289 11 14.3026 11 14.25 11Z' stroke-width='2' stroke='%23000'/%3E%3C/svg%3E"); }
 }
+
+/* --- Mes commandes : la liste « Produits » ---------------------------------
+   Boucle de requête (classe trok-compte__produits), filtrée sur l'étiquette
+   « commande ». Modèle de publication : Rangée [Image mise en avant |
+   Empilement (Titre, Contenu, Catégories)].
+   Le bloc Contenu affiche tout le texte de l'article ; Gutenberg ne permet
+   pas d'en cacher une partie depuis la boucle : on ne garde que l'état.
+   Mesures : Figma PAGE COMMANDES (photo 80 x 80px, texte 8px à droite,
+   un trait gris entre chaque produit, 18px au-dessus et en dessous). */
+
+/* Le trait entre les produits (et au-dessus du premier) */
+.trok-compte__produits .wp-block-post-template {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.trok-compte__produits .wp-block-post {
+  margin: 0;
+  padding-block: 1.125rem;                      /* 18px */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Photo en haut à gauche, texte collé 8px à droite */
+.trok-compte__produits .wp-block-post > .wp-block-group {
+  align-items: flex-start !important;
+  gap: 0.5rem !important;                       /* 8px */
+}
+.trok-compte__produits .wp-block-post-featured-image {
+  flex: 0 0 5rem;
+  margin: 0;
+}
+.trok-compte__produits .wp-block-post-featured-image img {
+  width: 5rem !important;                       /* 80px */
+  height: 5rem !important;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* Les textes, l'un sous l'autre, sans les 24px de WordPress */
+.trok-compte__produits .wp-block-post .is-vertical {
+  gap: 0 !important;
+  padding-top: 0.4375rem;                       /* 7px : titre 7px sous le haut de la photo */
+}
+
+/* 1. Titre : 16px Regular, noir (Figma : P DESKTOP) */
+.trok-compte__produits .wp-block-post-title {
+  margin: 0;
+  color: #000;
+  font-size: var(--wp--preset--font-size--texte) !important;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* 2. Le Contenu : on ne garde que l'état (1er paragraphe), en rose,
+   14px Light, 5px sous le titre. La description et la rangée du prix
+   (prix, panier, cœur) sont cachées. */
+.trok-compte__produits .wp-block-post-content {
+  margin: 0.3125rem 0 0;                        /* 5px */
+}
+.trok-compte__produits .wp-block-post-content > .wp-block-group {
+  padding: 0;
+}
+.trok-compte__produits .wp-block-post-content > .wp-block-group > :not(:first-child) {
+  display: none;
+}
+.trok-compte__produits .wp-block-post-content > .wp-block-group > p:first-child {
+  max-width: none;
+  margin: 0 !important;
+  color: var(--wp--preset--color--accent);
+  font-size: var(--wp--preset--font-size--petite) !important;   /* 14px */
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+/* 3. Catégorie : 14px Light, noir à 50 %, 18px sous l'état, sans
+   aspect de lien (Figma : texte simple) */
+.trok-compte__produits .wp-block-post-terms {
+  margin-top: 1.125rem;                         /* 18px */
+  color: rgba(0, 0, 0, 0.5) !important;
+  font-weight: 300;
+  line-height: 1.2;
+}
+.trok-compte__produits .wp-block-post-terms a {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+/* --- Mes commandes : le suivi de la commande --------------------------------
+   Blocs Gutenberg normaux (code de blocs collé une fois dans l'éditeur de
+   code) : le client modifie les textes, le lien et l'avancement sans
+   toucher au code. Structure :
+     .trok-suivi               Groupe (section) : le suivi entier
+       __entete                Groupe : titre, ID, délai + bouton messages
+       __messages              Bouton : le rond « messages ». Son lien se
+                               règle dans la barre du bouton ; son texte
+                               (le nombre de messages) devient la pastille rouge
+       __etapes                Liste numérotée des 5 étapes (elles ont un ordre)
+       __etape--faite          Élément de liste terminé : le trait qui le suit
+                               porte une coche
+   Pour faire avancer la commande : sélectionner l'étape › Avancé › Classes
+   CSS, ajouter trok-suivi__etape--faite. Rien à changer ici.
+   Mesures : Figma PAGE COMMANDES (encadré 862 x 117px, icônes 50px,
+   textes 10px Light). La largeur de 862px vient du Groupe qui entoure
+   le suivi, le titre « Produits » et la boucle (Disposition › Largeur du
+   contenu), pas du CSS. Les icônes sont les SVG exportés de Figma, posés en
+   pochoir (mask) : leur couleur vient de « color », comme les icônes
+   des boutons du compte plus haut. */
+
+.trok-suivi {
+  color: var(--wp--preset--color--principale);
+}
+
+/* En-tête : les 3 lignes à gauche, le rond des messages à droite */
+.trok-suivi__entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.trok-suivi__entete :is(h2, p) {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--texte);
+  line-height: 1.2;
+}
+.trok-suivi__titre {
+  margin-bottom: 0.3125rem !important;          /* 5px sous le titre */
+  font-size: var(--wp--preset--font-size--texte);  /* 16px Regular */
+  font-weight: 400;
+  text-transform: none;
+}
+.trok-suivi__entete p {
+  font-size: var(--wp--preset--font-size--petite); /* 14px Light */
+  font-weight: 300;
+}
+
+/* Rond des messages : 45px, vert clair à 50 %, ombre des cartes,
+   icône de bulle de 35px (gris foncé de Figma, #33363F) */
+.trok-suivi__messages {
+  position: relative;
+  width: 2.8125rem;                             /* 45px */
+  height: 2.8125rem;
+  border-radius: 50%;
+  background-color: rgba(149, 150, 99, 0.5);    /* secondaire #959663 à 50 % */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);   /* OMBRE CARD */
+  color: #33363f;
+}
+.trok-suivi__messages::before {
+  content: "";
+  display: block;
+  width: 2.1875rem;                             /* 35px */
+  height: 2.1875rem;
+  margin: 0.3125rem auto;                       /* centrée : (45 - 35) / 2 */
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 35 35' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29.1667 16.0417C29.1667 11.9453 29.1667 9.89714 28.1836 8.42584C27.758 7.7889 27.2111 7.24202 26.5742 6.81643C25.1029 5.83333 23.0547 5.83333 18.9583 5.83333H16.0417C11.9453 5.83333 9.89714 5.83333 8.42584 6.81643C7.7889 7.24202 7.24202 7.7889 6.81643 8.42584C5.83333 9.89714 5.83333 11.9453 5.83333 16.0417C5.83333 20.138 5.83333 22.1862 6.81643 23.6575C7.24202 24.2944 7.7889 24.8413 8.42584 25.2669C9.71114 26.1257 11.4367 26.2343 14.5833 26.248V26.25L16.1956 29.4746C16.7331 30.5495 18.2669 30.5495 18.8044 29.4746L20.4167 26.25V26.248C23.5633 26.2343 25.2889 26.1257 26.5742 25.2669C27.2111 24.8413 27.758 24.2944 28.1836 23.6575C29.1667 22.1862 29.1667 20.138 29.1667 16.0417Z' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%2333363F'/%3E%3Cpath d='M13.125 13.125L21.875 13.125' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%2333363F'/%3E%3Cpath d='M13.125 18.9583H17.5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%2333363F'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 35 35' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29.1667 16.0417C29.1667 11.9453 29.1667 9.89714 28.1836 8.42584C27.758 7.7889 27.2111 7.24202 26.5742 6.81643C25.1029 5.83333 23.0547 5.83333 18.9583 5.83333H16.0417C11.9453 5.83333 9.89714 5.83333 8.42584 6.81643C7.7889 7.24202 7.24202 7.7889 6.81643 8.42584C5.83333 9.89714 5.83333 11.9453 5.83333 16.0417C5.83333 20.138 5.83333 22.1862 6.81643 23.6575C7.24202 24.2944 7.7889 24.8413 8.42584 25.2669C9.71114 26.1257 11.4367 26.2343 14.5833 26.248V26.25L16.1956 29.4746C16.7331 30.5495 18.2669 30.5495 18.8044 29.4746L20.4167 26.25V26.248C23.5633 26.2343 25.2889 26.1257 26.5742 25.2669C27.2111 24.8413 27.758 24.2944 28.1836 23.6575C29.1667 22.1862 29.1667 20.138 29.1667 16.0417Z' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%2333363F'/%3E%3Cpath d='M13.125 13.125L21.875 13.125' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%2333363F'/%3E%3Cpath d='M13.125 18.9583H17.5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%2333363F'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* WordPress remet à 0 la marge d'un bouton : on la pose sur le bloc Boutons */
+.trok-suivi__entete > .wp-block-buttons {
+  flex-shrink: 0;
+  margin: 0.9375rem 0.625rem 0 0;               /* Figma : 15px plus bas que le titre */
+}
+.trok-suivi__messages .wp-block-button__link:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 2px;
+}
+/* Le lien du bouton = la pastille rouge du nombre de messages (20px,
+   en haut à droite). Son ::after couvre tout le rond : on peut cliquer
+   partout, pas seulement sur la pastille. */
+.trok-suivi__messages .wp-block-button__link {
+  position: absolute;
+  top: -0.125rem;
+  right: -0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;                               /* 20px */
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--wp--preset--color--erreur);  /* #BA0030 */
+  color: var(--wp--preset--color--fond);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+  line-height: 1;
+  text-decoration: none;
+}
+.trok-suivi__messages .wp-block-button__link::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  right: 0.625rem;
+  width: 2.8125rem;
+  height: 2.8125rem;
+  border-radius: 50%;
+}
+
+/* L'encadré des étapes : bordure vert clair à 30 %, coins 5px */
+.trok-suivi__etapes {
+  display: flex;
+  justify-content: center;
+  gap: 3.25rem;                                 /* 52px : la place du trait */
+  margin: 0.75rem 0 0;                          /* 12px sous l'en-tête */
+  padding: 1.4375rem 1rem 1.375rem;             /* 23px en haut, 22px en bas */
+  border: 1px solid rgba(149, 150, 99, 0.3);
+  border-radius: 5px;
+  list-style: none;
+}
+
+/* Une étape : icône de 48px au-dessus, texte 10px Light centré */
+.trok-suivi__etape {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 5.6875rem;                             /* 91px */
+  margin: 0;
+  color: #000;
+  font-size: 0.625rem;                          /* 10px */
+  font-weight: 300;
+  line-height: 1;
+  text-align: center;
+}
+.trok-suivi__etape::before {
+  content: "";
+  width: 3rem;                                  /* 48px */
+  height: 3rem;
+  margin-bottom: 0.125rem;
+  background-color: var(--wp--preset--color--principale);
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+}
+.trok-suivi__etape--commande    { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 28 36.9284' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.25 5.07129C22.758 5.07129 24.012 5.07129 24.9128 5.67318C25.3027 5.93375 25.6375 6.26857 25.8981 6.65853C26.5 7.55933 26.5 8.81331 26.5 11.3213V28.2855C26.5 31.6527 26.5 33.3363 25.454 34.3823C24.4079 35.4284 22.7243 35.4284 19.3571 35.4284H8.64286C5.27569 35.4284 3.5921 35.4284 2.54605 34.3823C1.50001 33.3363 1.50001 31.6527 1.50001 28.2855V11.3213C1.50001 8.81331 1.50001 7.55933 2.1019 6.65853C2.36247 6.26857 2.69729 5.93375 3.08725 5.67318C3.98805 5.07129 5.24204 5.07129 7.75001 5.07129' stroke-width='3' stroke='%23494C29'/%3E%3Cpath d='M12.2146 8.64284H15.786C17.7585 8.64284 19.3574 7.04386 19.3574 5.07142C19.3574 3.09898 17.7585 1.5 15.786 1.5H12.2146C10.2421 1.5 8.64315 3.09898 8.64315 5.07142C8.64315 7.04386 10.2421 8.64284 12.2146 8.64284Z' stroke-width='3' stroke='%23494C29'/%3E%3Cpath d='M8.64307 17.5713L19.3574 17.5713' stroke-width='3' stroke-linecap='round' stroke='%23494C29'/%3E%3Cpath d='M8.64315 24.7137L15.786 24.7137' stroke-width='3' stroke-linecap='round' stroke='%23494C29'/%3E%3C/svg%3E"); }
+.trok-suivi__etape--validation  { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 50 50' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 43.75V27.0833M41.6667 16.6667L26.06 6.9125C25.5445 6.59033 25.2868 6.42925 25 6.42925C24.7132 6.42925 24.4555 6.59033 23.94 6.9125L8.33333 16.6667V32.2248C8.33333 32.7667 8.33333 33.0377 8.45869 33.2639C8.58405 33.49 8.81381 33.6336 9.27334 33.9208L25 43.75L33.3333 38.5417L40.7267 33.9208C41.1862 33.6336 41.416 33.49 41.5413 33.2639C41.6667 33.0377 41.6667 32.7667 41.6667 32.2248V16.6667ZM25 27.0833L8.33333 16.6667M25 27.0833L41.6667 16.6667' stroke-width='3' stroke-linejoin='round' stroke='%23494C29'/%3E%3Cpath d='M31.8333 30.2083C31.8333 31.0368 32.5049 31.7083 33.3333 31.7083C34.1618 31.7083 34.8333 31.0368 34.8333 30.2083H33.3333H31.8333ZM32.3933 21.2875L33.1883 20.0155L32.3933 21.2875ZM33.208 21.9445L34.5199 21.2173L33.208 21.9445ZM16.6667 11.4583L15.8717 12.7303L31.5983 22.5595L32.3933 21.2875L33.1883 20.0155L17.4617 10.1863L16.6667 11.4583ZM33.3333 30.2083H34.8333V22.9835H33.3333H31.8333V30.2083H33.3333ZM32.3933 21.2875L31.5983 22.5595C31.7166 22.6334 31.8043 22.6883 31.8783 22.7365C31.9521 22.7845 31.9918 22.8128 32.0134 22.8294C32.0337 22.8449 32.0211 22.8374 31.9948 22.8092C31.965 22.7772 31.9287 22.7306 31.896 22.6716L33.208 21.9445L34.5199 21.2173C34.3228 20.8616 34.0644 20.6216 33.8385 20.4484C33.638 20.2947 33.3942 20.1441 33.1883 20.0155L32.3933 21.2875ZM33.3333 22.9835H34.8333C34.8333 22.7408 34.8349 22.4542 34.8108 22.2027C34.7837 21.9194 34.7171 21.5731 34.5199 21.2173L33.208 21.9445L31.896 22.6716C31.8633 22.6127 31.8431 22.5571 31.8317 22.5149C31.8217 22.4777 31.822 22.463 31.8245 22.4885C31.8271 22.5156 31.83 22.5642 31.8316 22.6523C31.8333 22.7406 31.8333 22.844 31.8333 22.9835H33.3333Z' fill='%23494C29'/%3E%3C/svg%3E"); }
+.trok-suivi__etape--preparation { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 50 50' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.8333 25H14.5833' stroke-width='3' stroke-linecap='round' stroke='%23494C29'/%3E%3Cpath d='M27.0833 33.3333H14.5833' stroke-width='3' stroke-linecap='round' stroke='%23494C29'/%3E%3Cpath d='M41.5611 16.4555L38.0528 9.43891C37.714 8.76134 37.0215 8.33333 36.2639 8.33333H13.7361C12.9785 8.33333 12.286 8.76134 11.9472 9.4389L8.43891 16.4555C8.36948 16.5944 8.33333 16.7475 8.33333 16.9027V40.1667C8.33333 40.9951 9.0049 41.6667 9.83333 41.6667H40.1667C40.9951 41.6667 41.6667 40.9951 41.6667 40.1667V16.9027C41.6667 16.7475 41.6305 16.5944 41.5611 16.4555Z' stroke-width='3' stroke-linecap='round' stroke='%23494C29'/%3E%3Cpath d='M10.4167 16.6667H39.5833' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke='%23494C29'/%3E%3Crect x='29.1667' y='22.9167' width='6.25' height='6.25' rx='0.5' fill='%23494C29'/%3E%3C/svg%3E"); }
+.trok-suivi__etape--livraison   { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 40 34.8792' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M34.982 0.0686846C32.1395 -0.366159 29.4641 1.30493 28.5298 3.91462H25.0894V6.87548H28.2848C28.692 9.32642 30.6047 11.3563 33.1954 11.7533C36.4202 12.2467 39.4362 10.0313 39.9315 6.80478C40.4241 3.57822 38.2086 0.562122 34.982 0.0686846Z' fill='%23494C29'/%3E%3Cpath d='M12.7043 23.8631C12.7043 23.3256 12.2686 22.8891 11.7302 22.8891H7.5125C6.97414 22.8891 6.53852 23.3256 6.53852 23.8631C6.53852 24.3997 6.97414 24.8371 7.5125 24.8371H11.7303C12.2686 24.8371 12.7043 24.3998 12.7043 23.8631Z' fill='%23494C29'/%3E%3Cpath d='M30.703 16.0306L22.2088 24.0374L19.2427 24.7716V18.0045H0V34.8792H19.2427V30.2343L22.0198 29.7865C23.3441 29.5976 24.3164 29.2637 25.4836 28.6132L29.1009 26.7204V34.8792H39.4474V18.598C39.4474 13.2691 33.4387 13.2544 30.703 16.0306ZM16.8747 32.5109H2.3682V20.3726H16.8747V25.3574L14.0295 26.0613C12.782 26.4046 12.021 27.6642 12.2971 28.9281L12.3204 29.0256C12.5921 30.2687 13.7775 31.0909 15.038 30.9115L16.8747 30.6156V32.5109Z' fill='%23494C29'/%3E%3C/svg%3E"); }
+.trok-suivi__etape--recue       { --icone: url("data:image/svg+xml,%3Csvg viewBox='0 0 50 50' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M23.5789 25L31.8684 20.4342L39.2368 16.3758M31.8684 20.4342L15.2895 11.3028M23.5789 25L7.921 16.3758M23.5789 25V42.3498M27.2632 41.2337L25.0103 42.4745C24.4878 42.7623 24.2266 42.906 23.9501 42.9625C23.7051 43.0125 23.4528 43.0125 23.2079 42.9625C22.9313 42.906 22.6701 42.7623 22.1476 42.4745L8.516 34.9664L8.5156 34.9662C7.96414 34.6625 7.68831 34.5105 7.48748 34.2944C7.30977 34.1033 7.17528 33.8767 7.09299 33.6298C7 33.3507 7 33.0379 7 32.412V17.5879C7 16.9621 7 16.6492 7.09299 16.3702C7.17528 16.1233 7.30977 15.8967 7.48748 15.7055C7.68834 15.4894 7.9642 15.3375 8.51583 15.0336L8.516 15.0335L15.2895 11.3028M15.2895 11.3028L22.1476 7.52547C22.6701 7.23772 22.9313 7.09385 23.2079 7.03743C23.4528 6.98752 23.7051 6.98752 23.9501 7.03743C24.2266 7.09385 24.4878 7.23772 25.0103 7.52547L38.6418 15.0335C39.1937 15.3374 39.4695 15.4894 39.6705 15.7055C39.8481 15.8967 39.9827 16.1233 40.0649 16.3702C40.1579 16.6492 40.1579 16.9621 40.1579 17.5879V25.9132M15.2895 11.3028L15.2895 11.3028M30.9474 35.9577L34.6316 39.6103L42 32.3052' stroke-width='3' stroke-linejoin='round' stroke='%23494C29'/%3E%3C/svg%3E"); }
+/* L'icône de la commande est plus étroite : Figma la dessine en 28 x 37px */
+.trok-suivi__etape--commande::before {
+  -webkit-mask-size: 1.75rem auto;
+  mask-size: 1.75rem auto;
+}
+
+/* Le trait vers l'étape suivante : posé dans l'espace entre deux étapes,
+   à mi-hauteur de l'icône (69 x 24px dans Figma). Après une étape
+   terminée, le trait porte une coche (le SVG exporté de Figma). */
+.trok-suivi__etape:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;                                 /* (48 - 24) / 2 */
+  left: calc(100% - 0.5rem);
+  width: 4.25rem;                               /* 68px */
+  height: 1.5rem;                               /* 24px */
+  background: linear-gradient(var(--wp--preset--color--principale), var(--wp--preset--color--principale)) center / 100% 1px no-repeat;
+}
+.trok-suivi__etape--faite:not(:last-child)::after {
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 69 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline y1='13.5' x2='22' y2='13.5' stroke='%23494C29'/%3E%3Cline x1='47' y1='13.5' x2='69' y2='13.5' stroke='%23494C29'/%3E%3Cpath d='M35 3C39.9706 3 44 7.02944 44 12C44 16.9706 39.9706 21 35 21C30.0294 21 26 16.9706 26 12C26 7.02944 30.0294 3 35 3ZM33.9326 13.5176L31.707 11.293L30.293 12.707L34.0674 16.4814L34.7686 15.6406L39.7686 9.64062L38.2314 8.35938L33.9326 13.5176Z' fill='%23494C29'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* --- Téléphone : les 5 étapes doivent tenir sur 354px.
+   Étapes de 52px, icônes de 32px, traits plus courts. */
+@media (max-width: 600px) {
+  .trok-suivi__etapes {
+    gap: 1.25rem;                               /* 20px */
+    padding: 1rem 0.5rem;
+  }
+  .trok-suivi__etape {
+    width: 3.25rem;                             /* 52px */
+  }
+  .trok-suivi__etape::before {
+    width: 2rem;                                /* 32px */
+    height: 2rem;
+  }
+  .trok-suivi__etape--commande::before {
+    -webkit-mask-size: 1.125rem auto;
+    mask-size: 1.125rem auto;
+  }
+  .trok-suivi__etape:not(:last-child)::after {
+    top: 0.5rem;
+    left: calc(100% - 0.75rem);
+    width: 2.75rem;                             /* 44px */
+    height: 1rem;
+  }
+}
+
+/* --- Mes messages : la messagerie ---------------------------------------------
+   Blocs Gutenberg normaux (code de blocs : docs/blocs/messagerie.html, collé
+   une fois dans l'éditeur de code) : textes, photos et noms se modifient
+   dans l'éditeur. C'est une maquette fixe : écrire un vrai message
+   demanderait une extension de messagerie.
+   Structure :
+     .trok-messagerie                    Groupe (section) : 2 colonnes
+       __conversations                   Groupe : la liste à gauche
+         __conversation (--active)       Groupe : Image + 4 Paragraphes
+           __avatar __nom __heure __apercu __badge
+       __discussion                      Groupe : le panneau de droite
+         __entete                        Image + nom + statut (« En ligne »)
+         __fil                           les messages
+           __message--recu / --envoye    Groupe : (Image) + bulle ou lieu
+           __bulle                       Paragraphe : une bulle
+           __lieu                        Groupe : carte + texte + __adresse
+           __date / __vu                 petites lignes grises
+         __saisie                        __champ (Paragraphe) + __envoyer (Bouton)
+   Mesures : Figma PAGE Messagerie (liste 230px, panneau 798px, 12px entre
+   les deux). Couleurs propres à la messagerie (hors palette du thème) :
+   #AAAB82 (bulles à 35 %, fond à 10 %), #D6DBD1 (bordure), #CECF7F (point
+   « en ligne »). */
+
+/* Les 2 colonnes, 27px sous le bouton Retour */
+.trok-messagerie {
+  display: grid;
+  grid-template-columns: 14.375rem minmax(0, 1fr);   /* 230px | le reste */
+  gap: 0.75rem;                                      /* 12px */
+  align-items: start;
+  margin-top: 1.6875rem !important;
+}
+/* Gutenberg ajoute 24px au-dessus de chaque bloc : on les gère nous-mêmes */
+.trok-messagerie :is(.wp-block-group, p, figure) {
+  margin: 0;
+}
+
+/* Les photos de profil : rondes, recadrées */
+.trok-messagerie__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --- Liste des conversations ----------------------------------------------- */
+.trok-messagerie__conversations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;                                     /* 10px */
+}
+/* Une conversation : photo à gauche, nom + aperçu au centre, heure + pastille à droite */
+.trok-messagerie__conversation {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "avatar nom    heure"
+    "avatar apercu badge";
+  align-content: center;
+  column-gap: 0.625rem;
+  row-gap: 0.375rem;
+  box-sizing: border-box;
+  min-height: 4rem;                                  /* 64px */
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgba(73, 76, 41, 0.3);           /* principale à 30 % */
+  border-radius: 5px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.trok-messagerie__conversation--active {
+  background-color: rgba(214, 219, 209, 0.3);
+}
+.trok-messagerie__conversation .trok-messagerie__avatar {
+  grid-area: avatar;
+  width: 3.25rem;                                    /* 52px */
+  height: 3.25rem;
+  align-self: center;
+}
+.trok-messagerie__nom {
+  grid-area: nom;
+  overflow: hidden;
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--texte);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;                           /* « Camille Vandersm… » */
+}
+.trok-messagerie__apercu,
+.trok-messagerie__heure {
+  overflow: hidden;
+  color: #000;
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trok-messagerie__apercu {
+  grid-area: apercu;
+}
+.trok-messagerie__heure {
+  grid-area: heure;
+  text-align: right;
+}
+/* Pastille rouge des messages non lus (supprimer le paragraphe = plus de pastille) */
+.trok-messagerie__badge {
+  grid-area: badge;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;                                    /* 20px */
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--wp--preset--color--erreur);
+  color: var(--wp--preset--color--fond);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* --- Le panneau de discussion ----------------------------------------------- */
+.trok-messagerie__discussion {
+  display: flex;
+  flex-direction: column;
+  min-height: 31.375rem;                             /* 502px */
+  overflow: hidden;                                  /* garde les coins arrondis */
+  border: 1px solid #d6dbd1;
+  border-radius: 5px;
+  background-color: rgba(170, 171, 130, 0.1);
+}
+
+/* En-tête : photo de 42px, nom, point vert + « En ligne » */
+.trok-messagerie__entete {
+  position: relative;                                /* l'ombre passe au-dessus du fil */
+  display: grid;
+  grid-template-columns: 2.625rem 1fr;
+  grid-template-areas:
+    "avatar nom"
+    "avatar statut";
+  align-content: center;
+  column-gap: 0.5rem;
+  row-gap: 0.125rem;
+  min-height: 3.6875rem;                             /* 59px */
+  box-sizing: border-box;
+  padding: 0.5rem 1.125rem;
+  border-bottom: 1px solid rgba(79, 101, 62, 0.28);
+  background-color: var(--wp--preset--color--fond);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);       /* OMBRE CARD */
+}
+.trok-messagerie__entete .trok-messagerie__avatar {
+  grid-area: avatar;
+  width: 2.625rem;                                   /* 42px */
+  height: 2.625rem;
+}
+.trok-messagerie__statut {
+  grid-area: statut;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+  line-height: 1.2;
+}
+.trok-messagerie__statut::before {
+  content: "";
+  width: 0.625rem;                                   /* 10px */
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: #cecf7f;
+}
+
+/* Le fil des messages */
+.trok-messagerie__fil {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 1.625rem 0.75rem 1.25rem 0.4375rem;       /* Figma : 26px en haut */
+}
+/* Un message : photo de 30px collée en bas de la bulle */
+.trok-messagerie__message {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.trok-messagerie__message--envoye {
+  flex-direction: row-reverse;                       /* photo à droite */
+  align-self: flex-end;
+  gap: 0.3125rem;
+}
+/* Les bulles sans photo s'alignent sur celle qui en a une (30 + 5px) */
+.trok-messagerie__message--envoye:not(:has(.trok-messagerie__avatar)) {
+  margin-right: 2.1875rem;
+}
+.trok-messagerie__message--recu:not(:has(.trok-messagerie__avatar)) {
+  margin-left: 2.375rem;
+}
+.trok-messagerie__message .trok-messagerie__avatar {
+  flex-shrink: 0;
+  width: 1.875rem;                                   /* 30px */
+  height: 1.875rem;
+}
+.trok-messagerie__bulle,
+.trok-messagerie__lieu {
+  max-width: 22.6875rem;                             /* 363px */
+  box-sizing: border-box;
+  border-radius: 5px;
+  background-color: rgba(170, 171, 130, 0.35);
+  color: var(--wp--preset--color--principale);
+}
+.trok-messagerie__bulle {
+  padding: 0.5rem 0.625rem;
+  font-size: var(--wp--preset--font-size--texte);
+  font-weight: 400;
+  line-height: 1.25;
+}
+/* « Hier à 18:30 » au centre, « Vu à 19:22 » à droite */
+.trok-messagerie__date,
+.trok-messagerie__vu {
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+  line-height: 1.2;
+}
+.trok-messagerie__date {
+  margin-block: 0.5rem !important;
+  color: rgba(73, 76, 41, 0.5);
+  text-align: center;
+}
+.trok-messagerie__vu {
+  margin: -0.25rem 2.1875rem 0 0 !important;        /* 4px sous la dernière bulle */
+  color: rgba(0, 0, 0, 0.5);
+  text-align: right;
+}
+
+/* Le point de rendez-vous : carte de 70px + texte + adresse en gras */
+.trok-messagerie__lieu {
+  display: grid;
+  grid-template-columns: 4.375rem minmax(0, 1fr);
+  grid-template-areas:
+    "carte texte"
+    "carte adresse";
+  align-content: start;
+  column-gap: 0.5rem;
+  row-gap: 0.375rem;
+  width: 22.6875rem;
+  padding: 0.5625rem 0.6875rem;
+  font-size: var(--wp--preset--font-size--petite);
+  line-height: 1.2;
+}
+.trok-messagerie__carte {
+  grid-area: carte;
+  width: 4.375rem;
+  height: 4.375rem;
+}
+.trok-messagerie__carte img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.trok-messagerie__lieu-texte {
+  grid-area: texte;
+  font-weight: 300;
+}
+.trok-messagerie__adresse {
+  grid-area: adresse;
+  font-weight: 700;
+}
+
+/* La zone d'écriture : champ + bouton rond d'envoi */
+.trok-messagerie__saisie {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 3.6875rem;                             /* 59px */
+  box-sizing: border-box;
+  padding: 0.75rem 1.6875rem 0.75rem 4.1875rem;     /* champ à 67px du bord */
+  border-top: 1px solid rgba(79, 101, 62, 0.28);
+  background-color: var(--wp--preset--color--fond);
+}
+.trok-messagerie__champ {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 1.9375rem;                                 /* 31px */
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border: 1px solid #aaab82;
+  border-radius: 5px;
+  color: rgba(0, 0, 0, 0.4);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 300;
+}
+.trok-messagerie__saisie > .wp-block-buttons {
+  flex-shrink: 0;
+  margin: 0;
+}
+/* Bouton d'envoi : rond de 35px, avion en papier blanc (SVG de Figma).
+   Le texte « Envoyer » reste pour les lecteurs d'écran mais n'est pas affiché. */
+.trok-messagerie__envoyer .wp-block-button__link {
+  display: block;
+  width: 2.1875rem;                                  /* 35px */
+  height: 2.1875rem;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 50% !important;
+  background-color: #aaab82 !important;
+  color: var(--wp--preset--color--fond) !important;
+  font-size: 0 !important;
+}
+.trok-messagerie__envoyer .wp-block-button__link::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 35 35' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22.0645 10.6107C23.7188 10.0556 24.5465 9.77809 24.9844 10.2142C25.4221 10.6504 25.1473 11.4793 24.5986 13.1361L21.7549 21.724C20.9708 24.0918 20.5786 25.2755 19.8564 25.2757C19.1342 25.2757 18.7422 24.0919 17.958 21.724L17.208 19.4613L21.5654 15.0765C21.9544 14.6848 21.9529 14.0517 21.5615 13.6624C21.1699 13.2734 20.5367 13.275 20.1475 13.6664L15.7988 18.0423L13.5078 17.2738C11.1697 16.4893 10.0002 16.0974 10 15.3783C10 14.659 11.1695 14.2664 13.5078 13.4818L22.0645 10.6107Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 35 35' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22.0645 10.6107C23.7188 10.0556 24.5465 9.77809 24.9844 10.2142C25.4221 10.6504 25.1473 11.4793 24.5986 13.1361L21.7549 21.724C20.9708 24.0918 20.5786 25.2755 19.8564 25.2757C19.1342 25.2757 18.7422 24.0919 17.958 21.724L17.208 19.4613L21.5654 15.0765C21.9544 14.6848 21.9529 14.0517 21.5615 13.6624C21.1699 13.2734 20.5367 13.275 20.1475 13.6664L15.7988 18.0423L13.5078 17.2738C11.1697 16.4893 10.0002 16.0974 10 15.3783C10 14.659 11.1695 14.2664 13.5078 13.4818L22.0645 10.6107Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.trok-messagerie__envoyer .wp-block-button__link:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 2px;
+}
+
+/* --- Téléphone : une seule colonne (la liste, puis la discussion).
+   Figma mobile : bulles de 267px max en 14px, pas de photo dans le fil. */
+@media (max-width: 600px) {
+  .trok-messagerie {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .trok-messagerie__fil {
+    padding: 1.25rem 1.25rem 1.25rem;
+    gap: 0.4375rem;
+  }
+  .trok-messagerie__message .trok-messagerie__avatar {
+    display: none;
+  }
+  .trok-messagerie__message--envoye,
+  .trok-messagerie__message--recu {
+    margin-inline: 0 !important;
+  }
+  .trok-messagerie__vu {
+    margin-right: 0 !important;
+  }
+  .trok-messagerie__bulle {
+    max-width: 16.6875rem;                           /* 267px */
+    font-size: var(--wp--preset--font-size--petite);
+  }
+  .trok-messagerie__lieu {
+    width: 100%;
+    max-width: 20.875rem;                            /* 334px */
+    grid-template-columns: 4rem minmax(0, 1fr);
+    font-size: var(--wp--preset--font-size--tres-petite);
+  }
+  .trok-messagerie__carte {
+    width: 4rem;
+    height: 4rem;
+  }
+  .trok-messagerie__saisie {
+    padding: 0.75rem 1rem;
+  }
+}
