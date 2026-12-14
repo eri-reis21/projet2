@@ -6,6 +6,17 @@
                                      (Durable, Accessible, Solidaire)
    ========================================================================== */
 
+/* Mots mis en évidence dans le sous-titre (durable, accessible, solidaire).
+   Gutenberg (Mettre en évidence) donne les couleurs ; le CSS donne la forme. */
+.trok-qui-sommes-nous mark {
+  display: inline-block;              /* la hauteur suit line-height, pas la police */
+  padding: 0.125rem 0.375rem 0;
+  line-height: 1;
+  font-family: var(--wp--preset--font-family--titre); /* Tanker */
+  text-transform: uppercase;
+  border-radius: 5px;
+}
+
 /* --- Téléphone (Figma : Comment ça marche ?/PHONE > section 2) -----------
    Tout est centré ; les 3 étiquettes restent sur une seule ligne.
    !important sur les tailles : les tailles choisies dans Gutenberg
