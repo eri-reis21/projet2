@@ -174,7 +174,7 @@
         },
         "typography": {
           "fontSize": "var(--wp--preset--font-size--bouton)",
-          "fontWeight": "300"
+          "fontWeight": "500"
         },
         "border": { "radius": "var(--wp--custom--rayon)" },
         ":hover": {
