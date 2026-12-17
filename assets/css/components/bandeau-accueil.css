@@ -81,7 +81,7 @@
 /* (hover: hover) = seulement sur un appareil avec une vraie souris.
    Sur téléphone, le doigt « survole » l'élément touché et le survol reste
    bloqué jusqu'au prochain toucher ailleurs : on ne l'active donc pas. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .trok-hero .trok-hero__btn-principal .wp-block-button__link:hover {
     background-color: var(--wp--preset--color--accent);
     color: var(--wp--preset--color--fond);
@@ -95,7 +95,7 @@
   color: var(--wp--preset--color--fond);
 }
 /* (hover: hover) : voir plus haut. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .trok-hero .trok-hero__btn-secondaire .wp-block-button__link:hover {
     background-color: var(--wp--preset--color--fond);
     color: var(--wp--preset--color--principale);

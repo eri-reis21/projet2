@@ -69,10 +69,12 @@
   cursor: pointer;
   transition: color var(--wp--custom--transition), transform var(--wp--custom--transition);
 }
-/* (hover: hover) = seulement sur un appareil avec une vraie souris.
+/* (hover: hover) and (pointer: fine) = seulement avec une vraie souris.
+   « pointer: fine » en plus : Samsung Internet et Brave (Android)
+   prétendent avoir le survol et le gardaient bloqué après un toucher.
    Sur téléphone, le doigt « survole » l'élément touché et le survol reste
    bloqué jusqu'au prochain toucher ailleurs : on ne l'active donc pas. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .eco-favori .wp-block-button__link:hover,
   .eco-panier .wp-block-button__link:hover {
     background: none;
@@ -131,7 +133,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
 /* Survol : la partie verte devient rose (1re carte de la maquette Figma)
    et la carte monte légèrement. */
 /* (hover: hover) : voir plus haut. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .wp-block-group:is(.eco-card, .is-style-eco-card):hover {
     background-color: var(--wp--preset--color--accent);   /* #DB79C2 */
     transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
@@ -193,7 +195,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
 /* Survol : la pastille passe au rose plus foncé, l'icône reste vert foncé
    (sauf si le bouton est déjà activé : le cœur reste rouge) */
 /* (hover: hover) : voir plus haut. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   :is(.eco-favori--pastille, .eco-panier--pastille) .wp-block-button__link:hover {
     background-color: var(--wp--preset--color--accent);         /* #DB79C2 */
   }
@@ -546,7 +548,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
 }
 
 /* Sur ordinateur, on clique sur un point pour faire défiler (main.js) */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .trok-carrousel__points span {
     cursor: pointer;
   }
