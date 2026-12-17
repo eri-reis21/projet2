@@ -58,7 +58,7 @@
    = noir, absente de la palette du thème), 20px sous l'état */
 .trok-annonce .wp-block-post-content > .wp-block-group > p:nth-child(2) {
   margin-top: 1.25rem !important;               /* 20px */
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: var(--wp--preset--font-size--texte) !important;
   font-weight: 400 !important;                  /* l'article écrit 300 dans style="" */
   line-height: 1.2;

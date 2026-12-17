@@ -21,7 +21,7 @@
    :has() = « la page qui contient le formulaire de l'assistant » :
    pas besoin d'ajouter une classe dans Gutenberg. */
 body:has(.ecologis[data-ecologis="assistant-equipe"]) {
-  background-color: #f4f5ee;
+  background-color: var(--wp--preset--color--fond-vendre);
 }
 
 /* --- La carte blanche ----------------------------------------------------- */
@@ -227,7 +227,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
   padding: 0.75rem 0.6875rem;
   border-radius: 5px;
   background-color: rgba(206, 207, 127, 0.3);
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: 0.875rem;
   line-height: 1.2;
   opacity: 1;
@@ -248,7 +248,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
   min-height: 1.125rem;
   margin: 0 0 0 0.5rem;
   padding: 0.3125rem 0 0 3.5rem;               /* la place de l'icône à gauche */
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.125rem;
@@ -272,7 +272,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
   margin: 0 0 1.1875rem;                       /* 19px jusqu'à « Importer une image. » */
   padding: 0 0 0.5625rem 4rem;                 /* trait 9px sous l'icône */
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);/* le trait de Figma */
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: 0.875rem;
   font-weight: 300;
   line-height: 1.125rem;
@@ -353,7 +353,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
   border: 0;
   border-radius: 5px;
   background-color: rgba(206, 207, 127, 0.5);
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-family: inherit;
   font-size: 0.625rem;                         /* 10px */
   font-weight: 300;
@@ -370,7 +370,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
   grid-column: 1;
   justify-self: center;
   margin-top: 4.625rem;                        /* 74px du haut */
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: 0.875rem;                         /* small pc : 14px light */
   font-weight: 300;
   line-height: 1.2;
@@ -584,7 +584,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
 
 @media (hover: hover) {
   .ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:not(:has(input:checked)):hover {
-    background-color: #e7e7bf;                  /* le vert clair de la liste État / Campus, mais opaque :
+    background-color: var(--wp--preset--color--vert-pale);                  /* le vert clair de la liste État / Campus, mais opaque :
                                                    la liste passe AU-DESSUS de l'encadré beige */
   }
 }
@@ -642,7 +642,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
 .ecologis[data-ecologis="assistant-equipe"] button[data-action="aider"] {
   border-color: rgba(0, 0, 0, 0.6);
   background-color: var(--wp--preset--color--fond);
-  color: #000;
+  color: var(--wp--preset--color--noir);
 }
 
 /* --- La réponse de l'assistant : cadre beige en pointillés --------------- */
@@ -814,5 +814,23 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
     min-height: 1.75rem;                       /* 28px */
     padding-inline: 0.5rem;
     font-size: 0.875rem;
+  }
+}
+
+/* Micro-interaction 1 : le message d'attente puis la réponse de
+   l'assistant apparaissent en fondu (0,3 s, opacity + transform).
+   Coupé pour les personnes qui demandent moins d'animations. */
+@keyframes trok-apparait {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__messages > *,
+.ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat:not(:empty) {
+  animation: trok-apparait 0.3s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__messages > *,
+  .ecologis[data-ecologis="assistant-equipe"] .ecologis__resultat:not(:empty) {
+    animation: none;
   }
 }

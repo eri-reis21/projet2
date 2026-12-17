@@ -130,7 +130,7 @@
   100% { transform: scale(1); }
 }
 .trok-coeur-bat {
-  animation: trok-coeur-bat 0.7s ease;
+  animation: trok-coeur-bat 0.4s ease;
 }
 
 /* Téléphone : un peu plus petit et plus près du bord */

@@ -20,7 +20,14 @@
         { "slug": "accent", "color": "#DB79C2", "name": "Accent" },
         { "slug": "fond", "color": "#FFFFFF", "name": "Fond" },
         { "slug": "fond-secondaire", "color": "#FFF9EE", "name": "Fond secondaire" },
-        { "slug": "erreur", "color": "#BA0030", "name": "Erreur" }
+        { "slug": "erreur", "color": "#BA0030", "name": "Erreur" },
+        { "slug": "noir", "color": "#000000", "name": "Noir" },
+        { "slug": "vert-clair", "color": "#CECF7F", "name": "Vert clair" },
+        { "slug": "vert-pale", "color": "#E7E7BF", "name": "Vert pâle (liste)" },
+        { "slug": "olive-gris", "color": "#AAAB82", "name": "Olive gris (bulles)" },
+        { "slug": "bordure", "color": "#D6DBD1", "name": "Bordure" },
+        { "slug": "icone", "color": "#33363F", "name": "Gris des icônes" },
+        { "slug": "fond-vendre", "color": "#F4F5EE", "name": "Fond Vendre" }
       ]
     },
     "typography": {
