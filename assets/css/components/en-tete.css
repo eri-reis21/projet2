@@ -207,12 +207,15 @@ body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-march
     line-height: 1;
   }
 
+  /* Écart entre la recherche et les liens : WordPress met 88px (l'écart
+     de l'ordinateur). Figma : 20px sous la recherche jusqu'au cadre du
+     texte « Annonces », + 6px de marge dans ce cadre = 26px. */
+  .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+    gap: 1.625rem;
+  }
+
   /* La recherche dans le menu : toute la largeur, 35px de haut,
      loupe à gauche comme sur Figma */
-  .wp-block-navigation__responsive-container.is-menu-open li:has(> .wp-block-search) {
-    align-self: stretch;
-    margin-bottom: 0.25rem;
-  }
   .wp-block-navigation__responsive-container.is-menu-open .wp-block-search {
     width: 100%;
   }
