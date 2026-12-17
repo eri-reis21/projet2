@@ -582,7 +582,7 @@ body:has(.ecologis[data-ecologis="assistant-equipe"]) {
   clip-path: inset(0 -1rem -1rem -1rem);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .ecologis[data-ecologis="assistant-equipe"] .ecologis__question label:not(:has(input:checked)):hover {
     background-color: var(--wp--preset--color--vert-pale);                  /* le vert clair de la liste État / Campus, mais opaque :
                                                    la liste passe AU-DESSUS de l'encadré beige */

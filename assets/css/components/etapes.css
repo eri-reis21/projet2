@@ -54,7 +54,7 @@
 /* (hover: hover) = seulement sur un appareil avec une vraie souris.
    Sur téléphone, le doigt « survole » l'élément touché et le survol reste
    bloqué jusqu'au prochain toucher ailleurs : on ne l'active donc pas. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .trok-etapes .wp-block-tab-list button:not([aria-selected="true"]):hover {
     background-color: var(--wp--preset--color--accent-clair);
   }
