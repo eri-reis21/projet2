@@ -167,7 +167,7 @@
     padding: 0 0.5rem !important;
     font-size: 0.75rem !important;              /* 12px */
     font-weight: 300;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--wp--preset--shadow--bouton);
   }
   /* La flèche ← est écrite dans une balise <code> : même police que le texte */
   .trok-annonce > .wp-block-column:nth-child(1) code {
@@ -183,8 +183,6 @@
   .trok-annonce > .wp-block-column:nth-child(2) img {
     width: 100% !important;
     margin: 0 !important;
-  }
-  .trok-annonce > .wp-block-column:nth-child(2) img {
     height: 29.625rem !important;               /* 474px */
     object-fit: cover;
     border-radius: 5px;

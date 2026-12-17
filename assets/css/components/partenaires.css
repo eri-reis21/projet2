@@ -5,13 +5,14 @@
    ========================================================================== */
 
 /* --- Téléphone (Figma : HOME/PHONE > SECTION NOS PARTENAIRES) -------------
-   Sur l'ordinateur, il y a beaucoup d'espace entre les logos. Sur un
-   téléphone, cet espace écrasait les logos (23 à 46px de large).
-   Figma : logos sur toute la largeur, ~5px entre eux, ~45px de haut.     */
+   Sur l'ordinateur, les 5 logos sont sur une ligne. Sur un téléphone,
+   ils étaient trop petits (44px). Figma : une seule ligne, logos ~47px.
+   Nos images ont du vide autour du logo : on les affiche donc en 64px
+   pour que le logo lui-même fasse ~47px, avec peu d'écart entre eux.     */
 @media (max-width: 600px) {
   .trok-partenaires .wp-block-group.is-nowrap {
-    justify-content: space-between;
-    gap: 0.3125rem;                                /* 5px */
+    justify-content: center;
+    gap: 0.25rem;                                  /* 4px */
   }
   .trok-partenaires .wp-block-image {
     flex: 0 1 auto;
@@ -20,7 +21,16 @@
   .trok-partenaires .wp-block-image img {
     width: auto;
     max-width: 100%;
-    height: 2.75rem;                               /* 44px : même hauteur pour tous */
+    height: 4rem;                                  /* 64px : même hauteur pour tous */
     object-fit: contain;
+  }
+  /* Titre plus grand (Figma : « H2 PHONE », 34.84px) et plus d'espace rose
+     sous les logos. !important : Gutenberg écrit la taille avec une classe
+     « has-… » et la marge du bas dans style="". */
+  .trok-partenaires h2 {
+    font-size: 2.1775rem !important;
+  }
+  .trok-partenaires {
+    padding-bottom: 3.5rem !important;
   }
 }

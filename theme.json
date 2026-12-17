@@ -112,8 +112,8 @@
     "shadow": {
       "defaultPresets": false,
       "presets": [
-        { "slug": "bouton", "name": "Bouton", "shadow": "0 4px 6px rgba(0, 0, 0, 0.12)" },
-        { "slug": "carte", "name": "Carte", "shadow": "0 4px 12px rgba(0, 0, 0, 0.12)" }
+        { "slug": "bouton", "name": "Bouton", "shadow": "0 10px 25px -5px rgba(0, 0, 0, 0.05)" },
+        { "slug": "carte", "name": "Carte", "shadow": "0 10px 25px -5px rgba(0, 0, 0, 0.05)" }
       ]
     },
     "custom": {

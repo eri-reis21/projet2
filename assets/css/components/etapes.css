@@ -28,7 +28,7 @@
   font-size: var(--wp--preset--font-size--petite);   /* 14px */
   font-weight: 300;
   line-height: 1.2;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);        /* Figma : ombre "OMBRE CARD" */
+  box-shadow: var(--wp--preset--shadow--carte);        /* Figma : ombre "OMBRE CARD" */
   transition: background-color var(--wp--custom--transition),
               color var(--wp--custom--transition);
 }
@@ -41,7 +41,7 @@
   border-color: var(--wp--preset--color--principale);
   background-color: var(--wp--preset--color--principale);
   color: var(--wp--preset--color--fond);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);         /* Figma : 0 4px 6px, noir 12 % */
+  box-shadow: var(--wp--preset--shadow--bouton);
 }
 
 /* WordPress dessine par défaut un trait sous l'onglet actif : on l'enlève,
