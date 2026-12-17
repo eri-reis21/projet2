@@ -108,13 +108,6 @@ body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-march
   margin-top: 0;
 }
 
-/* Le titre automatique de la page ("Home") est masqué sur cette page :
-   le bandeau a déjà son propre titre H1, et une page ne doit avoir
-   qu'un seul H1 (accessibilité et référencement).                      */
-body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-marche):first-child) .wp-block-post-title {
-  display: none;
-}
-
 
 /* --- 3. Version téléphone et tablette (Figma : « nav mobile color » + « Menu burger ») --
    Le bouton burger et l'ouverture du menu sont ceux du bloc Navigation de
@@ -214,12 +207,15 @@ body:has(.wp-block-post-content > :is(.trok-hero, .trok-bandeau-comment-ca-march
     line-height: 1;
   }
 
+  /* Écart entre la recherche et les liens : WordPress met 88px (l'écart
+     de l'ordinateur). Figma : 20px sous la recherche jusqu'au cadre du
+     texte « Annonces », + 6px de marge dans ce cadre = 26px. */
+  .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+    gap: 1.625rem;
+  }
+
   /* La recherche dans le menu : toute la largeur, 35px de haut,
      loupe à gauche comme sur Figma */
-  .wp-block-navigation__responsive-container.is-menu-open li:has(> .wp-block-search) {
-    align-self: stretch;
-    margin-bottom: 0.25rem;
-  }
   .wp-block-navigation__responsive-container.is-menu-open .wp-block-search {
     width: 100%;
   }

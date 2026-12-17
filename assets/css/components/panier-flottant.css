@@ -155,3 +155,11 @@
     animation: none;
   }
 }
+
+/* Pas d'annonce sur la page (aucun bouton panier .eco-panier : Vendre,
+   Qui sommes-nous, Mon compte…) → pas de panier flottant non plus.
+   :has() = « le body contient-il un bouton panier ? ». C'est automatique :
+   une page qui reçoit des annonces plus tard aura son panier toute seule. */
+body:not(:has(.eco-panier)) .trok-panier-flottant {
+  display: none;
+}

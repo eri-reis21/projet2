@@ -1,5 +1,3 @@
-console.log("Thème enfant OK");
-
 /* Cartes : le cœur (eco-favori) et le panier (eco-panier) s'allument / s'éteignent au clic.
    Visuel seulement : rien n'est encore enregistré (pas de vrais favoris ni de vrai panier). */
 document.querySelectorAll(".eco-favori .wp-block-button__link, .eco-panier .wp-block-button__link").forEach(function (bouton) {
@@ -129,3 +127,114 @@ function signalerClic(bouton, active) {
     animer(lienPanier.closest("figure") || lienPanier, "trok-pop"); // et celui du header aussi
   }
 }
+
+/* Carrousel des cartes (téléphone, et ordinateur dès 5 annonces dans
+   « Fraîchement trokés ») : les points sous la rangée.
+   Le défilement est fait en CSS (card.css) ; ici on ajoute seulement
+   les points qui montrent où on en est. Un point = une position où la
+   rangée peut s'arrêter. Mes favoris garde sa grille : pas de carrousel. */
+document.querySelectorAll(".wp-block-post-template.is-layout-grid").forEach(function (rangee) {
+  if (rangee.closest(".trok-favoris") || rangee.children.length < 3) {
+    return;
+  }
+  var points = document.createElement("div");
+  points.className = "trok-carrousel__points";
+  points.setAttribute("aria-hidden", "true"); // décoratif : les cartes restent lisibles normalement
+  rangee.after(points);
+
+  // Sur ordinateur, on ne peut pas glisser au doigt : cliquer sur un point
+  // fait défiler la rangée jusqu'à cette position. (Au clavier, Tab passe
+  // d'une carte à l'autre et la rangée suit toute seule.)
+  points.addEventListener("click", function (evenement) {
+    var i = Array.prototype.indexOf.call(points.children, evenement.target);
+    if (i >= 0) {
+      rangee.scrollTo({ left: i * pas() });
+    }
+  });
+
+  // Largeur d'un pas = une carte + l'écart entre les cartes
+  function pas() {
+    var ecart = parseFloat(getComputedStyle(rangee).columnGap) || 0;
+    return rangee.children[0].offsetWidth + ecart;
+  }
+
+  function mettreAJour() {
+    var fin = rangee.scrollWidth - rangee.clientWidth; // jusqu'où la rangée peut défiler
+    if (fin < 4) {
+      points.hidden = true; // tout tient à l'écran (4 cartes ou moins) : pas de points
+      return;
+    }
+    points.hidden = false;
+    // Nombre de positions : on ne peut pas faire défiler jusqu'à la dernière
+    // carte (elle s'arrête au bord droit), d'où le calcul à partir de « fin »
+    // et pas du nombre de cartes.
+    var nombre = Math.ceil(fin / pas() - 0.05) + 1;
+    if (points.children.length !== nombre) {
+      points.innerHTML = "<span></span>".repeat(nombre);
+    }
+    // Au bout de la rangée : le dernier point s'allume (sinon il ne s'allumait jamais)
+    var actif = rangee.scrollLeft >= fin - 4
+      ? nombre - 1
+      : Math.min(Math.round(rangee.scrollLeft / pas()), nombre - 2);
+    Array.prototype.forEach.call(points.children, function (point, i) {
+      point.classList.toggle("trok-carrousel__point--actif", i === actif);
+    });
+  }
+  rangee.addEventListener("scroll", mettreAJour, { passive: true });
+  window.addEventListener("resize", mettreAJour);
+  mettreAJour();
+});
+
+/* Formulaire Vendre : la liste « Catégorie » sur téléphone.
+   Sur ordinateur, elle s'ouvre avec :focus-within (voir vendre.css). Mais sur
+   téléphone, toucher un bouton radio ne lui donne pas le focus (Safari, et
+   souvent Chrome au doigt) : la liste ne s'ouvrait jamais. On ajoute donc la
+   classe « is-open » nous-mêmes : toucher la boîte ouvre la liste, toucher un
+   choix (ou à côté) la referme. Délégation sur document : le formulaire est
+   écrit par l'extension Eco IA, on ne sait pas quand il apparaît. */
+document.addEventListener("click", function (evenement) {
+  // Toucher un libellé déclenche aussi un 2e clic sur son bouton radio : on l'ignore.
+  if (evenement.target.matches(".ecologis__question input")) {
+    return;
+  }
+  var ouverte = document.querySelector(".ecologis__question.is-open");
+  var liste = evenement.target.closest(".ecologis__question");
+  var choix = evenement.target.closest(".ecologis__question label");
+  if (ouverte && ouverte !== liste) {
+    ouverte.classList.remove("is-open"); // on a touché ailleurs : on ferme
+  }
+  if (!choix) {
+    return;
+  }
+  if (!liste.classList.contains("is-open") && choix.querySelector("input:checked")) {
+    evenement.preventDefault(); // la boîte fermée : on ouvre sans rien cocher
+    liste.classList.add("is-open");
+  } else {
+    liste.classList.remove("is-open"); // un choix est fait : on ferme
+    setTimeout(function () {
+      // Sur ordinateur, le bouton radio garde le focus (:focus-within) : on le
+      // lui retire pour que la liste se referme aussi.
+      if (liste.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+    }, 0);
+  }
+});
+
+/* Accueil : la carte des points TROK ne se charge que quand on s'en approche.
+   Elle utilise des bibliothèques lourdes (Leaflet + MapLibre, près de 1 Mo) :
+   les charger dès l'ouverture de la page ralentissait l'accueil (Lighthouse).
+   Dans Gutenberg, l'<iframe> a « data-src » à la place de « src » : sans
+   adresse, le navigateur ne charge rien. Quand la carte arrive à 300px de
+   l'écran, on recopie data-src dans src et elle se charge. */
+var observateur = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (entree) {
+    if (entree.isIntersecting) {
+      entree.target.src = entree.target.dataset.src;
+      observateur.unobserve(entree.target); // une seule fois
+    }
+  });
+}, { rootMargin: "300px" });
+document.querySelectorAll("iframe[data-src]").forEach(function (carte) {
+  observateur.observe(carte);
+});

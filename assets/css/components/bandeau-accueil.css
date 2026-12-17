@@ -62,18 +62,21 @@
   padding: 0.4375rem 1rem;              /* Figma : 7px 16px */
   border-radius: 5px;                   /* Figma : variable "mobile" = 5px */
   font-size: var(--wp--preset--font-size--bouton);   /* 18px */
-  font-weight: 300;                     /* Milligram Light */
+  font-weight: 700;                     /* Milligram Bold (Figma : « bouton pc ») */
   text-transform: uppercase;
   line-height: 1.2;
   transition: background-color var(--wp--custom--transition),
               color var(--wp--custom--transition);
 }
 
-/* Bouton rose : fond rose clair, texte vert olive, ombre "OMBRE CARD" */
+/* Bouton rose : fond rose clair, texte vert FONCÉ, ombre "OMBRE CARD".
+   Le vert olive (secondaire) sur ce rose n'était pas assez contrasté
+   (2,6 pour 1, Lighthouse demande 4,5) : le vert foncé fait environ 8 pour 1,
+   lisible aussi pour les personnes malvoyantes. */
 .trok-hero .trok-hero__btn-principal .wp-block-button__link {
   background-color: var(--wp--preset--color--accent-clair);
-  color: var(--wp--preset--color--secondaire);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  color: var(--wp--preset--color--principale);
+  box-shadow: var(--wp--preset--shadow--carte);
 }
 /* (hover: hover) = seulement sur un appareil avec une vraie souris.
    Sur téléphone, le doigt « survole » l'élément touché et le survol reste

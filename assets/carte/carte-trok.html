@@ -283,37 +283,79 @@
 
     .bulle__lien:hover { background: var(--accent); }
 
-    /* ---- Téléphone : la carte prend tout le rectangle (même taille que
-       l'ancienne image). La liste n'a pas la place : on garde seulement le
-       bouton « point le plus proche », posé en bas de la carte. Les
-       marqueurs restent utilisables au clavier (Tab) et ont chacun un nom. ---- */
+    /* Sur ordinateur, le nom de l'école est déjà le titre du groupe */
+    .liste__nom-ecole { display: none; }
+
+    /* ---- Téléphone (Figma « Home / PHONE ») : la carte en haut (435px sur
+       669), puis SOUS la carte un panneau vert clair (#CECF7F à 30 %) avec
+       une boîte blanche : le bouton « point le plus proche » et la liste des
+       points (« ULB - Campus Solbosch »…). Si la liste est plus longue que
+       la boîte, elle défile. ---- */
     @media (max-width: 600px) {
+      #carte {
+        bottom: auto;
+        height: 65%;                            /* 435 / 669 */
+      }
+
       .panneau {
-        top: auto;
-        right: 0.75rem;
-        bottom: 1.75rem;                        /* au-dessus des crédits de la carte */
-        left: 0.75rem;
+        top: 65%;
+        right: 0;
+        bottom: 0;
+        left: 0;
         width: auto;
-        overflow: visible;
-        background: none;
+        max-height: none;
+        padding: 0.75rem 0.9375rem;             /* 12px, 15px */
+        border-radius: 0;
+        background: rgba(206, 207, 127, 0.3);
         box-shadow: none;
       }
 
-      .panneau__haut { padding: 0; }
+      /* La boîte blanche = le haut (bouton) + la liste, collés */
+      .panneau__haut {
+        padding: 0.6875rem 1.25rem 0.5rem;
+        border-radius: 5px 5px 0 0;
+        background: var(--fond);
+      }
+      .liste {
+        padding: 0 1.25rem 0.75rem;
+        border-radius: 0 0 5px 5px;
+        background: var(--fond);
+      }
 
       .panneau__titre,
-      .liste,
-      .mention { display: none; }
+      .mention,
+      .liste__ecole { display: none; }
+
+      .bouton-localiser {
+        min-height: 2.5rem;                     /* 40px */
+        font-weight: 500;
+      }
 
       .message:empty { display: none; }
+      .message { margin: 0.5rem 0 0; }
 
-      .message {
-        margin: 0.5rem 0 0;
-        padding: 0.5rem 0.75rem;
-        border-radius: 5px;
-        background: var(--fond);
-        box-shadow: var(--ombre);
+      /* Un point : pastille de 14px dans un anneau gris, texte 16px noir */
+      .liste__point {
+        gap: 0.5rem;
+        padding: 0.3125rem 0;
+        color: #000;
+        font-weight: 500;
       }
+      .liste__point:hover,
+      .liste__point[aria-current="true"] {
+        background: none;
+        text-decoration: underline;
+      }
+      .liste__pastille {
+        width: 0.875rem;
+        height: 0.875rem;
+        margin: 0.1875rem;
+        border: 0;
+        box-shadow: 0 0 0 3px #dcdcd2;
+      }
+      .liste__nom-ecole { display: inline; }
+      /* Un petit espace entre deux écoles (Figma : avant ISFSC) */
+      .liste__ecole:not(:first-child) + li { margin-top: 0.75rem; }
     }
   </style>
 </head>
@@ -481,7 +523,7 @@
         point.bouton.className = "liste__point";
         point.bouton.innerHTML =
           '<span class="liste__pastille" style="background:' + ECOLES[cle].couleur + '"></span>' +
-          "<span>" + point.nom + "</span>" +
+          '<span><span class="liste__nom-ecole">' + ECOLES[cle].nom + " - </span>" + point.nom + "</span>" +
           '<span class="liste__distance"></span>';
         point.bouton.addEventListener("click", function () { montrer(point); });
         item.appendChild(point.bouton);

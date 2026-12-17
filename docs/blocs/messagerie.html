@@ -5,14 +5,14 @@
 <!-- /wp:buttons -->
 
 <!-- wp:group {"tagName":"section","metadata":{"name":"messagerie"},"className":"trok-messagerie","layout":{"type":"default"}} -->
-<section class="wp-block-group trok-messagerie"><!-- wp:group {"metadata":{"name":"liste des conversations"},"className":"trok-messagerie__conversations","layout":{"type":"default"}} -->
-<div class="wp-block-group trok-messagerie__conversations"><!-- wp:group {"metadata":{"name":"conversation : Lina D."},"className":"trok-messagerie__conversation trok-messagerie__conversation--active","layout":{"type":"default"}} -->
+<section class="wp-block-group trok-messagerie"><!-- wp:group {"metadata":{"name":"liste des conversations"},"anchor":"conversations","className":"trok-messagerie__conversations","layout":{"type":"default"}} -->
+<div id="conversations" class="wp-block-group trok-messagerie__conversations"><!-- wp:group {"metadata":{"name":"conversation : Lina D."},"className":"trok-messagerie__conversation trok-messagerie__conversation--active","layout":{"type":"default"}} -->
 <div class="wp-block-group trok-messagerie__conversation trok-messagerie__conversation--active"><!-- wp:image {"className":"trok-messagerie__avatar"} -->
 <figure class="wp-block-image trok-messagerie__avatar"><img alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"trok-messagerie__nom"} -->
-<p class="trok-messagerie__nom">Lina D.</p>
+<p class="trok-messagerie__nom"><a href="#discussion-lina">Lina D.</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"trok-messagerie__heure"} -->
@@ -109,9 +109,15 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"discussion ouverte"},"className":"trok-messagerie__discussion","layout":{"type":"default"}} -->
-<div class="wp-block-group trok-messagerie__discussion"><!-- wp:group {"metadata":{"name":"en-tête"},"className":"trok-messagerie__entete","layout":{"type":"default"}} -->
-<div class="wp-block-group trok-messagerie__entete"><!-- wp:image {"className":"trok-messagerie__avatar"} -->
+<!-- wp:group {"metadata":{"name":"discussion ouverte"},"anchor":"discussion-lina","className":"trok-messagerie__discussion","layout":{"type":"default"}} -->
+<div id="discussion-lina" class="wp-block-group trok-messagerie__discussion"><!-- wp:group {"metadata":{"name":"en-tête"},"className":"trok-messagerie__entete","layout":{"type":"default"}} -->
+<div class="wp-block-group trok-messagerie__entete"><!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"trok-messagerie__fermer"} -->
+<div class="wp-block-button trok-messagerie__fermer"><a class="wp-block-button__link wp-element-button" href="#conversations">Retour aux conversations</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:image {"className":"trok-messagerie__avatar"} -->
 <figure class="wp-block-image trok-messagerie__avatar"><img alt=""/></figure>
 <!-- /wp:image -->
 

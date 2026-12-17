@@ -1024,3 +1024,162 @@ function eco_masquer_styles_parent( $reponse, $gestionnaire, $requete ) {
 	return $reponse;
 }
 add_filter( 'rest_request_after_callbacks', 'eco_masquer_styles_parent', 10, 3 );
+
+/* ==========================================================================
+   TROK : rendre les annonces publiques
+   L'extension Eco IA crée le type « eco_contribution » en privé.
+   Ce filtre change quelques réglages de ce type, sans modifier l'extension.
+   ========================================================================== */
+function trok_annonces_publiques( $reglages, $nom_du_type ) {
+
+	// Ce filtre voit passer TOUS les types de contenu :
+	// on ne touche qu'aux annonces.
+	if ( 'eco_contribution' !== $nom_du_type ) {
+		return $reglages;
+	}
+
+	// Visible sur le site : chaque annonce a sa page détail.
+	$reglages['public'] = true;
+
+	// Visible par l'éditeur de blocs : utilisable dans la Boucle de requête.
+	$reglages['show_in_rest'] = true;
+
+	// Adresse d'une annonce : /annonce/nom-de-l-annonce/
+	// (pas « annonces », déjà pris par la page Annonces).
+	$reglages['rewrite'] = array( 'slug' => 'annonce' );
+
+	// Pas de page automatique avec toutes les annonces :
+	// on a déjà notre page Annonces.
+	$reglages['has_archive'] = false;
+
+	// Les annonces peuvent recevoir les catégories (comme les Articles).
+	$reglages['taxonomies'] = array( 'category' );
+
+	return $reglages;
+}
+add_filter( 'register_post_type_args', 'trok_annonces_publiques', 10, 2 );
+
+/* ==========================================================================
+   TROK : ranger une annonce à son arrivée
+   L'extension enregistre l'annonce en texte simple, ligne par ligne :
+     « ordi portable de 15 pouces… »
+     « État du produit : Bon état »
+     « Campus : ISFSC - Campus Schaerbeek »
+     « Prix : 150 € »
+     « Catégories : Informatique »
+   Cette fonction range ces lignes dans les mêmes blocs que nos Articles
+   (état – campus, description, prix, panier, favori) : la carte et la page
+   détail ressemblent ainsi aux autres. Elle coche aussi la catégorie.
+   Elle se lance chaque fois qu'une annonce (eco_contribution) est enregistrée.
+   ========================================================================== */
+function trok_ranger_annonce( $id, $annonce ) {
+
+	// Une sauvegarde automatique ou une révision (copie de l'historique) :
+	// on ne touche à rien, seule la vraie annonce est rangée.
+	if ( wp_is_post_autosave( $id ) || wp_is_post_revision( $id ) ) {
+		return;
+	}
+
+	// Déjà rangée (elle contient des blocs « <!-- wp: ») : on ne refait rien.
+	// C'est le cas quand on la modifie et l'enregistre pendant la relecture.
+	if ( false !== strpos( $annonce->post_content, '<!-- wp:' ) ) {
+		return;
+	}
+
+	// 1. Lire les lignes : « Nom : valeur » pour les infos, le reste = description.
+	$infos       = array( 'État du produit' => '', 'Campus' => '', 'Prix' => '', 'Catégorie' => '' );
+	$description = array();
+	foreach ( preg_split( '/\R/u', $annonce->post_content ) as $ligne ) {
+		$ligne = trim( $ligne );
+		if ( '' === $ligne ) {
+			continue;
+		}
+		// « Nom : valeur » (l'espace avant « : » peut être une espace insécable).
+		if ( preg_match( '/^([^:]+?)[\s\x{00A0}\x{202F}]*:[\s\x{00A0}\x{202F}]*(.+)$/u', $ligne, $morceaux ) ) {
+			$nom = trim( $morceaux[1] );
+			if ( 0 === strpos( $nom, 'Catégorie' ) ) {
+				$nom = 'Catégorie'; // « Catégorie » ou « Catégories »
+			}
+			if ( array_key_exists( $nom, $infos ) ) {
+				$infos[ $nom ] = trim( $morceaux[2] );
+				continue;
+			}
+		}
+		$description[] = $ligne;
+	}
+
+	// Le prix : on ajoute « € » s'il n'y est pas.
+	$prix = $infos['Prix'];
+	if ( '' !== $prix && false === strpos( $prix, '€' ) ) {
+		$prix .= '€';
+	}
+
+	// 2. Écrire les blocs, comme une carte faite dans l'éditeur.
+	//    esc_html() : le texte du visiteur est affiché comme du texte, jamais comme du code.
+	$etat_campus = trim( $infos['État du produit'] . ' – ' . $infos['Campus'], ' –' );
+	$texte       = implode( ' ', $description );
+
+	$blocs = '<!-- wp:group {"className":"is-style-default","layout":{"type":"constrained"}} -->'
+		. '<div class="wp-block-group is-style-default">'
+		. '<!-- wp:paragraph {"fontSize":"petite"} --><p class="has-petite-font-size">' . esc_html( $etat_campus ) . '</p><!-- /wp:paragraph -->'
+		. '<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"var:preset|spacing|xs"}}},"fontSize":"petite"} --><p class="has-petite-font-size" style="margin-top:var(--wp--preset--spacing--xs)">' . esc_html( $texte ) . '</p><!-- /wp:paragraph -->'
+		. '<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} --><div class="wp-block-group">'
+		. '<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px"}}},"fontSize":"prix"} --><p class="has-prix-font-size" style="margin-top:8px">' . esc_html( $prix ) . '</p><!-- /wp:paragraph -->'
+		. '<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"right"}} --><div class="wp-block-buttons"><!-- wp:button {"className":"eco-panier"} --><div class="wp-block-button eco-panier"><a class="wp-block-button__link wp-element-button">a</a></div><!-- /wp:button --></div><!-- /wp:buttons -->'
+		. '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"eco-favori"} --><div class="wp-block-button eco-favori"><a class="wp-block-button__link wp-element-button">Ajouter aux favoris</a></div><!-- /wp:button --></div><!-- /wp:buttons -->'
+		. '</div><!-- /wp:group -->'
+		. '</div><!-- /wp:group -->';
+
+	// 3. Enregistrer : les blocs + un extrait court pour la carte (12 mots).
+	//    wp_update_post enregistre à nouveau, ce qui relancerait cette fonction :
+	//    on la débranche (remove_action) le temps d'enregistrer, puis on la
+	//    rebranche (add_action). Ainsi, elle ne tourne jamais en boucle.
+	remove_action( 'save_post_eco_contribution', 'trok_ranger_annonce', 10 );
+	wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $id,
+				'post_content' => $blocs,
+				'post_excerpt' => wp_trim_words( $texte, 12 ),
+			)
+		)
+	);
+	add_action( 'save_post_eco_contribution', 'trok_ranger_annonce', 10, 2 );
+
+	// 4. Cocher la catégorie WordPress qui porte le même nom (si elle existe).
+	$categorie = get_cat_ID( $infos['Catégorie'] );
+	if ( $categorie > 0 ) {
+		wp_set_post_categories( $id, array( $categorie ) );
+	}
+}
+add_action( 'save_post_eco_contribution', 'trok_ranger_annonce', 10, 2 );
+
+/* ==========================================================================
+   TROK : montrer les annonces dans les Boucles de requête
+   Une Boucle de requête n'affiche qu'un type de contenu. Quand une Boucle
+   cherche des Articles (post), on lui demande aussi les annonces : elles se
+   mélangent, les plus récentes en premier. (Seules les annonces PUBLIÉES
+   s'affichent : celles en attente de relecture restent cachées.)
+   ========================================================================== */
+function trok_annonces_dans_les_boucles( $requete ) {
+	if ( isset( $requete['post_type'] ) && 'post' === $requete['post_type'] ) {
+		$requete['post_type'] = array( 'post', 'eco_contribution' );
+	}
+	return $requete;
+}
+add_filter( 'query_loop_block_query_vars', 'trok_annonces_dans_les_boucles' );
+
+/* ==========================================================================
+   TROK : les pages de catégories montrent aussi les annonces
+   Sur une page de catégorie, WordPress ne cherche que les Articles.
+   pre_get_posts = juste avant la recherche, on ajoute les annonces.
+   Seulement sur le site (pas dans l'administration), et seulement pour la
+   recherche principale d'une page de catégorie.
+   ========================================================================== */
+function trok_annonces_dans_les_categories( $requete ) {
+	if ( is_admin() || ! $requete->is_main_query() || ! $requete->is_category() ) {
+		return;
+	}
+	$requete->set( 'post_type', array( 'post', 'eco_contribution' ) );
+}
+add_action( 'pre_get_posts', 'trok_annonces_dans_les_categories' );
