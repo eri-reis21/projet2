@@ -45,9 +45,38 @@
   /* Juste après le bouton retour : le titre se colle sous le bouton
      (Figma : environ 8px d'écart). + = « le bandeau qui suit directement
      le groupe Boutons qui contient le bouton retour ». */
-  .wp-block-buttons:has(.trok-retour) + .trok-compte__entete {
+  .wp-block-buttons:has(.trok-retour) + .trok-compte__entete,
+  .wp-block-group:has(> .wp-block-buttons .trok-retour) + .trok-compte__entete {
     margin-top: 0.5rem !important;
     padding-top: 0 !important;
+  }
+  /* Mes annonces : le bouton retour est dans un groupe avec l'icône des
+     messages (69px, plus haute que le bouton). L'icône déborde un peu
+     vers le bas au lieu d'agrandir la rangée : le titre est ainsi à la
+     même hauteur que sur Mes favoris et Mes commandes. */
+  .wp-block-group:has(> .wp-block-buttons .trok-retour) {
+    align-items: flex-start;
+  }
+  .wp-block-group:has(> .wp-block-buttons .trok-retour) > .wp-block-image {
+    margin-bottom: -1rem;
+  }
+
+  /* Même espace sous le titre sur toutes les pages du compte (19px).
+     Gutenberg avait mis des espaces différents selon la page : on les
+     annule pour le téléphone seulement. */
+  .trok-suivi__entete {
+    padding-top: 0 !important;                  /* Mes commandes (Gutenberg : 64px) */
+  }
+  .trok-mes-annonces {
+    margin-top: 0 !important;                   /* Mes annonces (Gutenberg : 64px) */
+  }
+  .trok-mes-annonces h3:first-of-type {
+    margin-top: 1.2rem !important;              /* « À Vendre » (Gutenberg : 32px) */
+  }
+  /* Mes favoris : le menu du compte (ordinateur) a ses boutons cachés sur
+     téléphone mais gardait 40px de vide : on cache tout le bloc. */
+  .wp-block-post-content > .wp-block-columns:has(+ .trok-favoris) {
+    display: none;
   }
   .trok-compte__entete h2 {
     color: var(--wp--preset--color--principale) !important;
@@ -86,7 +115,10 @@
   .trok-compte__profil .wp-block-image {
     margin: 0 !important;
   }
-  .trok-compte__profil .wp-block-image img {
+  /* La photo de profil seulement (1re colonne) : sinon l'icône des
+     messages était aussi forcée à 80px de haut et, sur les téléphones
+     étroits (Samsung, 360px), recadrée : la pastille rouge était coupée. */
+  .trok-compte__profil .wp-block-column:first-child .wp-block-image img {
     width: 5rem !important;
     height: 5rem !important;
     object-fit: cover;
