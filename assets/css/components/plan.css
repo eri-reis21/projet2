@@ -24,7 +24,7 @@
   border: 0;
   border-radius: 10px;
   background-color: var(--wp--preset--color--fond);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);                /* OMBRE CARD */
+  box-shadow: var(--wp--preset--shadow--carte);                /* OMBRE CARD */
 }
 
 /* Ordinateur : quand le titre de la section est en haut de l'écran, on
@@ -39,8 +39,10 @@
   }
 }
 
+/* Téléphone : la carte (435px) + le panneau des points en dessous (234px),
+   comme Figma « Home / PHONE » (372 x 669) */
 @media (max-width: 600px) {
   .trok-plan__carte {
-    aspect-ratio: 372 / 429;
+    aspect-ratio: 372 / 669;
   }
 }
