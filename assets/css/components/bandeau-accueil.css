@@ -103,7 +103,8 @@
 }
 
 /* --- Étiquette "Généré par IA" en bas à droite ---------------------------
-   Figma : fond gris 30 %, 111 x 26px, à 12px du bord droit et du bas.   */
+   Figma : 111 x 26px, à 12px du bord droit et du bas. Fond noir 55 %
+   au lieu du gris 30 % de Figma, pour le contraste.                    */
 .trok-hero .wp-block-cover__inner-container > .trok-hero__credit {
   position: absolute;
   right: 0.75rem;
@@ -111,7 +112,7 @@
   margin: 0;
   padding: 0.25rem 0.875rem;            /* donne la largeur Figma : 111px */
   border-radius: 5px;
-  background-color: rgba(217, 217, 217, 0.3);
+  background-color: rgba(0, 0, 0, 0.55);     /* noir 55 % : texte blanc lisible (WAVE) */
   color: var(--wp--preset--color--fond);
   font-size: var(--wp--preset--font-size--petite);   /* 14px */
   font-weight: 300;
