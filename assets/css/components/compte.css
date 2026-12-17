@@ -1,14 +1,12 @@
 /* ==========================================================================
    Page « Mon compte »
    Classes à mettre dans Gutenberg (Avancé > Classe(s) CSS additionnelle(s)) :
-     trok-compte__entete   Groupe vert du titre « Mon compte »
-       + trok-compte__entete--centre  titre centré (Mes favoris, Mes commandes,
-                                      Mes annonces)
+     trok-compte__entete   Groupe du titre « Mon compte »
      trok-compte__menu     bloc Colonnes des boutons (Favoris, Commandes…)
      trok-compte__profil   encadré du profil (photo, nom, abonnés)
      trok-compte__infos    encadré « Informations personnelles »
-   Sur ordinateur, tout reste réglé dans Gutenberg : ce fichier ne contient
-   que la version téléphone.
+   Sur ordinateur, presque tout reste réglé dans Gutenberg : ce fichier
+   contient la version téléphone et, à la fin, le bandeau du titre.
    ========================================================================== */
 
 /* --- Téléphone (Figma : Compte/PHONE) -------------------------------------
@@ -36,12 +34,13 @@
     order: 1;
   }
 
-  /* 2. Titre « Mon compte » : sur Figma, pas de bandeau vert, titre vert
-     foncé aligné à gauche, style « H2 PHONE » (Tanker 34.84px). */
+  /* 2. Titre « Mon compte » : sur Figma, pas de bandeau, titre vert
+     foncé centré, style « H2 PHONE » (Tanker 34.84px). */
   .trok-compte__entete {
     margin-bottom: 0.75rem !important;
     padding-block: 1.5rem 0 !important;
     background: none !important;
+    min-height: 0 !important;                   /* hauteur minimale réglée pour ordinateur */
   }
   /* Juste après le bouton retour : le titre se colle sous le bouton
      (Figma : environ 8px d'écart). + = « le bandeau qui suit directement
@@ -53,15 +52,8 @@
   .trok-compte__entete h2 {
     color: var(--wp--preset--color--principale) !important;
     font-size: 2.1775rem;
-    text-align: left !important;               /* Gutenberg : « centré » sur ordinateur */
+    text-align: center !important;             /* centré sur toutes les pages du compte */
     padding-inline: 1.5rem;                     /* aligné sur les encadrés (24px) */
-  }
-
-  /* Variante (modificateur BEM) pour les pages Mes favoris, Mes commandes et
-     Mes annonces : sur Figma, leur titre est CENTRÉ (celui de la page Compte
-     est à gauche). Dans Gutenberg : « trok-compte__entete trok-compte__entete--centre ». */
-  .trok-compte__entete--centre h2 {
-    text-align: center !important;
   }
 
   /* 3. Les deux encadrés : bord noir à 50 %, 1px, coins arrondis 5px */
@@ -382,7 +374,7 @@
   height: 2.8125rem;
   border-radius: 50%;
   background-color: rgba(149, 150, 99, 0.5);    /* secondaire #959663 à 50 % */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);   /* OMBRE CARD */
+  box-shadow: var(--wp--preset--shadow--carte);   /* OMBRE CARD */
   color: #33363f;
 }
 .trok-suivi__messages::before {
@@ -498,29 +490,49 @@
   background: url("data:image/svg+xml,%3Csvg viewBox='0 0 69 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline y1='13.5' x2='22' y2='13.5' stroke='%23494C29'/%3E%3Cline x1='47' y1='13.5' x2='69' y2='13.5' stroke='%23494C29'/%3E%3Cpath d='M35 3C39.9706 3 44 7.02944 44 12C44 16.9706 39.9706 21 35 21C30.0294 21 26 16.9706 26 12C26 7.02944 30.0294 3 35 3ZM33.9326 13.5176L31.707 11.293L30.293 12.707L34.0674 16.4814L34.7686 15.6406L39.7686 9.64062L38.2314 8.35938L33.9326 13.5176Z' fill='%23494C29'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* --- Téléphone : les 5 étapes doivent tenir sur 354px.
-   Étapes de 52px, icônes de 32px, traits plus courts. */
+/* --- Téléphone (Figma « Commandes / PHONE ») : schéma court de 3 étapes
+   (validation, préparation, livraison) et rond des messages en haut à
+   droite, sur la ligne du bouton Retour. Même HTML que sur ordinateur :
+   les étapes « Commande acceptée » et « Commande reçue » sont seulement
+   cachées ici. */
 @media (max-width: 600px) {
+  .trok-suivi__etape--commande,
+  .trok-suivi__etape--recue {
+    display: none;
+  }
+  .trok-suivi__etape--livraison::after {
+    display: none;                              /* plus de trait après la dernière étape visible */
+  }
   .trok-suivi__etapes {
-    gap: 1.25rem;                               /* 20px */
-    padding: 1rem 0.5rem;
+    gap: 2.75rem;                               /* 44px : la place du trait */
+    padding: 1.25rem 0.5rem;
   }
   .trok-suivi__etape {
-    width: 3.25rem;                             /* 52px */
+    width: 4.75rem;                             /* 76px */
   }
   .trok-suivi__etape::before {
-    width: 2rem;                                /* 32px */
-    height: 2rem;
-  }
-  .trok-suivi__etape--commande::before {
-    -webkit-mask-size: 1.125rem auto;
-    mask-size: 1.125rem auto;
+    width: 2.25rem;                             /* 36px */
+    height: 2.25rem;
   }
   .trok-suivi__etape:not(:last-child)::after {
-    top: 0.5rem;
-    left: calc(100% - 0.75rem);
-    width: 2.75rem;                             /* 44px */
-    height: 1rem;
+    top: 0.375rem;                              /* (36 - 24) / 2 */
+    left: calc(100% - 0.5rem);
+    width: 3.75rem;                             /* 60px */
+  }
+
+  /* Le rond des messages monte à côté du bouton Retour (16px sous le menu) :
+     il se place par rapport au contenu de la page, et plus dans l'en-tête */
+  .wp-block-post-content:has(.trok-suivi) {
+    position: relative;
+  }
+  .wp-block-post-content > .wp-block-group:has(.trok-suivi) {
+    position: static;                           /* sinon le rond se place par rapport à ce Groupe */
+  }
+  .trok-suivi__entete > .wp-block-buttons {
+    position: absolute;
+    top: 1rem;
+    right: 2.125rem;                            /* la pastille déborde de 10px à droite */
+    margin: 0;
   }
 }
 
@@ -672,7 +684,7 @@
   padding: 0.5rem 1.125rem;
   border-bottom: 1px solid rgba(79, 101, 62, 0.28);
   background-color: var(--wp--preset--color--fond);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);       /* OMBRE CARD */
+  box-shadow: var(--wp--preset--shadow--carte);       /* OMBRE CARD */
 }
 .trok-messagerie__entete .trok-messagerie__avatar {
   grid-area: avatar;
@@ -888,5 +900,176 @@
   }
   .trok-messagerie__saisie {
     padding: 0.75rem 1rem;
+  }
+}
+
+/* --- Téléphone : la messagerie en 2 écrans (Figma « Conversations /PHONE »
+   puis « Messagerie /PHONE »), avec la MÊME section que sur ordinateur.
+   Pas de JavaScript : le nom « Lina D. » est un lien vers #discussion-lina
+   (ancre HTML du groupe « discussion ouverte »). :target désigne le bloc
+   dont l'id est dans l'adresse : sur téléphone, la discussion ne s'affiche
+   que quand elle est visée, et la liste disparaît à ce moment-là.
+   Le bouton rond ‹ (__fermer) renvoie vers #conversations (la liste). */
+
+/* Sur ordinateur, les 2 colonnes sont visibles : pas de bouton rond,
+   et le nom-lien garde l'apparence d'un texte */
+.trok-messagerie__entete > .wp-block-buttons:has(.trok-messagerie__fermer) {
+  display: none;
+}
+.trok-messagerie__nom a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .trok-messagerie__discussion:not(:target) {
+    display: none;
+  }
+  .trok-messagerie:has(.trok-messagerie__discussion:target) .trok-messagerie__conversations,
+  body:has(.trok-messagerie__discussion:target) :is(.wp-block-buttons:has(> .trok-retour), .trok-compte__entete, .trok-compte__menu) {
+    display: none;            /* Figma : sous le menu TROK, seulement la discussion */
+  }
+
+  /* Toute la carte de la conversation est cliquable : le lien du nom
+     s'étend sur la carte (::after posé par-dessus) */
+  .trok-messagerie__conversation {
+    position: relative;
+  }
+  .trok-messagerie__nom a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* La discussion prend toute la largeur de l'écran (Figma : 402px) */
+  .trok-messagerie__discussion {
+    margin-inline: calc(-1 * var(--wp--style--root--padding-left, 1.5rem)) !important;
+    scroll-margin-top: 1rem;
+  }
+  /* En-tête : bouton rond ‹ (42px), puis photo, nom et statut */
+  .trok-messagerie__entete {
+    grid-template-columns: 2.625rem 2.625rem 1fr;
+    grid-template-areas:
+      "fermer avatar nom"
+      "fermer avatar statut";
+    column-gap: 0.6875rem;                           /* 11px */
+    padding-inline: 1.75rem;                         /* 28px */
+  }
+  .trok-messagerie__entete > .wp-block-buttons:has(.trok-messagerie__fermer) {
+    display: flex;
+    grid-area: fermer;
+    align-self: center;
+  }
+  .trok-messagerie__fermer .wp-block-button__link {
+    display: grid;
+    place-items: center;
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background-color: var(--wp--preset--color--principale) !important;
+    font-size: 0 !important;                         /* texte gardé pour les lecteurs d'écran */
+  }
+  .trok-messagerie__fermer .wp-block-button__link::before {
+    content: "";
+    width: 0.5rem;                                   /* chevron ‹ fait de 2 bordures */
+    height: 0.5rem;
+    margin-left: 0.1875rem;
+    border-bottom: 2px solid var(--wp--preset--color--fond);
+    border-left: 2px solid var(--wp--preset--color--fond);
+    transform: rotate(45deg);
+  }
+  .trok-messagerie__fermer .wp-block-button__link:focus-visible {
+    outline: 2px solid var(--wp--preset--color--accent);
+    outline-offset: 2px;
+  }
+
+  /* Figma téléphone : bulles reçues avec un simple contour, bulles envoyées pleines */
+  .trok-messagerie__message--recu .trok-messagerie__bulle {
+    border: 1px solid var(--wp--preset--color--secondaire);
+    background-color: transparent;
+  }
+  /* Zone d'écriture : une carte blanche à 20px des bords, avec l'ombre des cartes */
+  .trok-messagerie__saisie {
+    margin: 0 1.25rem 1.25rem !important;
+    min-height: 3.875rem;                            /* 62px */
+    border: 0;
+    border-radius: 5px;
+    box-shadow: var(--wp--preset--shadow--carte);      /* OMBRE CARD */
+  }
+}
+
+/* --- Mes annonces : téléphone (Figma « Mes annonces / PHONE ») ----------------
+   Même section que sur ordinateur (Groupe « trok-mes-annonces » qui contient
+   les cadres « A Vendre » et « Vendu ») : sur téléphone, 3 photos carrées
+   par ligne dans le cadre, au lieu d'une seule colonne. */
+@media (max-width: 600px) {
+  .trok-mes-annonces,
+  .trok-mes-annonces > .wp-block-group {
+    padding-inline: 0 !important;                    /* la page a déjà sa marge */
+  }
+  .trok-mes-annonces .is-layout-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.875rem !important;                        /* 14px */
+    padding: 0.875rem !important;
+  }
+  .trok-mes-annonces .is-layout-grid > .wp-block-image {
+    margin: 0 !important;
+  }
+  .trok-mes-annonces .is-layout-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;                                 /* photos carrées */
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  /* Figma téléphone : 3 annonces « A Vendre » et 2 « Vendu » (l'ordinateur
+     les montre toutes). nth-child(n+4) = « la 4e et toutes les suivantes ». */
+  .trok-mes-annonces > :first-child .is-layout-grid > :nth-child(n+4),
+  .trok-mes-annonces > :last-child .is-layout-grid > :nth-child(n+3) {
+    display: none;
+  }
+}
+
+/* --- Ordinateur : bandeau du titre (Figma : PAGE COMPTE, « Group 1 ») -------
+   Le fond vert devient le motif de guillemets roses (image de la
+   médiathèque : Group-1-1-1.svg) et le titre est posé dans un cadre kaki
+   légèrement penché.
+   Une seule règle pour toutes les pages du compte (Mon compte, Mes favoris,
+   Mes commandes, Messagerie…) : rien à régler dans Gutenberg.
+   !important : Gutenberg écrit le fond, la couleur et les marges dans
+   style="" ou avec des classes « has-… », qui gagneraient sinon. */
+@media (min-width: 601px) {
+  /* Comme sur Figma, le motif commence tout en haut de la page (derrière
+     le menu) et s'arrête au niveau des boutons : on le met donc sur la page
+     entière (body), seulement si elle contient le bandeau du compte (:has)
+     et qu'il n'est pas caché sur ordinateur (cas de Mes annonces).
+     Taille fixe 1640 × 439 px (celle de Figma), placée 96px plus haut,
+     comme dans Figma ; elle s'élargit sur les très grands écrans. */
+  body:has(.trok-compte__entete:not(.wp-block-hidden-desktop)) {
+    background: var(--wp--preset--color--fond) url("/wp-content/uploads/2026/12/Group-1-1-1.svg") center -96px / max(1640px, 100%) 439px no-repeat;
+  }
+  .trok-compte__entete {
+    background: none !important;               /* le bandeau devient transparent */
+    min-height: 0 !important;                  /* le motif s'arrête aux boutons */
+    margin-top: 0 !important;
+    padding-block: 4.5rem 4rem !important;
+  }
+  /* Le cadre : aussi large que le texte, centré. Mesures Figma : bordure
+     4px, coins 5px, fond blanc, opacité 80 %, penché de 1,52°, ombre portée
+     propre à ce cadre (Figma : 0 4px, flou 4px, noir 25 %). */
+  .trok-compte__entete > h2.wp-block-heading {
+    width: fit-content;
+    margin-inline: auto !important;
+    padding: 0.75rem 1.25rem;
+    border: 4px solid var(--wp--preset--color--secondaire);
+    background-color: var(--wp--preset--color--fond) !important; /* blanc */
+    border-radius: 5px;
+    color: var(--wp--preset--color--principale) !important;
+    text-transform: uppercase;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    opacity: 0.8;
+    transform: rotate(-1.52deg);
   }
 }
