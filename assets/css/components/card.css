@@ -10,7 +10,7 @@
   padding: 0 0 0.8125rem;                        /* Figma : 13px sous le prix */
   border-radius: 0.625rem;                       /* Figma : 10px */
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);    /* Figma : ombre "OMBRE CARD" */
+  box-shadow: var(--wp--preset--shadow--carte);    /* Figma : ombre "OMBRE CARD" */
   transition: transform var(--wp--custom--transition),
               background-color var(--wp--custom--transition);
 }
@@ -100,7 +100,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
 
 /* Le cœur a une petite ombre dans Figma (comme "OMBRE CARD") */
 .eco-favori .wp-block-button__link {
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 10px 12.5px rgba(0, 0, 0, 0.05)); /* OMBRE CARD (drop-shadow : flou divisé par 2, pas d'étalement) */
 }
 
 /* Pas de cadre quand on clique à la souris (le cadre restait affiché
@@ -158,7 +158,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
    Dans Gutenberg (Bouton > Avancé), on met les DEUX classes :
      eco-favori eco-favori--pastille   ou   eco-panier eco-panier--pastille
    Figma (PAGE ANNONCE) : rond rose clair de 44px, icône vert foncé de 24px,
-   ombre 0 4px 6px noir 12 %. Le reste (clic, accessibilité) vient de
+   ombre « Bouton » de theme.json. Le reste (clic, accessibilité) vient de
    eco-favori / eco-panier et de main.js : rien à refaire.
    ========================================================================== */
 :is(.eco-favori--pastille, .eco-panier--pastille) {
@@ -179,7 +179,7 @@ body:not(.editor-styles-wrapper) :is(.eco-favori, .eco-panier) .wp-block-button_
   border-radius: 50%;
   background-color: var(--wp--preset--color--accent-clair);   /* #FFDCF6 */
   color: var(--wp--preset--color--principale);                /* #494C29 */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--wp--preset--shadow--bouton);
   filter: none;                                  /* pas l'ombre du cœur des cartes */
 }
 
@@ -423,10 +423,43 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
 /* Téléphone (Figma « Cards mobile ») : 2 cartes de 140px par ligne,
    pas de description courte, mêmes retraits que les autres cartes */
 @media (max-width: 600px) {
-  .wp-block-post-template.is-layout-grid {
+  /* Page Mes favoris : on garde la grille de 2 cartes par ligne (Figma) */
+  .trok-favoris .wp-block-post-template.is-layout-grid {
     grid-template-columns: repeat(2, 8.75rem) !important;
     justify-content: center;
     gap: 2rem 1.5625rem;
+  }
+
+  /* Les autres Boucles (Annonces, Recommandations…) : un carrousel.
+     Pas de JavaScript pour défiler : la rangée est simplement plus large
+     que l'écran (overflow-x: auto), le doigt la fait glisser, et
+     scroll-snap arrête le défilement au début d'une carte.
+     La 3e carte dépasse au bord : on comprend qu'il y a une suite.
+     main.js ajoute seulement les points sous la rangée (voir plus bas). */
+  .wp-block-post-template.is-layout-grid:not(.trok-favoris *) {
+    display: flex !important;
+    justify-content: flex-start !important;  /* centrée, une rangée qui déborde coupe aussi la 1re carte */
+    gap: 1rem;
+    /* La rangée va jusqu'aux bords de l'écran (sinon la carte coupée se voit à
+       peine) : on annule la marge de la page (1.5rem), puis on la remet en
+       padding pour que la 1re carte reste alignée sur le reste du contenu. */
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: calc(-1 * var(--wp--style--root--padding-left, 1.5rem)) !important;
+    padding-inline: var(--wp--style--root--padding-left, 1.5rem);
+    scroll-padding-inline: var(--wp--style--root--padding-left, 1.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;          /* glisser la rangée ne fait pas « retour arrière » */
+    padding-block: 0.25rem 0.75rem;          /* place pour l'ombre des cartes */
+    scrollbar-width: none;                   /* barre de défilement cachée (Firefox) */
+  }
+  .wp-block-post-template.is-layout-grid:not(.trok-favoris *)::-webkit-scrollbar {
+    display: none;                           /* idem (Chrome, Safari) */
+  }
+  .wp-block-post-template.is-layout-grid:not(.trok-favoris *) > .wp-block-post {
+    flex: 0 0 8.75rem;                       /* 140px, la largeur de la carte Figma */
+    scroll-snap-align: start;
   }
   .wp-block-post-template .is-style-eco-card > .wp-block-post-excerpt {
     display: none;
@@ -441,5 +474,80 @@ body:not(.editor-styles-wrapper) :is(.eco-favori--pastille, .eco-panier--pastill
   }
   .wp-block-post-template .is-style-eco-card .wp-block-post-content > .wp-block-group > p:first-child {
     font-size: 0.75rem !important;
+  }
+}
+
+/* ==========================================================================
+   Points du carrousel (téléphone)
+   main.js ajoute sous chaque Boucle-carrousel un <div class="trok-carrousel__points">
+   avec un point par position ; le point de la position actuelle
+   s'allonge (trok-carrousel__point--actif). Quand tout tient à l'écran, main.js les cache.
+   ========================================================================== */
+.trok-carrousel__points {
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+.trok-carrousel__points[hidden] {
+  display: none;
+}
+.trok-carrousel__points span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background-color: var(--wp--preset--color--secondaire);
+  opacity: 0.35;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+.trok-carrousel__points .trok-carrousel__point--actif {
+  width: 1.25rem;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trok-carrousel__points span {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Carrousel ordinateur (sections « trok-recos » : Fraîchement trokés…)
+   Tant qu'il y a 4 annonces ou moins : la grille normale de 4 cartes.
+   Dès la 5e : la rangée devient un carrousel qui montre 4 cartes à la fois.
+   :has(> .wp-block-post:nth-child(5)) = « la rangée a-t-elle une 5e carte ? ».
+   Si on supprime des annonces et qu'il en reste 4, la règle ne s'applique
+   plus : la grille revient toute seule. Même principe que sur téléphone
+   (overflow-x + scroll-snap) ; main.js ajoute les points.
+   ========================================================================== */
+@media (min-width: 601px) {
+  .trok-recos .wp-block-post-template.is-layout-grid:has(> .wp-block-post:nth-child(5)) {
+    display: flex !important;
+    gap: 1.2rem;                              /* le même écart que la grille */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;                  /* un clic sur un point fait glisser en douceur */
+    overscroll-behavior-x: contain;
+    padding-block: 0.25rem 0.75rem;           /* place pour l'ombre des cartes */
+    scrollbar-width: none;                    /* barre de défilement cachée (Firefox) */
+  }
+  .trok-recos .wp-block-post-template.is-layout-grid:has(> .wp-block-post:nth-child(5))::-webkit-scrollbar {
+    display: none;                            /* idem (Chrome, Safari) */
+  }
+  /* 4 cartes visibles : (largeur - 3 écarts) / 4 */
+  .trok-recos .wp-block-post-template.is-layout-grid:has(> .wp-block-post:nth-child(5)) > .wp-block-post {
+    flex: 0 0 calc((100% - 3 * 1.2rem) / 4);
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trok-recos .wp-block-post-template.is-layout-grid {
+    scroll-behavior: auto;
+  }
+}
+
+/* Sur ordinateur, on clique sur un point pour faire défiler (main.js) */
+@media (hover: hover) {
+  .trok-carrousel__points span {
+    cursor: pointer;
   }
 }

@@ -5,16 +5,8 @@
    ========================================================================== */
 
 /* --- Téléphone (Figma : HOME/PHONE > SECTION RECOMMANDATIONS) -------------
-   Figma ne montre que 2 cartes côte à côte (la description est déjà
-   cachée sur téléphone par card.css, pour toutes les cartes du site) :
-   on cache les cartes à partir de la 3e (nth-child(n+3) = « la 3e et
-   toutes les suivantes »).
-   Le lien « En savoir plus » reste : c'est lui qui ouvre l'annonce.     */
+   Les cartes défilent en carrousel (voir card.css) : toutes restent visibles. */
 @media (max-width: 600px) {
-  .trok-recos .is-layout-grid > :nth-child(n+3) {
-    display: none;
-  }
-
   /* Titre de la section : sur téléphone, Figma utilise le style « H3 phone »
      (Milligram Regular 24px) au lieu de Tanker.
      !important sur la taille : la taille choisie dans Gutenberg (Titre 2)
