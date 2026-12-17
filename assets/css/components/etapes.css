@@ -24,7 +24,7 @@
   border: 1px solid var(--wp--preset--color--secondaire);   /* contour olive #959663 */
   border-radius: 5px;
   background-color: transparent;
-  color: var(--wp--preset--color--secondaire);
+  color: var(--wp--preset--color--principale);    /* vert foncé : contraste 8,9 (olive : 3,08) */
   font-size: var(--wp--preset--font-size--petite);   /* 14px */
   font-weight: 300;
   line-height: 1.2;
