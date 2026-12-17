@@ -278,7 +278,7 @@
 /* 1. Titre : 16px Regular, noir (Figma : P DESKTOP) */
 .trok-compte__produits .wp-block-post-title {
   margin: 0;
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: var(--wp--preset--font-size--texte) !important;
   font-weight: 400;
   line-height: 1.2;
@@ -375,7 +375,7 @@
   border-radius: 50%;
   background-color: rgba(149, 150, 99, 0.5);    /* secondaire #959663 à 50 % */
   box-shadow: var(--wp--preset--shadow--carte);   /* OMBRE CARD */
-  color: #33363f;
+  color: var(--wp--preset--color--icone);
 }
 .trok-suivi__messages::before {
   content: "";
@@ -448,7 +448,7 @@
   align-items: center;
   width: 5.6875rem;                             /* 91px */
   margin: 0;
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: 0.625rem;                          /* 10px */
   font-weight: 300;
   line-height: 1;
@@ -626,7 +626,7 @@
 .trok-messagerie__apercu,
 .trok-messagerie__heure {
   overflow: hidden;
-  color: #000;
+  color: var(--wp--preset--color--noir);
   font-size: var(--wp--preset--font-size--petite);
   font-weight: 300;
   line-height: 1.2;
@@ -663,7 +663,7 @@
   flex-direction: column;
   min-height: 31.375rem;                             /* 502px */
   overflow: hidden;                                  /* garde les coins arrondis */
-  border: 1px solid #d6dbd1;
+  border: 1px solid var(--wp--preset--color--bordure);
   border-radius: 5px;
   background-color: rgba(170, 171, 130, 0.1);
 }
@@ -706,7 +706,7 @@
   width: 0.625rem;                                   /* 10px */
   height: 0.625rem;
   border-radius: 50%;
-  background-color: #cecf7f;
+  background-color: var(--wp--preset--color--vert-clair);
 }
 
 /* Le fil des messages */
@@ -826,7 +826,7 @@
   height: 1.9375rem;                                 /* 31px */
   box-sizing: border-box;
   padding: 0 0.75rem;
-  border: 1px solid #aaab82;
+  border: 1px solid var(--wp--preset--color--olive-gris);
   border-radius: 5px;
   color: rgba(0, 0, 0, 0.4);
   font-size: var(--wp--preset--font-size--petite);
@@ -845,7 +845,7 @@
   padding: 0 !important;
   overflow: hidden;
   border-radius: 50% !important;
-  background-color: #aaab82 !important;
+  background-color: var(--wp--preset--color--olive-gris) !important;
   color: var(--wp--preset--color--fond) !important;
   font-size: 0 !important;
 }
