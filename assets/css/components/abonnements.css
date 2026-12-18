@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Page « Mes abonnements » (Mon compte › Mes abonnements)
+   Figma « Abonnements / PHONE » : une ligne par abonnement, dans un cadre
+   fin vert foncé (362 x 73px, coins 5px, 10px entre deux cadres) :
+   photo ronde de 46px à gauche, nom en 16px, bouton rose « Se désabonner »
+   à droite (138 x 28px, Milligram Bold 16px).
+
+   Dans Gutenberg : sélectionner le bloc Colonnes qui contient les
+   5 cadres (Vue en liste), puis Avancé › Classes CSS additionnelles :
+   trok-abonnements
+   ========================================================================== */
+
+/* Haut de la page sur téléphone (Figma) : bouton retour rond, puis le
+   titre, sans les 4 boutons du menu du compte (ils restent sur ordinateur).
+   :has(> .trok-abonnements) = « le contenu de la page Mes abonnements ». */
+@media (max-width: 600px) {
+  .wp-block-post-content:has(> .trok-abonnements) {
+    display: flex;
+    flex-direction: column;
+  }
+  .wp-block-post-content:has(> .trok-abonnements) > :not(.alignfull) {
+    width: 100%;
+  }
+  /* Le menu du compte : caché sur téléphone, comme sur Mes favoris */
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-columns:not(.trok-abonnements) {
+    display: none;
+  }
+  /* « ← Retour » passe en premier et devient le rond vert de Figma
+     (même rendu que .trok-retour, voir bouton-retour.css) */
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-buttons {
+    order: -1;
+    padding-top: var(--wp--preset--spacing--s);
+  }
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-buttons .wp-block-button__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8125rem;                                  /* 45px */
+    height: 2.8125rem;
+    padding: 0 !important;
+    overflow: hidden;
+    border-radius: 50% !important;
+    background-color: var(--wp--preset--color--principale) !important;
+    color: var(--wp--preset--color--fond) !important;
+    font-size: 0 !important;                           /* le texte reste lu, mais caché */
+  }
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-buttons .wp-block-button__link::before {
+    content: "";
+    width: 1.6875rem;                                  /* 27px */
+    height: 1.6875rem;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 27 27' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.875 6.75L10.125 13.5L16.875 20.25' stroke-width='2' stroke='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 27 27' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.875 6.75L10.125 13.5L16.875 20.25' stroke-width='2' stroke='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* Le titre juste sous le bouton, et la liste 19px plus bas */
+  .wp-block-post-content:has(> .trok-abonnements) > .trok-compte__entete {
+    margin-top: 0.5rem !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* Téléphone et tablette : WordPress empile les colonnes sous 782px.
+   On les garde côte à côte, comme dans Figma. */
+@media (max-width: 781px) {
+
+  /* Espace entre deux cadres (les 5 cadres sont répartis dans 2 colonnes) */
+  .trok-abonnements {
+    gap: 0.625rem !important;                          /* 10px */
+  }
+  .trok-abonnements > .wp-block-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .trok-abonnements > .wp-block-column > * {
+    margin-block: 0 !important;
+  }
+
+  /* Le cadre : fin, vert foncé, coins 5px (Gutenberg écrit ses valeurs
+     dans style="", d'où les !important) */
+  .trok-abonnements > .wp-block-column > .wp-block-group {
+    border: 1px solid var(--wp--preset--color--principale) !important;
+    border-radius: 5px !important;
+    padding: 0.8125rem 0.8125rem 0.8125rem 0.4375rem !important; /* 13px, 7px à gauche */
+  }
+
+  /* Une ligne : photo | nom | bouton */
+  .trok-abonnements .wp-block-group .wp-block-columns {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0.625rem !important;                          /* 10px */
+    margin: 0 !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column {
+    flex-basis: auto !important;
+    flex-grow: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 1. La photo : ronde, 46px, jamais écrasée */
+  .trok-abonnements .wp-block-group .wp-block-column:first-child {
+    flex: 0 0 auto !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:first-child figure {
+    float: none;
+    margin: 0 !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:first-child img {
+    display: block;
+    width: 2.875rem !important;                        /* 46px */
+    height: 2.875rem !important;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50% !important;
+  }
+
+  /* 2. Le nom : prend toute la place qui reste */
+  .trok-abonnements .wp-block-group .wp-block-column:nth-child(2) {
+    flex: 1 1 auto !important;
+    min-width: 0;                                      /* un nom long passe à la ligne au lieu de déborder */
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:nth-child(2) p {
+    margin: 0 !important;
+    color: var(--wp--preset--color--principale);
+    font-size: var(--wp--preset--font-size--texte) !important;   /* 16px */
+  }
+  /* « 25 abonnements · 52 abonnés » : pas affiché sur téléphone (comme
+     dans Figma). Le texte reste visible sur ordinateur. */
+  .trok-abonnements .wp-block-group .wp-block-column:nth-child(2) .wp-block-group > .wp-block-group:nth-child(2) {
+    display: none !important;
+  }
+
+  /* 3. Le bouton : petit, rose, à droite */
+  .trok-abonnements .wp-block-group .wp-block-column:last-child {
+    flex: 0 0 auto !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:last-child .wp-block-buttons {
+    padding: 0 !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:last-child .wp-block-button {
+    width: auto !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:last-child .wp-block-button__link {
+    width: auto;
+    padding: 0.25rem 0.875rem !important;              /* 28px de haut */
+    border: 0 !important;
+    font-size: var(--wp--preset--font-size--texte) !important;   /* 16px */
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
