@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Page « Mes abonnements » (Mon compte › Mes abonnements)
+   Figma « Abonnements / PHONE » : une ligne par abonnement, dans un cadre
+   fin vert foncé (362 x 73px, coins 5px, 10px entre deux cadres) :
+   photo ronde de 46px à gauche, nom en 16px, bouton rose « Se désabonner »
+   à droite (138 x 28px, Milligram Bold 16px).
+
+   Dans Gutenberg : sélectionner le bloc Colonnes qui contient les
+   5 cadres (Vue en liste), puis Avancé › Classes CSS additionnelles :
+   trok-abonnements
+   ========================================================================== */
+
+/* Téléphone et tablette : WordPress empile les colonnes sous 782px.
+   On les garde côte à côte, comme dans Figma. */
+@media (max-width: 781px) {
+
+  /* Espace entre deux cadres (les 5 cadres sont répartis dans 2 colonnes) */
+  .trok-abonnements {
+    gap: 0.625rem !important;                          /* 10px */
+  }
+  .trok-abonnements > .wp-block-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .trok-abonnements > .wp-block-column > * {
+    margin-block: 0 !important;
+  }
+
+  /* Le cadre : fin, vert foncé, coins 5px (Gutenberg écrit ses valeurs
+     dans style="", d'où les !important) */
+  .trok-abonnements > .wp-block-column > .wp-block-group {
+    border: 1px solid var(--wp--preset--color--principale) !important;
+    border-radius: 5px !important;
+    padding: 0.8125rem 0.8125rem 0.8125rem 0.4375rem !important; /* 13px, 7px à gauche */
+  }
+
+  /* Une ligne : photo | nom | bouton */
+  .trok-abonnements .wp-block-group .wp-block-columns {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0.625rem !important;                          /* 10px */
+    margin: 0 !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column {
+    flex-basis: auto !important;
+    flex-grow: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 1. La photo : ronde, 46px, jamais écrasée */
+  .trok-abonnements .wp-block-group .wp-block-column:first-child {
+    flex: 0 0 auto !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:first-child figure {
+    float: none;
+    margin: 0 !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:first-child img {
+    display: block;
+    width: 2.875rem !important;                        /* 46px */
+    height: 2.875rem !important;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50% !important;
+  }
+
+  /* 2. Le nom : prend toute la place qui reste */
+  .trok-abonnements .wp-block-group .wp-block-column:nth-child(2) {
+    flex: 1 1 auto !important;
+    min-width: 0;                                      /* un nom long passe à la ligne au lieu de déborder */
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:nth-child(2) p {
+    margin: 0 !important;
+    color: var(--wp--preset--color--principale);
+    font-size: var(--wp--preset--font-size--texte) !important;   /* 16px */
+  }
+  /* « 25 abonnements · 52 abonnés » : pas affiché sur téléphone (comme
+     dans Figma). Le texte reste visible sur ordinateur. */
+  .trok-abonnements .wp-block-group .wp-block-column:nth-child(2) .wp-block-group > .wp-block-group:nth-child(2) {
+    display: none !important;
+  }
+
+  /* 3. Le bouton : petit, rose, à droite */
+  .trok-abonnements .wp-block-group .wp-block-column:last-child {
+    flex: 0 0 auto !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:last-child .wp-block-buttons {
+    padding: 0 !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:last-child .wp-block-button {
+    width: auto !important;
+  }
+  .trok-abonnements .wp-block-group .wp-block-column:last-child .wp-block-button__link {
+    width: auto;
+    padding: 0.25rem 0.875rem !important;              /* 28px de haut */
+    border: 0 !important;
+    font-size: var(--wp--preset--font-size--texte) !important;   /* 16px */
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
