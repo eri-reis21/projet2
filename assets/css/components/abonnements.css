@@ -10,6 +10,55 @@
    trok-abonnements
    ========================================================================== */
 
+/* Haut de la page sur téléphone (Figma) : bouton retour rond, puis le
+   titre, sans les 4 boutons du menu du compte (ils restent sur ordinateur).
+   :has(> .trok-abonnements) = « le contenu de la page Mes abonnements ». */
+@media (max-width: 600px) {
+  .wp-block-post-content:has(> .trok-abonnements) {
+    display: flex;
+    flex-direction: column;
+  }
+  .wp-block-post-content:has(> .trok-abonnements) > :not(.alignfull) {
+    width: 100%;
+  }
+  /* Le menu du compte : caché sur téléphone, comme sur Mes favoris */
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-columns:not(.trok-abonnements) {
+    display: none;
+  }
+  /* « ← Retour » passe en premier et devient le rond vert de Figma
+     (même rendu que .trok-retour, voir bouton-retour.css) */
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-buttons {
+    order: -1;
+    padding-top: var(--wp--preset--spacing--s);
+  }
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-buttons .wp-block-button__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8125rem;                                  /* 45px */
+    height: 2.8125rem;
+    padding: 0 !important;
+    overflow: hidden;
+    border-radius: 50% !important;
+    background-color: var(--wp--preset--color--principale) !important;
+    color: var(--wp--preset--color--fond) !important;
+    font-size: 0 !important;                           /* le texte reste lu, mais caché */
+  }
+  .wp-block-post-content:has(> .trok-abonnements) > .wp-block-buttons .wp-block-button__link::before {
+    content: "";
+    width: 1.6875rem;                                  /* 27px */
+    height: 1.6875rem;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 27 27' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.875 6.75L10.125 13.5L16.875 20.25' stroke-width='2' stroke='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 27 27' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.875 6.75L10.125 13.5L16.875 20.25' stroke-width='2' stroke='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* Le titre juste sous le bouton, et la liste 19px plus bas */
+  .wp-block-post-content:has(> .trok-abonnements) > .trok-compte__entete {
+    margin-top: 0.5rem !important;
+    padding-top: 0 !important;
+  }
+}
+
 /* Téléphone et tablette : WordPress empile les colonnes sous 782px.
    On les garde côte à côte, comme dans Figma. */
 @media (max-width: 781px) {
